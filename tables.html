@@ -1,0 +1,11 @@
+<script>
+// Keep wide equations and tables independently scrollable on narrow screens.
+document.querySelectorAll('main table, main math[display="block"]').forEach(item => {
+  const isTable = item.matches('table');
+  const region = document.createElement(isTable ? 'div' : 'span');
+  region.className = isTable ? 'scroll-table' : 'scroll-equation';
+  item.before(region);
+  region.appendChild(item);
+  if (region.scrollWidth > region.clientWidth) region.tabIndex = 0;
+});
+</script>

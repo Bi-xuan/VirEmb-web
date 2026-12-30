@@ -1,0 +1,23 @@
+# References {.unnumbered}
+
+## The challenge {#challenge}
+
+Ding J, Lu Y, Zhang Q, Zeng Z, Xu W, Fishman N, He Y, He S, Song L, Xing E, Zou J, Fox E, Zitnik M, Chi N, Qiu X. [The Virtual Embryo Challenge: Generative Modeling of Embryogenesis Across Space, Scale and Time](https://virtualembryo.ai/challenge/paper/neurips-competition). *NeurIPS 2026 Competition Track* (2026).
+
+## The vision behind the challenge {#vision}
+
+Cao N, Lu Y, Qiu X. [Towards predictive virtual embryos with genomics and AI](https://doi.org/10.1038/s41592-026-03055-4). *Nature Methods* **23**, 1666–1670 (2026).
+
+## The data {#data}
+
+Dr. Qingquan Zhang, Dr. Neil Chi and their colleagues at UC San Diego generated the 3D MERFISH data used in this report. They describe the dataset in the following preprint.
+
+Zhang Q, Lu Y, Zhou H, Yi D, Farah EN, Zhu F, Tran S, Ma Q, Wang M, Xiong J, Li CY, Ellison D, Evans S, Qiu X, Chi NC. [4D Spatiotemporal Multiomic Analyses Reveal Morphogenetic Mechanisms Forming the Early Mammalian Heart](https://doi.org/10.64898/2026.12.10.773117). *bioRxiv* (2026).
+
+The [official challenge data page](https://virtualembryo.ai/challenge/data#credit) provides BibTeX entries for all three works above.
+
+## ChronoTILE {#chronotile}
+
+Demetci P, Guan T, Xia B, Atanackovic L. [Multi-Scale Flow Matching for Continuous-time Generative Modeling of Spatiotemporal Tissue Dynamics from Spatial Transcriptomics](https://openreview.net/forum?id=enjO6tMfue). *GenBio Workshop at ICML 2026* (2026).
+
+[Chapter 3](chronotile.qmd) reproduces Figure 1 from this paper and explains how we adapted the model for embryo interpolation.

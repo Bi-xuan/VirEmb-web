@@ -1,0 +1,34 @@
+# Five challenges
+
+## D1 · Cell correspondence and developmental timing {#d1}
+
+There are no shared cell identifiers across snapshots. Cell counts and population proportions change, and cells collected on the same day can differ in maturity and in their likely fates. Many trajectories can reproduce both observed endpoints. A brief peak in expression can occur between measurements and leave little trace at either end.
+
+## D2 · Growth, orientation and deformation {#d2}
+
+The tissue's RMS radius grows from **147.29** at E7.25 to **326.56** at E8.0 in the original coordinate units. Origins and orientations also differ across samples. A local displacement can reflect a translation, a rotation, overall growth or a change of shape. Even at the same radius, two tissues can have different boundaries and cavities. A small move across a voxel boundary changes occupancy.
+
+## D3 · Sparse expression and gene dependence {#d3}
+
+A few strong signals and many weak signals can have the same population mean. The model must preserve exact zeros, the intensity of positive measurements and the tendency for particular genes to be detected in the same cell.
+
+| Stage | Nonzero entries across 498 shared genes |
+|:--|--:|
+| E7.25 | 3.52% |
+| E7.5 | 6.89% |
+| E8.0 | 13.39% |
+
+## D4 · Sampling and local organization {#d4}
+
+Imagine shuffling expression profiles among the cells while keeping coordinates fixed. The tissue outline and the global distribution of expression would both survive. Neighborhoods could change completely. With a finite number of predictions, rare states may disappear and repeated samples can distort local density.
+
+## D5 · Generalization across time intervals {#d5}
+
+The validation and test problems occupy different positions in their respective time intervals.
+
+| Target | Observed interval | Fraction elapsed | Training stages | Scored genes |
+|:--|:--|--:|--:|--:|
+| E7.5 | E7.25–E8.0 | ⅓ | 3 | 498 |
+| E7.75 | E7.5–E8.0 | ½ | 4 | 497 |
+
+Errors can accumulate as the model advances through time. One validation stage gives limited evidence about how the same choices will behave over a different interval.

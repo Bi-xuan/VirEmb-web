@@ -1,0 +1,27 @@
+# Discussion
+
+## What improved
+
+The sparse decoder reduced the excess of weak positive expression. With expression and tissue radius held fixed, spatial correction raised the E7.75 pairwise-distance skill from 73.1 to 98.8. The hidden-test total rose from 67.30 to **69.57**.
+
+## Limitations
+
+**Expression changes are still too small.** Of 114 measured differential genes at E7.5, the pretrained model recovered 68 and the jointly trained model 69. Yet the median predicted-to-measured magnitude ratio fell from 0.61 to 0.44. The fraction below half the measured magnitude rose from 45.6% to 56.1%. The overall score can improve while individual changes become less accurate.
+
+**Correspondence and geometry remain ambiguous.** FGW estimates statistical matches. Soft branches do not establish lineage. The occupancy skill was just 5.7 despite a pairwise-distance skill of 98.8. Many spatial arrangements can have similar distance distributions. When principal variances are close, changes in the sample can also rotate the axes used for voxel comparison.
+
+**Evidence for generalization is limited.** We repeatedly used E7.5 for model selection and included it in the final fit. Validation and testing differ in their starting point, interval fraction and scored panel. One hidden stage and three inference seeds cannot capture variation across embryos or retraining runs.
+
+## Priorities for further experiments
+
+1. **Expression amplitude.** Hold trajectories and sampling indices fixed. Test losses for branch-specific magnitudes and co-expression separately and together. Report amplitude ratios, differential gene recovery and covariance error.
+2. **Spatial stability.** Rotate and resample the same input. Compare the corrector with a rotation-equivariant model using occupancy, pairwise distances, neighborhood expression and edge-length distortion.
+3. **Reproducibility.** Fix the selection rule before rotating the held-out interior time point. Train several models per fold and run each repeatedly to separate training variability from sampling variability.
+
+## Sources and scope
+
+- [Virtual Embryo Challenge](https://virtualembryo.ai/challenge) · [T2 task](https://virtualembryo.ai/challenge/tasks/spatial) · [Panels](https://virtualembryo.ai/challenge/panels/index.json) · [Scoring](https://virtualembryo.ai/challenge/evaluation?section=scoring&task=2).
+- The report draws on the project's calibration, internal screening, architecture, supervision, lineage, final-fit and shape-correction records. Training used challenge data without external pretrained weights. This review used saved predictions and training records without rerunning the full GPU training.
+- The first scores come from archived test feedback. Final scores and rank come from the challenge results screenshot. The two visualizations use corresponding predicted coordinates from the submitted H5AD files.
+
+This web edition follows the [Quarto book template by Bruno Rodrigues](https://github.com/b-rodrigues/rap4mads_2026).

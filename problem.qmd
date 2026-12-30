@@ -1,0 +1,49 @@
+# Problem definition
+
+## The missing time point
+
+The [Virtual Embryo Challenge](https://virtualembryo.ai/challenge/tasks/spatial) asks for a whole mouse embryo at embryonic day **E7.75**. The measurements come from MERFISH, a spatial assay that records gene expression and location together. Each time point is a different sample. We observe a population of cells at each stage, without a record of which earlier cell gave rise to which later cell.
+
+The target is a joint distribution. Each predicted cell must have an expression profile and a location that make sense together.
+
+## Inputs and outputs
+
+Each available snapshot contains log-normalized expression, three spatial coordinates and cell-type annotations. The development split reserves an entire measured stage for validation. The final split uses that stage for training.
+
+| Stage | Cells | Genes measured | Development | Final fit |
+|:--|--:|--:|:--|:--|
+| E6.75 | 7,093 | 498 | Input | Input |
+| E7.25 | 13,295 | 498 | Input | Input |
+| E7.5 | 11,665 | 500 | Validation | Input |
+| **E7.75** | Hidden | Hidden | Hidden | **Test** |
+| E8.0 | 31,671 | 500 | Input | Input |
+
+A submission consists of one H5AD file with $1{,}000\leq N\leq5{,}000$ cells. Its two arrays use the same row order.
+
+- `.X` is an $N\times497$ matrix of finite, nonnegative expression values in the [test panel's gene order](https://virtualembryo.ai/challenge/panels/index.json).
+- `.obsm['spatial_3D']` is an $N\times3$ matrix of spatial coordinates. Row $i$ gives the location of the cell in expression row $i$.
+
+## Scoring {#scoring}
+
+The [scoring rules](https://virtualembryo.ai/challenge/evaluation?section=scoring&task=2) convert eight raw metrics into skill scores. The four groups below each contribute **25%** of the total. Arrows indicate which direction improves a raw metric. Higher skill scores always indicate better performance.
+
+| Group | Raw metric | Within group |
+|:--|:--|--:|
+| Expression change | Differential gene recovery (DES) ↑ | 50% |
+| | Direction of change (DCS) ↑ | 50% |
+| Cell-state distribution | Expression MMD ↓ | 60% |
+| | Gene-pair variogram (CSS) ↓ | 40% |
+| Shape and growth | Pairwise distance distribution (SDD) ↓ | ⅓ |
+| | Voxel occupancy Dice (ODS) ↑ | ⅓ |
+| | Absolute log tissue-radius ratio (TSR) ↓ | ⅓ |
+| Local organization | Neighborhood expression MMD (NFS) ↓ | 100% |
+
+MMD stands for maximum mean discrepancy. The radius ratio compares the predicted and measured root-mean-square (RMS) distances of cells from their respective tissue centers.
+
+Let $g$ be the gap between the two scoring anchors, and $d$ the nonnegative shortfall from the better anchor, measured in the direction appropriate to the metric. The skill score is
+
+$$
+S = 100\,\frac{g}{g+d}.
+$$
+
+A score of 50 corresponds to the lower anchor. Reaching the upper anchor gives 100. The [final submission](experiments.qmd#test) scored **69.57**.

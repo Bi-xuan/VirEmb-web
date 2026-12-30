@@ -1,0 +1,54 @@
+::: {.report-byline}
+**Written by** [Bixuan Liu](https://bi-xuan.github.io/){rel="author"}
+
+**Team** [Bixuan Liu](https://bi-xuan.github.io/) · [Yuheng Li](https://yuhengli01.github.io/)
+:::
+
+# Overview {.unnumbered}
+
+How much of a developing embryo can we reconstruct between two observations? We designed this method primarily for **Task 2** of the [Virtual Embryo Challenge 2026](https://virtualembryo.ai/challenge). For whole-embryo interpolation, we used four snapshots of mouse development to predict gene expression and 3D positions for **2,000 cells at embryonic day 7.75 (E7.75)**, halfway between E7.5 and E8.0.
+
+```{=html}
+<figure class="embryo-timeline" aria-label="Training, validation and hidden test stages in embryonic days">
+  <ol>
+    <li><strong>E6.75</strong>Training</li>
+    <li><strong>E7.25</strong>Training</li>
+    <li class="validation"><strong>E7.5</strong>Validation</li>
+    <li class="test"><strong>E7.75</strong>Hidden test</li>
+    <li><strong>E8.0</strong>Training</li>
+  </ol>
+  <figcaption>We held out E7.5 for validation, then added it to the training data to predict E7.75.</figcaption>
+</figure>
+<figure class="cover" aria-label="Our algorithm’s predicted 3D cell positions in the two E7.75 submissions">
+  <div class="scene">
+    <div class="headline">
+      <div class="eyebrow">Our prediction · E7.75</div>
+      <strong id="points-score" aria-live="polite">69.57</strong>
+      <div class="score-caption">Final submission · out of 100</div>
+      <div class="winner-score" title="Embryo interpolation score of the overall Human Team winner">Winner’s score · <strong>70.11</strong></div>
+      <div class="switch" role="group" aria-label="Choose a submission">
+        <button type="button" data-version="first" aria-pressed="false">First</button>
+        <button type="button" data-version="final" aria-pressed="true">Final</button>
+      </div>
+    </div>
+    <div class="plot">
+      <canvas aria-label="Predicted 3D cell positions. Drag or use arrow keys to rotate. Home resets the view." tabindex="0"></canvas>
+      <button class="reset-view" type="button">Reset view</button>
+    </div>
+    <div class="plot-key"><span>Other cells</span><span>100 largest shifts</span></div>
+  </div>
+  <figcaption>Each dot shows where our algorithm placed one cell at E7.75. Drag to rotate or switch between submissions to see how the spatial correction moved the cells. Orange marks the 100 largest shifts.</figcaption>
+</figure>
+<script src="img/cloud-data.js" defer></script>
+<script src="cloud.js" defer></script>
+```
+
+The [challenge rules](https://virtualembryo.ai/challenge/rules) allowed each team **two scored submissions per board** for the entire hidden test phase. We scored **67.30** on our first submission and **69.57** on our second. For comparison, the [`copy_last` baseline](https://virtualembryo.ai/challenge/baselines) scored **50.00** by reusing the previous stage unchanged. The [overall winner of the Human Team track](https://virtualembryo.ai/challenge/leaderboard) scored **70.11** on embryo interpolation.
+
+## Reading guide
+
+[The task](problem.qmd) and [five challenges](challenges.qmd) describe the data and scoring. [Adapting ChronoTILE](chronotile.qmd) explains why a good fit at observed stages can miss variation in the intervening cells.
+
+[Training and inference](method.qmd) follows the two pretraining branches through joint training, spatial correction and export. The [experiments](experiments.qmd) separate validation from hidden testing. The [discussion](discussion.qmd) considers what we can infer from the predictions.
+
+[Explore the training diagram](method.qmd#pipeline){.reading-link} [Compare the eight test scores](experiments.qmd#test){.reading-link}

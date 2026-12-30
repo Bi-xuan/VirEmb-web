@@ -1,0 +1,114 @@
+# Experiments
+
+## Experimental setup {#setup}
+
+We withheld the entire E7.5 stage during development to compare models and choose training budgets. For the hidden test, we refitted from scratch with E7.5 included. Each forecast begins at the left endpoint of its interval.
+
+| Setting | Validation | Hidden test |
+|:--|:--|:--|
+| Target | E7.5 | E7.75 |
+| Training stages | E6.75, E7.25, E8.0 | E6.75, E7.25, E7.5, E8.0 |
+| Interval | E7.25–E8.0 | E7.5–E8.0 |
+| Fraction elapsed | ⅓ | ½ |
+| Submitted matrix | 2,000 × 498 | 2,000 × 497 |
+| Score source | Official scorer run locally with published anchors | Challenge feedback |
+
+Both fits used 498 genes. The test panel excludes `AI646519`. Each cell has three spatial coordinates. We used training seed 42.
+
+**Screening.** Within the three development stages we stratified cells by type and spatial region. On held-out cells we screened 256 and 512 landmarks with expression weights 0.45, 0.60 and 0.75. The internal screen selected 512 landmarks and weight 0.75 before we evaluated that configuration at E7.5. Main comparisons used fixed transport plans.
+
+**Expression.** We used inference seed 42 and log-radius interpolation to compare the continuous model, stronger population supervision, a pretrained sparse decoder and joint training. We chose the joint checkpoint by the E7.5 total among candidates from 0 to 6,000 steps.
+
+**Spatial correction.** We compared 100, 200 and 400 updates with the same frozen model under inference seeds 42, 43 and 44. A candidate could lose at most 0.25 total points and 0.5 local organization points relative to baseline. Among eligible candidates we chose the highest mean occupancy Dice. Standard deviations below are sample SDs over inference seeds and do not measure training variability.
+
+Each [metric group](problem.qmd#scoring) contributes 25% of the total. Group skills and total scores increase with performance. Raw Dice ranges from 0 to 1.
+
+## Validation results {#validation}
+
+The selected spatial correction reached **69.556 ± 0.181** at E7.5, a mean gain of **0.680** points. All three inference seeds improved.
+
+### Baselines and model comparison
+
+With seed 42, copying E7.25 scored 53.62, shifting the population mean scored 59.97 and linear FGW interpolation scored 60.70. The neural models below share the same radius rule and use no spatial correction.
+
+| Model | Expression change | State distribution | Shape and growth | Local organization | Total |
+|:--|--:|--:|--:|--:|--:|
+| Developmental field | 63.23 | 60.48 | 78.43 | 60.16 | 65.58 |
+| Stronger population supervision | 61.81 | 59.03 | 81.46 | 60.29 | 65.65 |
+| Pretrained decoder | 64.14 | 63.78 | 78.43 | 59.37 | 66.43 |
+| Joint training, 4,500 steps | 64.37 | 64.35 | 83.54 | 62.52 | **68.69** |
+
+The stronger-supervision and decoder-pretraining rows both use 3,000 steps. The pretrained decoder has not yet been updated jointly with the field.
+
+### Selecting the correction budget
+
+| Steps | Raw Dice | Shape and growth | Local organization | Mean total ± SD |
+|--:|--:|--:|--:|--:|
+| 0 | 0.7830 | 83.910 | 62.624 | 68.876 ± 0.157 |
+| 100 | 0.7835 | 84.979 | 62.598 | 69.136 ± 0.166 |
+| 200 | 0.8001 | 86.194 | 62.597 | 69.440 ± 0.175 |
+| **400** | **0.8032** | **86.703** | 62.553 | **69.556 ± 0.181** |
+
+All candidates met both selection conditions. We carried 4,500 joint updates and 400 spatial updates into the four-stage fit. The uncorrected result of 68.876 averages three seeds. Its seed-42 result is the 68.69 in the preceding table.
+
+| Seed | Before | After 400 steps | Difference |
+|--:|--:|--:|--:|
+| 42 | 68.694 | 69.351 | +0.657 |
+| 43 | 68.976 | 69.623 | +0.647 |
+| 44 | 68.957 | 69.695 | +0.738 |
+
+## Test results {#test}
+
+The final submission scored **69.57**, up **2.27 points** from 67.30. The leaderboard snapshot placed the team **358th of 566** using each team's best submission.
+
+### Eight test skills
+
+The leaderboard displays skill scores to one decimal place. Higher is better for every row. For example, the occupancy score of 5.7 is a calibrated skill, whereas the validation Dice of 0.8032 is a raw overlap.
+
+| Metric | Leaderboard field | First | Final | Change |
+|:--|:--|--:|--:|--:|
+| Differential gene recovery | `de_score` | 64.2 | 64.2 | 0.0 |
+| Direction of change | `de_direction` | 70.9 | 70.9 | 0.0 |
+| Expression distribution | `mmd_u` | 77.0 | 77.0 | 0.0 |
+| Gene-pair variation | `variogram` | 59.1 | 59.1 | 0.0 |
+| Pairwise distances | `d2_shape` | 73.1 | **98.8** | **+25.7** |
+| Voxel occupancy | `occupancy_dice` | 4.1 | **5.7** | **+1.6** |
+| Tissue radius | `scale_log_ratio` | 93.5 | 93.5 | 0.0 |
+| Neighborhood distribution | `neighborhood_mmd` | 74.9 | 74.9 | 0.0 |
+
+### What moved?
+
+![Both predictions projected onto the first two principal axes of the first submission. Orange marks the 100 cells with the largest 3D displacements. Both panels use the same scale.](img/submissions.svg){#fig-cloud fig-alt="Matched projections of the first and final point clouds. Large displacements concentrate near the periphery."}
+
+The two submissions have identical cell order and **994,000 identical expression values**. The RMS radius stayed at 255.16. Median 3D displacement was 7.77, and median nearest-neighbor distance decreased from 17.41 to 16.55. The [interactive view](index.qmd) lets you rotate both predictions.
+
+First-submission feedback informed the spatial correction. We used E7.5 to select the budget and never saw measured E7.75 coordinates. The two submissions cannot be treated as independent blind tests.
+
+## Analysis {#analysis}
+
+### Why can intermediate diversity be too low?
+
+The ratio of teacher to measured expression variance was 0.986 and 0.988 at the observed endpoints. At E7.5 it was **0.557**. On a shared PCA basis and kernel bandwidth, the field-to-teacher $\mathrm{MMD}^2$ was 0.00179 and the teacher-to-measurement distance was 0.07477. Fitting teacher velocities more precisely would leave much of that discrepancy unresolved.
+
+### Which changes account for the validation gain?
+
+The measured nonzero fraction was 6.89%. The continuous field predicted 45.67%. The pretrained decoder brought this down to 7.73% and joint training to 6.26%. Most of the additional 2.26 points during joint training came from shape and local organization.
+
+| Comparison | Expression | State | Shape | Local | Total gain |
+|:--|--:|--:|--:|--:|--:|
+| Joint training, seed 42 | +0.058 | +0.144 | +1.277 | +0.786 | **+2.264** |
+| Correction, three-seed mean | 0 | 0 | +0.698 | −0.018 | **+0.680** |
+
+Each contribution is one quarter of the group score change. Totals use unrounded values. The rows have different baselines.
+
+### What did scale and shape contribute?
+
+At step 3,000 of a separate velocity-field comparison, changing only the radius rule moved the forecast from 177.52 to 192.45 against a measured radius of 200.14. The score rose from 63.95 to 65.41 with all seven other raw metrics unchanged.
+
+With radius and expression fixed, spatial correction reduced pairwise distance error from 0.03408 to 0.02433 and increased Dice from 0.7830 to 0.8032. Neighborhood MMD increased slightly from 0.13052 to 0.13089.
+
+### Does the validation gain predict the test gain?
+
+With 512 landmarks, expression weights 0.45 and 0.75 were only 0.03 points apart at E7.5. The changed training stages, interval and gene panel limit what that gap predicts about E7.75.
+
+**Pairwise distances accounted for most of the test gain.** Each shape skill has one twelfth of the total weight. Using displayed scores, pairwise distances contributed $25.7/12\approx2.14$ points and occupancy $1.6/12\approx0.13$. The other six skills stayed unchanged at the displayed precision.

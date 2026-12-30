@@ -1,0 +1,351 @@
+# Training and inference
+
+We train on four measured stages. The velocity field learns how a population changes over time. The decoder learns which genes appear in an observed cell and at what intensity. The two branches share a frozen clock and first update together in [joint training](#joint).
+
+## Training diagram {.unnumbered #pipeline}
+
+Panels A, B and C correspond to the [original figure](chronotile.qmd#fig-original). Select a module for its details or a challenge number for the reason behind it.
+
+```{=html}
+<div class="pipeline">
+  <div class="key"><span class="keep">Retained</span><span class="adapt">Adapted</span><span class="new">Added</span></div>
+  <div class="stage wide">
+    <a href="#scale">4.1 · Four observed stages</a>
+    <p><b class="adapt">Adapted</b> Scale 498 genes and separate 3D shape from size. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d3">D3</a></p>
+  </div>
+  <div class="pair">
+    <div class="stage">
+      <a href="#velocity">A · Neighborhoods</a><small>500 steps</small>
+      <p><b class="keep">Retained</b> Mask and reconstruct central cells.</p>
+      <p><b class="adapt">Adapted</b> Cap connected 3D groups at 128 cells. <a href="challenges.html#d4">D4</a></p>
+    </div>
+    <div class="stage">
+      <a href="#fgw">B · 4.2 Matching</a> → <a href="#paths">4.3 Paths</a>
+      <p><b class="keep">Retained</b> FGW and PCHIP provide the teacher.</p>
+      <p><b class="adapt">Adapted</b> Align 3D positions and reconcile intermediate masses. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d2">D2</a></p>
+    </div>
+  </div>
+  <div class="stage addition wide">
+    <a href="#clock">4.4 · Developmental clock</a><small>500 steps</small>
+    <p><b class="new">Added</b> Matches from B and terminal types yield progress and soft branches for both models. <a href="challenges.html#d1">D1</a></p>
+  </div>
+  <div class="branches">Separate pretraining</div>
+  <div class="pair">
+    <div class="stage">
+      <a href="#velocity">C · 4.5 Velocity field</a>
+      <p><b class="keep">Retained</b> A and B supply groups and reference velocities.</p>
+      <p><b class="adapt">Adapted</b> Learn 3D motion and reduce teacher weight. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d2">D2</a></p>
+      <p><b class="new">Added</b> Particle weights and measured population targets. <a href="challenges.html#d4">D4</a></p>
+      <small>4,500 steps</small>
+    </div>
+    <div class="stage addition">
+      <a href="#decoder">4.6 · Sparse decoder</a>
+      <p><b class="new">Added</b> Encode measured cells independently and pool 15 neighbors. <a href="challenges.html#d4">D4</a></p>
+      <p>Predict detection separately from positive intensity. <a href="challenges.html#d3">D3</a></p>
+      <small>3,000 steps</small>
+    </div>
+  </div>
+  <div class="merge" aria-hidden="true"></div>
+  <div class="stage addition wide">
+    <a href="#joint">4.7 · Joint training</a><small>4,500 steps</small>
+    <p><b class="new">Added</b> Compare decoded predictions with real populations across six time pairs. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d3">D3</a> <a href="challenges.html#d4">D4</a></p>
+    <p>Fix the budget before refitting and oversample the test interval. <a href="challenges.html#d5">D5</a></p>
+  </div>
+  <div class="down">↓</div>
+  <div class="stage addition wide">
+    <a href="#shape">4.8 · Spatial correction</a><small>400 steps</small>
+    <p><b class="new">Added</b> Improve occupancy at fixed radius and expression while limiting local distortion. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d4">D4</a></p>
+  </div>
+  <div class="down">↓</div>
+  <div class="stage wide">
+    <a href="#export">4.9 · E7.75 export</a><small>Frozen models</small>
+    <p><b class="adapt">Adapted</b> Integrate, decode, resample paired rows, restore radius and correct coordinates. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d3">D3</a> <a href="challenges.html#d4">D4</a></p>
+  </div>
+</div>
+```
+
+The diagram shows dependencies. The training script runs sections 4.5, 4.6 and 4.7 in sequence. Decoder pretraining uses measurements directly and needs no predictions from the field.
+
+## Expression and coordinate scaling {#scale}
+
+We match **498 shared genes** by name across stages. A gene missing from an assay has no measurement. Treating it as zero would introduce a false developmental change.
+
+The released values are already log-normalized, but a tenfold larger difference contributes a hundred times as much to a squared distance. Let $x_{kig}$ denote the expression of gene $g$ in cell $i$ of stage $k$, with $n_k$ sampled cells. We compute one root-mean-square scale per gene across all stages.
+
+$$
+r_g^{(x)}=\sqrt{\frac14\sum_{k=1}^4
+\frac{1}{n_k}\sum_{i=1}^{n_k} x_{kig}^2},
+\qquad a_g=\max(0.5,r_g^{(x)}),\qquad
+\tilde x_{kig}=x_{kig}/a_g.
+$$
+
+Each stage contributes equally regardless of cell count. A shared denominator preserves relative changes over time. Dividing without mean centering preserves zeros and nonnegativity. The 0.5 floor caps amplification at twofold, limiting noise in rarely detected genes. It applies to 147 of 498 genes.
+
+| Gene | Nonzero | Initial RMS | Divisor | Scaled RMS |
+|:--|--:|--:|--:|--:|
+| Lsamp | 0.16% | 0.165 | 0.500 | 0.329 |
+| Tbx18 | 2.78% | 0.751 | 0.751 | 1.000 |
+| Ezr | 83.85% | 6.422 | 6.422 | 1.000 |
+
+We sampled 4,096 cells per stage using seeds 42 through 45. Reconstruction targets and exported expression stay in the released units.
+
+For each 3D point $s_{ki}$, we remove the stage center $\bar s_k$ and divide by the RMS radius $r_k$.
+
+$$
+r_k=\sqrt{\frac1{n_k}\sum_i\|s_{ki}-\bar s_k\|^2},
+\qquad z_{ki}=(s_{ki}-\bar s_k)/r_k.
+$$
+
+The stored radius describes global size. Unit-radius coordinates capture shape. We align orientation after matching.
+
+## FGW matching and alignment {#fgw}
+
+For each stage, we draw 512 landmarks without replacement. A joint principal component analysis (PCA) of the scaled expression of all 2,048 landmarks provides a common 32-dimensional embedding. For an adjacent pair with $n$ source and $m$ target points, $u_i$ and $u'_j$ denote the expression embeddings. Primes denote the later stage.
+
+| Matrix | Shape | Meaning |
+|:--|:--|:--|
+| $P$ | $n\times m$ | Nonnegative transport plan. Entry $P_{ij}$ is joint probability mass and all entries sum to one. |
+| $C$ | $n\times m$ | Cross-stage expression cost $C_{ij}=\|u_i-u'_j\|^2/s_C$. |
+| $D$ | $n\times n$ | Within-source squared distances $D_{ik}=\|z_i-z_k\|^2$. |
+| $D'$ | $m\times m$ | Within-target squared distances $D'_{j\ell}=\|z'_j-z'_\ell\|^2$. |
+
+We take $s_C$ as the median positive cross-stage squared expression distance. The structural scale $s_D$ is the median positive value of $(D_{ik}-D'_{j\ell})^2$ among 10,000 random index quadruples. Separate scaling makes the two weights interpretable.
+
+With uniform priors $a_i=1/n$ and $b_j=1/m$, we minimize the following objective over $P\ge0$ subject to $P^\top\mathbf1=b$.
+
+$$
+\begin{aligned}
+L(P)={}&0.75\sum_{ij} C_{ij}P_{ij}
++\frac{0.25}{s_D}\sum_{ikj\ell}(D_{ik}-D'_{j\ell})^2 P_{ij}P_{k\ell}\\
+&+0.08\,\mathrm{KL}(P\,\|\,ab^\top)
++\mathrm{KL}(P\mathbf1\,\|\,a).
+\end{aligned}
+$$
+
+The first term favors similar expression. The second penalizes two proposed matches if their source cells are close but their target cells are far apart, or vice versa. Within-stage distances tolerate a rotation of the whole embryo.
+
+The first Kullback–Leibler (KL) penalty discourages overly concentrated plans. The second allows source points to supply different amounts of mass while keeping them near the prior. Every target must receive its prescribed share. This combination of one flexible and one fixed marginal makes transport semi-balanced.
+
+We initialize with Sinkhorn iterations on expression cost, then add structural cost and accept only non-increasing updates. A transport-weighted rigid rotation aligns stages without reflection.
+
+## Reference trajectories {#paths}
+
+For stages shared by two plans, we adjust the outgoing marginal to match incoming mass. We then **freeze all three plans**. At each training step we draw 2,000 fresh chains, sampling the first point from the row sums of the first plan and each successor from the current row's conditional probabilities. The plans never change during velocity training or joint training. Updating them from predictions was an exploratory alternative.
+
+Normalize time as $t=(E-6.75)/1.25$ to preserve the unequal intervals. Fit a PCHIP curve $\mu(t)$ through the four knots for each component. Within interval $[u,v]$, one Gaussian draw $\epsilon$ defines the state and its derivative.
+
+$$
+Y_t=\mu(t)+\tau(t)\epsilon,\qquad
+U_t=\dot\mu(t)+\dot\tau(t)\epsilon,\qquad
+\tau(t)=\sigma\frac{(t-u)(v-t)}{v-u}.
+$$
+
+Noise vanishes at knots. We set $\sigma=0.05$ for expression and $0.02$ for position. We recenter and rescale coordinates and adjust velocities by the chain rule. These analytic targets provide supervision without a trained teacher network. They cannot establish lineage.
+
+## Developmental clock {#clock}
+
+All cells collected on one day share the same sampling time. We also estimate which terminal types each cell may reach and how far it has progressed along those branches.
+
+### From terminal types to branch probabilities
+
+The E8.0 landmark annotations define $K$ terminal types. Matrix $B^{(4)}$ contains one-hot rows. For each earlier stage we normalize the rows of its transport plan and propagate the next stage's probabilities backward.
+
+$$
+T^{(k)}_{ij}=\frac{P^{(k)}_{ij}}{\sum_\ell P^{(k)}_{i\ell}},
+\qquad B^{(k)}=T^{(k)}B^{(k+1)},\qquad k=3,2,1.
+$$
+
+A precursor with plausible successors of multiple types retains that uncertainty.
+
+### From graph distance to relative maturity
+
+We build a symmetric 16-nearest-neighbor graph on the 2,048 expression embeddings. Edges carry Euclidean distance scaled by the median positive distance. Minimum-spanning-tree edges bridge disconnected components if needed.
+
+For branch $b$, the four E6.75 landmarks most likely to lead to $b$ serve as roots. Let $d_{ib}$ be the shortest graph distance to the nearest root. Normalize by the 90th percentile of distances among E8.0 cells of that branch, with a floor of 0.1.
+
+$$
+s_b=\max\{0.1,Q_{0.9}(d_{jb}:j\in b\text{ at E8.0})\},
+\qquad a_i^*=\sum_b B_{ib}\min(d_{ib}/s_b,1).
+$$
+
+If expression changes gradually with differentiation, accumulated local distances approximate how far a cell has moved from its early state. Branch-specific normalization prevents a longer path from automatically implying greater maturity.
+
+A network of width 128 predicts progress $a$ and branch probabilities $p$ from scaled expression. It fits $a^*$ with smooth L1 loss and $B_i$ with $\mathrm{KL}(B_i\,\|\,p_i)$. We freeze it after 500 steps. Two same-day cells with progress 0.3 and 0.8 can then receive different velocities. Cells at similar progress can still move in different directions if their branch probabilities differ. These are estimates of relative maturity, sensitive to noise and incorrect matches.
+
+## Hierarchical velocity field {#velocity}
+
+We first pretrain a **neighborhood Transformer**. Its frozen embeddings determine groups. A **separate hierarchical Transformer** learns the velocity map. Both use latent representations, but integration advances 498 expression coordinates and three spatial coordinates.
+
+### Learn which cells exchange information
+
+For each cell, a two-layer Transformer encodes the expression of its 30 nearest spatial neighbors, excluding the cell itself. Attention pooling gives a neighborhood vector. During pretraining we concatenate that vector with the central cell type to reconstruct its expression. After 500 steps, we freeze the encoder, cluster the embeddings into eight classes and separate spatially connected components within classes. Groups larger than 128 cells split recursively along their widest axis.
+
+### Predict velocities from learned features
+
+Project $Y_i=(\tilde x_i,z_i)$ and clock outputs $(a_i,p_i)$ to 128 dimensions. Sampling time modulates the features. Each of two rounds of four-head attention updates cells within groups, pools each group, exchanges information across groups and returns tissue context to cells. A readout predicts expression velocity, spatial velocity and relative mass change.
+
+$$
+h_i=F_\theta(Y,a,p,t,\text{groups})_i\in\mathbb R^{128},
+\qquad (v_{x,i},v_{z,i},q_i)=G_\theta(h_i)\in\mathbb R^{502}.
+$$
+
+We train $F_\theta$ and $G_\theta$ together. The model recomputes $h_i$ from the current state on every velocity evaluation. The integrator uses $v_x,v_z$ to update the state and $q$ to update weights.
+
+The field trains for 4,500 steps at learning rate $10^{-4}$. For the first 1,000 steps it fits only the teacher. Then every eighth step adds measured population supervision. The teacher weight falls linearly from 1 at step 1,000 to 0.1 at step 3,000 and stays there.
+
+## Sparse observation decoder {#decoder}
+
+The decoder has its own encoder. Both branches use the same frozen clock, but their encoders share no weights.
+
+| Module | Representation | When updated |
+|:--|:--|:--|
+| Neighborhood Transformer | 30 neighbors pooled into 128 dimensions | Frozen after neighborhood pretraining |
+| Velocity Transformer | 128 features per cell after tissue interactions | Velocity and joint training |
+| Observation encoder | 498 expression values through 256 hidden units to 64 features | Decoder and joint training |
+
+A continuous prediction tends to leave small positive values where measurements contain exact zeros. We compress each cell's expression into a shared vector $e_i$. We append the mean vector of its 15 nearest cells including itself, the 17 time features $(t,(\sin kt,\cos kt)_{k=1}^8)$, progress and branch probabilities. These shared features allow genes to covary.
+
+For each gene, the decoder estimates detection probability $p_g$, log-intensity mean $\mu_g$ and standard deviation $\sigma_g$.
+
+$$
+B_g\sim\mathrm{Bernoulli}(p_g),\qquad \epsilon_g\sim\mathcal N(0,1),
+\qquad \hat x_g=B_g\min\{x_{\max},\exp(\mu_g+\sigma_g\epsilon_g)\}.
+$$
+
+An undetected gene is exactly zero. Positive values are generated in the released expression units. We bound $\sigma_g$ between 0.05 and 0.5 and set $x_{\max}$ to the larger of 20 and twice the largest training value.
+
+**Pretraining.** Draw 2,000 measured cells from a visible stage. Mask 15% of input entries, add Gaussian noise with standard deviation 0.02 and clip negative values to zero. Reconstruct the original values with the loss below. Train 3,000 steps at $3\times10^{-4}$, evaluating every 250 steps. Select the checkpoint with the lowest mean reconstruction loss across the four stages' held-out cells.
+
+## Joint training and loss definitions {#joint}
+
+Each observed rollout draws one of six forward stage pairs. E7.5 to E8.0 spans the test time and gets probability 0.5. The other five pairs get 0.1 each. Draw 2,000 cells from each stage and rotate both clouds together. Integrate the source cells forward, decode their endpoint and compare populations. Detection uses hard samples on the forward pass and a smooth approximation for gradients.
+
+At update $s$, let $I_s=1$ every fourth step and zero otherwise. The velocity target applies every step. The full rollout updates both branches every fourth step.
+
+$$
+L_s=0.1L_{\mathrm{vel}}+I_s\left(L_{\mathrm{group}}+0.1L_{\mathrm{clock}}
+ +0.01L_{\mathrm{mass}}+0.1L_{\mathrm{rec}}\right).
+$$
+
+We use AdamW for 4,500 updates with gradient norm capped at 1. Learning rates are $10^{-4}$ for the field and $3\times10^{-5}$ for the decoder. The four-stage fit uses the last checkpoint.
+
+### Velocity loss
+
+Normalize each velocity error by the corresponding reference mean square $s_x$ or $s_z$. The final term discourages large mass rates.
+
+$$
+L_{\mathrm{vel}}=\frac{\mathrm{MSE}(v_x,U_x)}{s_x}+
+\frac{\mathrm{MSE}(v_z,U_z)}{s_z}+0.001\,\mathbb E[q^2].
+$$
+
+### Clock loss
+
+Let $(a_i^0,p_i^0)$ be initial progress and branch probabilities, $(\hat a_i,\hat p_i)$ the clock readings after decoding and $(\bar a,\bar p)$ the measured target averages. Particle weights $w_i$ sum to one. Confidence $c_i=1-H(p_i^0)/\log K$ decreases with the entropy $H$ of the initial branch probabilities.
+
+$$
+\begin{aligned}
+ L_{\mathrm{clock}}={}&\frac1N\sum_i c_i[a_i^0-\hat a_i-0.02]_+^2\\
+ &+\left(\sum_iw_i\hat a_i-\bar a\right)^2
+ +\frac1K\left\|\sum_iw_i\hat p_i-\bar p\right\|_2^2.
+\end{aligned}
+$$
+
+Here $[u]_+=\max(u,0)$. Only backward shifts beyond 0.02 are penalized. The other terms match average progress and branch proportions while allowing different individual speeds.
+
+### Weight and reconstruction losses
+
+The KL divergence from uniform weights, $L_{\mathrm{mass}}=\sum_iw_i\log(Nw_i)$, discourages repeated sampling of a few dominant particles.
+
+For the target cells we corrupt inputs as in pretraining. Let $y=\mathbf1[x>0]$ and let $p$ denote detection probability. Binary cross-entropy averages over all entries. Gaussian negative log-likelihood on log intensity averages over positives only, dropping the additive constant.
+
+$$
+\begin{aligned}
+L_{\mathrm{rec}}={}&-\mathbb E[y\log p+(1-y)\log(1-p)]\\
+&+0.2\,\mathbb E_{x>0}\left[\frac{(\log x-\mu)^2}{2\sigma^2}+\log\sigma\right].
+\end{aligned}
+$$
+
+### Seven population losses
+
+For each time pair, copy the source as a baseline prediction on eight independent draws. Divide each loss by the absolute mean of its baseline, floored at $10^{-4}$, to obtain $l_m$. The radius is interpolated separately, so the shape group retains a denominator of three with only two trainable terms.
+
+$$
+\begin{aligned}
+L_{\mathrm{group}}=\tfrac14\big[&
+0.5(l_{\mathrm{DES}}+l_{\mathrm{DCS}})+0.6l_{\mathrm{MMD}}+0.4l_{\mathrm{CSS}}\\
+&+(l_{\mathrm{SDD}}+l_{\mathrm{ODS}})/3+l_{\mathrm{NFS}}\big].
+\end{aligned}
+$$
+
+These differentiable losses are minimized. The official scorer computes the reported skills separately. Let $d_g$ be the weighted predicted mean minus the source mean for gene $g$, and $u_g$ the corresponding measured change.
+
+1. **DES · Ranking and amplitude.** For each measured upregulated set ($s=1$) or downregulated set ($s=-1$), compare every member $g$ with nonmembers $h$. Average $0.1\log(1+\exp[-s(d_g-d_h)/0.1])$ within each set, then across nonempty sets. Add half the smooth L1 loss on the residual $(d_g-u_g)/(|u_g|+0.25)$ over changing genes.
+2. **DCS · Direction.** Soft-rank the two change vectors, center them and regress out the centered ranks of the source means. For residuals $a,b$ use $1-a^\top b/\sqrt{(\|a\|^2+0.01)(\|b\|^2+0.01)}$. The soft rank of $v_g$ averages $\mathrm{sigmoid}((v_g-v_h)/\tau)$ over $h$, where $\tau=0.2\max(\mathrm{sd}(v),0.05)$.
+3. **MMD · Expression distribution.** Project into 30 target expression principal components. Sum the two within-population mean kernels and subtract twice the cross-population mean. Exclude self-pairs and renormalize. Predictions use particle weights and targets are uniform. Average Gaussian kernels using multipliers 0.25, 0.5, 1, 2 and 4 on the inverse median positive squared distance.
+4. **CSS · Gene-pair variation.** Sample 4,096 of 8,192 fixed gene pairs. Compute $\sum_iw_i\sqrt{|\hat x_{ig}-\hat x_{ih}|}$ per pair and average squared deviations from full-stage target means.
+5. **SDD · Pairwise distances.** Sample 16,384 pairs of distinct cells on each side. Average absolute differences between sorted distances and add 0.1 times the RMS difference of coordinate covariance eigenvalues.
+6. **ODS · Soft occupancy.** After principal-axis alignment, use $o_c=1-\exp[-N\sum_iw_i\exp(-4\|c-z_i\|^2/\delta^2)]$ at grid center $c$ with spacing $\delta$. Compute $o'$ using uniform target weights. Minimize $1-2o^\top o'/(\|o\|^2+\|o'\|^2)$ over four orientation-preserving sign choices. Average over $8^3$ and $16^3$ grids.
+7. **NFS · Neighborhood distribution.** Replace each expression profile with the mean of 15 spatial neighbors including itself. Recompute MMD in the target neighborhood PCA space. Use all measured target cells to find target neighbors and the current predicted cloud for predicted neighbors.
+
+## Spatial correction at fixed radius {#shape}
+
+**The correction preserves the input center and RMS radius.** The [export step](#export) determines the target radius by log interpolation. Both E7.75 submissions have radius 255.16.
+
+An elongated cloud and a spherical one can have identical radii while occupying different voxels. Our first submission scored 93.5 on radius and only 4.1 on occupancy. We froze the main model, expression and resampling identities to isolate the effect of moving cells.
+
+### Shape transformation
+
+For input cloud $S$, center $c$, radius $r$ and principal axes $R$, write $Z=(S-c)R/r$. A shared network of width 32 reads the squared axis coordinate, squared radial distance, axis variance and elapsed time for each cell and axis. Interpolating adjacent output-layer parameters at the target time gives $f_{ij}$.
+
+$$
+\begin{aligned}
+d&=\min(\Delta E/0.5,2),\qquad
+V_{ij}=Z_{ij}\exp[0.2d\tanh f_{ij}],\\
+S'&=c+r\,\frac{V-\bar V}{r(V)}R^\top.
+\end{aligned}
+$$
+
+The correction vanishes at the source. For E7.5 to E7.75, $d=0.5$. Recentering and rescaling by the deformed cloud's RMS radius $r(V)$ undo changes in global translation and size.
+
+### Training the corrector
+
+Cache forecasts for all six visible pairs with two sampling seeds. Draw equal-sized clouds of 512, 1,024 or 2,000 cells from predictions and targets. No cell-to-cell labels are needed.
+
+$$
+\begin{aligned}
+L_{\mathrm{shape}}={}&0.7D_{16}+0.3D_8+0.3L_{\mathrm{dist}}\\
+ &+0.3L_{\mathrm{proj}}+0.5L_{\mathrm{edge}}+0.05L_{\mathrm{move}}.
+\end{aligned}
+$$
+
+- $D_m$ is one minus binary occupancy Dice on an $m^3$ grid. The backward pass uses trilinear assignment.
+- $L_{\mathrm{dist}}$ compares 4,096 sorted pairwise distances. $L_{\mathrm{proj}}$ compares sorted projections on 24 random directions. Both use mean absolute differences.
+- $L_{\mathrm{edge}}$ averages squared log length ratios of the original eight-neighbor edges. $L_{\mathrm{move}}$ is the mean squared coordinate displacement.
+
+The development study selected 400 updates. We initialized a fresh corrector on the four-stage predictions and trained with AdamW, learning rate $10^{-3}$ and gradient norm limit 1.
+
+## E7.75 inference and export {#export}
+
+1. **Initialize.** Freeze the joint model at update 4,500. Draw 2,000 E7.5 cells using seed 42. Scale expression, apply the saved center, radius and rotation, start with equal particle weights and assign spatial groups.
+2. **Integrate.** Take four Euler steps of $h=0.05$ from normalized time 0.6 to 0.8, keeping the initial grouping. Recompute clock and velocity each step. Clip expression velocities to $[-50,50]$ and spatial velocities to $[-10,10]$. Advance $Y\leftarrow Y+hv$ and clamp expression at zero. For $g_i=2\tanh(q_i/2)$ update log weights by $\lambda_i\leftarrow\lambda_i+h(g_i-\sum_j w_jg_j)$, then take $w=\mathrm{softmax}(\lambda)$. Recenter and rescale coordinates using the new weights.
+3. **Decode once.** Recompute 15-neighbor features at the endpoint. Draw detection and positive intensities using seed 10,042. Preserve exact zeros and the released units in the $2{,}000\times498$ matrix.
+4. **Resample paired rows.** Draw one $u$ uniformly in $[0,1)$ with seed 42. Locate each $(k+u)/N$ in the cumulative weight intervals, for $k=0,\ldots,N-1$. Index both arrays with the same choices. The 2,000 exported rows come from 1,816 distinct particles.
+5. **Restore tissue size.** Recenter the resampled cloud with equal weights and scale it to unit radius. At the midpoint, linear interpolation of log radius gives the geometric mean $r_{7.75}=\sqrt{r_{7.5}r_{8.0}}\approx255.16$. Multiply the unit cloud by this value.
+6. **Write the first submission.** Drop `AI646519`, retain 497 genes in panel order and assign unique row identifiers. Save `.X` and `.obsm['spatial_3D']` to compressed H5AD without training labels.
+7. **Correct and verify.** Read the first submission, change only coordinates and reload the final file. Check gene order, dimensions, finite values, nonnegative expression, exact equality of both expression matrices and relative radius change below $10^{-6}$.
+
+## Design comparison {.unnumbered #comparison}
+
+| Section | ChronoTILE | Our design |
+|:--|:--|:--|
+| [4.1 Input](#scale) | Combines expression and 2D coordinates. | Scale genes across stages and separate 3D size from shape. |
+| [4.2 Matching](#fgw) | Uses proliferation scores as a source prior in FGW. | Use a uniform prior on 512 landmarks per stage and align 3D coordinates. |
+| [4.3 Paths](#paths) | Samples chains and fits noisy PCHIP paths. | Reconcile intermediate marginals and adjust spatial velocities for normalization. |
+| [4.4 Clock](#clock) | Conditions cells on common time and neighborhood context. | Add cell-specific maturity and soft fate probabilities. |
+| [4.5 Field](#velocity) | Learns expression and 2D spatial velocities with multiscale attention. | Predict 3D motion and relative mass changes while reducing teacher weight. |
+| [4.6 Decoder](#decoder) | Uses a reconstruction decoder only for neighborhood training. | Add independent endpoint detection and positive-intensity heads. |
+| [4.7 Joint fit](#joint) | Regresses directly on analytic velocities. | Also integrate to measured stages and supervise decoded populations. |
+| [4.8 Correction](#shape) | Evaluates integrated coordinates with point-to-shape and shape-to-point distances. | Optimize binary occupancy while preserving expression and radius. |
+| [4.9 Export](#export) | Integrates from the earliest observed slice. | Start at E7.5, resample paired rows, interpolate radius and correct the shape. |
+
+The original design follows [Demetci et al., Figure 1, Section 3 and Appendices B–D](https://openreview.net/forum?id=enjO6tMfue). The next chapter distinguishes controlled comparisons from changes evaluated together.

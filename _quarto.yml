@@ -1,0 +1,46 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - img/cloud-data.js
+    - img/submissions.svg
+    - img/chronotile-figure-1.png
+    - cloud.js
+
+book:
+  title: "T2 Embryo Interpolation"
+  subtitle: "Virtual Embryo Challenge 2026 · Algorithm report"
+  favicon: img/mark.svg
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - problem.qmd
+    - challenges.qmd
+    - chronotile.qmd
+    - method.qmd
+    - experiments.qmd
+    - discussion.qmd
+    - references.qmd
+  page-footer:
+    left: "Virtual Embryo Challenge 2026 · T2"
+    right: "[Methods](method.qmd) · [Results](experiments.qmd#test)"
+
+lang: en
+format:
+  html:
+    theme:
+      light: [flatly, book.scss]
+      dark: [solar, book.scss]
+    css: styles.css
+    html-math-method: mathml
+    toc-depth: 2
+    smooth-scroll: false
+    link-external-newwindow: true
+    fig-responsive: true
+    grid:
+      body-width: 840px
+      sidebar-width: 265px
+      margin-width: 240px
+
+    include-after-body: tables.html
