@@ -1,0 +1,126 @@
+/* Keep the Flatly/Solar book navigation and adapt the report content. */
+img,video,iframe {max-inline-size:100%;block-size:auto}
+body {--ink:#183548;--sea:#046f68;--line:#c9dadc;--wash:#eff7f6;--new:#a54824;--blue:#2b6198;}
+body.quarto-dark {--ink:#f3f4ec;--sea:#79e1cf;--line:#39606a;--wash:#103c46;--new:#ffaf80;--blue:#8fc4fa;color:#d1e1e1}
+main h1,main h2,main h3,main strong,#quarto-sidebar .sidebar-title a {color:var(--ink)}
+main h1,main h2,.sidebar-title {letter-spacing:-.03em}
+main h1 {font-weight:720;line-height:1.12}
+main h2 {margin-top:2.25rem}
+main h3 {margin-top:1.65rem}
+main a:not(.anchorjs-link),#quarto-sidebar a.active,nav#TOC a.active{color:var(--sea);text-underline-offset:3px}
+main a:hover {text-decoration-thickness:2px}
+#quarto-sidebar .sidebar-title {font-size:1.28rem;font-weight:700;line-height:1.22}
+.sidebar-item {padding-bottom:.3rem}
+.sidebar-item .chapter-number {display:inline-block;min-width:1.3em}
+.subtitle {color:var(--sea);font-weight:500;font-size:1rem;letter-spacing:.012em}
+#title-block-header {margin-bottom:1.3rem}
+.report-byline {font-size:.93rem;line-height:1.65}
+.report-byline p {margin:0}
+.report-byline strong {display:inline-block;min-width:5.8em}
+.report-byline a {white-space:nowrap}
+#overview > h1 {font-size:1.22rem;letter-spacing:0}
+#overview>p:first-of-type {font-size:1.09rem}
+.reading-link {display:inline-block;font-weight:600;margin:0 1.3rem .5rem 0}
+main table.table {font-size:.9rem;line-height:1.45;margin-bottom:1.25rem;color:inherit}
+main table thead {background:var(--wash);color:var(--ink)}
+main table td, main table th {font-variant-numeric:tabular-nums;border-color:var(--line)}
+main table strong {color:var(--sea)}
+main table code {white-space:nowrap}
+main table tbody tr:hover {background:var(--wash)}
+.scroll-table {overflow-x:auto;margin:1.15rem 0;max-width:100%}
+.scroll-table table.table {margin:0}
+.scroll-table table:has(th:nth-child(4)) {min-width:32rem}
+.scroll-table table:has(th:nth-child(5)) {min-width:39rem}
+#comparison table, #decoder table, #fgw table {min-width:32rem}
+@media(max-width:680px) {
+  main .scroll-table table {font-size:.82rem}
+  .scroll-table table th,.scroll-table table td {padding:.42rem}
+  .scroll-table table th:first-child,.scroll-table table td:first-child {position:sticky;left:0;background:var(--bs-body-bg);box-shadow:1px 0 var(--line)}
+  .scroll-table table th:first-child {background:var(--wash)}
+  .scroll-table table td:first-child {max-width:8.8rem}
+  .scroll-table table td,.scroll-table table th {overflow-wrap:normal;word-break:normal}
+}
+.scroll-equation {display:block;max-width:100%;overflow-x:auto;padding:.5rem 0}
+.scroll-equation math {width:max-content;min-width:100%}
+main math[display="inline"] {display:inline-block;vertical-align:middle;overflow-x:auto;max-width:100%}
+#fgw .table col:nth-child(1) {width:13% !important}
+#fgw .table col:nth-child(2) {width:16% !important}
+#fgw .table col:nth-child(3) {width:71% !important}
+.scroll-table:focus-visible,.scroll-equation:focus-visible {outline:2px solid var(--sea)}
+
+main li {margin-bottom:.45rem}
+figcaption, .quarto-dark figcaption {color:inherit;opacity:.82;font-size:.88rem;line-height:1.55}
+.embryo-timeline {width:100%;margin:1.35rem 0 0}
+.embryo-timeline ol {display:grid;grid-template-columns:repeat(6,1fr);position:relative;list-style:none;padding:0;margin:0 0 .65rem}
+.embryo-timeline ol::before {content:"";position:absolute;top:calc(2rem - 1px);left:8.333%;right:8.333%;height:2px;background:var(--line)}
+.embryo-timeline li {position:relative;text-align:center;margin:0;color:var(--sea);font-size:.83rem;font-weight:600}
+.embryo-timeline li:nth-child(2) {grid-column:3}
+.embryo-timeline .validation {color:var(--blue)}
+.embryo-timeline .test {color:var(--new)}
+.embryo-timeline strong {display:block;line-height:1.2rem;font-size:1rem;font-variant-numeric:tabular-nums}
+.embryo-timeline strong::after {content:"";display:block;width:.7rem;height:.7rem;border-radius:50%;margin:.45rem auto;background:currentColor;box-shadow:0 0 0 3px var(--bs-body-bg)}
+.embryo-timeline li strong {color:inherit}
+.embryo-timeline .test strong::after {border-radius:2px;transform:rotate(45deg)}
+@media(max-width:680px) {
+  .embryo-timeline ol {grid-template-columns:repeat(5,1fr);margin-inline:-.5rem}
+  .embryo-timeline ol::before {left:10%;right:10%}
+  .embryo-timeline li:nth-child(2) {grid-column:auto}
+  .embryo-timeline li {font-size:clamp(.64rem,2.9vw,.8rem)}
+  .embryo-timeline strong {font-size:.84rem}
+}
+figure.cover {margin:1.4rem 0 1.6rem}
+.scene {display:grid;grid-template-columns:39% 61%;position:relative;background:radial-gradient(ellipse at 70% 55%,#17535b 0%,#0f3546 35%,#0a2437 82%);border-radius:12px;color:#d4edf3;overflow:hidden}
+.headline {align-self:center;padding:0 0 1.4rem 2rem}
+.eyebrow {text-transform:uppercase;letter-spacing:.13em;font-weight:650;color:#88e4d4;font-size:.76rem}
+.scene #points-score {display:block;font-weight:650;font-size:clamp(3.3rem,6vw,4.9rem);font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-.055em;line-height:1.25}
+.score-caption,.winner-score,.plot-key {font-size:.83rem}
+.winner-score {margin-top:.2rem}
+.winner-score strong {color:#98e6d7;font-weight:700}
+.switch {margin-top:1.25rem;display:inline-flex;border-radius:8px;border:1px solid #659398;padding:3px}
+.scene button {background:none;color:inherit;font:inherit;font-weight:560;border:none;border-radius:5px;cursor:pointer}
+.switch button {font-size:.88rem;min-width:4.15rem;padding:.3rem .7rem}
+.switch button[aria-pressed=true] {background:#98e6d7;color:#0c3640}
+.scene button:focus-visible,.scene canvas:focus-visible {outline:2px solid white;outline-offset:-2px}
+.scene button:hover {box-shadow:inset 0 0 0 1px #c8ece5}
+.plot {display:grid;position:relative;min-width:0}
+.plot canvas {width:100%;height:clamp(330px,32vw,410px);cursor:grab;touch-action:none}
+.plot canvas:active {cursor:grabbing}
+.scene .reset-view {position:absolute;right:.8rem;bottom:.75rem;padding:.25rem .5rem;font-size:.79rem;color:#cbebef}
+.plot-key {position:absolute;bottom:1.05rem;left:2rem;display:flex;gap:1.1rem;font-size:.75rem}
+.plot-key span:before {display:inline-block;content:"";border-radius:50%;width:.55rem;height:.55rem;background:#75dbcf;margin-right:.36rem}
+.plot-key span+span:before {background:#ffad66}
+.pipeline {margin:1.3rem 0;font-size:.93rem;line-height:1.45}
+.pipeline .key {display:flex;gap:1.2rem;margin-bottom:.8rem;font-weight:700}
+.keep {color:var(--sea)} .adapt {color:var(--blue)} .new {color:var(--new)}
+.pipeline .stage {border:1px solid var(--line);border-left:4px solid var(--sea);padding:.92rem 1.08rem;border-radius:6px;min-width:0}
+.pipeline .stage.addition {border-left-color:var(--new)}
+.pipeline .stage.wide {background:var(--wash)}
+.pipeline .stage>a {font-weight:700;text-decoration:none;color:var(--ink);font-size:1.02em}
+.pipeline .stage>a:hover {text-decoration:underline}
+.pipeline small {font-weight:600;color:var(--sea);font-variant-numeric:tabular-nums}
+.pipeline .wide small {float:right}
+.pipeline .stage p {margin:.4rem 0 0}
+.pipeline .stage p a {white-space:nowrap;font-weight:650;font-size:.85em}
+.pipeline .stage b {margin-right:.2rem}
+.pipeline .pair {display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:.85rem 0}
+.pipeline .pair small {display:block;margin-top:.45rem}
+.pipeline .branches,.pipeline .down {text-align:center;font-weight:650;color:var(--sea)}
+.pipeline .branches {margin-top:1rem}
+.pipeline .merge {width:50%;border:solid var(--sea);border-width:0 2px 2px;height:.75rem;margin:-.85rem auto .9rem;position:relative}
+.pipeline .merge:after {content:"↓";position:absolute;top:.34rem;left:calc(50% - .35rem);font-size:1.1rem;color:var(--sea)}
+@media(max-width:680px) {
+  main h1 {font-size:1.9rem}
+  main h2 {font-size:1.45rem}
+  .scene,.pipeline .pair {grid-template-columns:1fr}
+  .scene {padding-bottom:2.4rem}
+  .plot canvas {height:clamp(260px,78vw,350px)}
+  .headline {padding:1.15rem 1.1rem 0}
+  .scene #points-score {font-size:2.8rem}
+  .switch {position:absolute;right:.8rem;top:1.02rem}
+  .switch button {min-width:3.1rem;padding:.3rem .48rem}
+  .plot-key {left:1.05rem;gap:.7rem;bottom:.85rem;font-size:.7rem}
+  .scene .reset-view {bottom:-1.8rem;right:.4rem;font-size:.7rem}
+  .pipeline .wide small {display:block;float:none}
+  .pipeline .merge {width:0;border:0}
+}
+@media print {.scene,.switch,.plot {print-color-adjust:exact}.scene button{display:none}}
