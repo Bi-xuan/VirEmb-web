@@ -1,0 +1,231 @@
+# Training and forecasting
+
+A measured E10.5 cell supplies the sparse count pattern. A neural network estimates how the cell's expression changes. Sampling determines how many cells of each type appear in the forecast.
+
+$$
+x_{\mathrm{src}}\sim\pi,\quad z_0=\mathrm{Enc}(x_{\mathrm{src}}),\quad
+\hat x=\mathrm{Fold}\big(x_{\mathrm{src}},z_0,\Phi_v(z_0,T)\big).
+$$
+
+Here $\pi$ describes [source selection](t1-sampling.qmd#composition), $\Phi_v$ integrates a velocity field for $T$ model-days, and Fold transfers the resulting changes back to the source counts.
+
+## From training to submission {#pipeline}
+
+::: {.pipeline .heart-pipeline}
+::: {.pair}
+::: {.lane}
+**Train once**
+
+::: {.stage}
+[Recover counts](t1-problem.qmd#inputs)
+
+58,823 nuclei from E8.5, E9.5 and E10.5. Recover each library size and 32,285 counts.
+:::
+
+::: {.stage}
+[Learn a representation](#representation)
+
+Pretrain a 50-dimensional VAE for 30,000 steps.
+:::
+
+::: {.stage}
+[Fit the velocity fields](#flow)
+
+Update soft pairs in each minibatch. Train for 2,500 steps per seed.
+:::
+
+::: {.stage .wide}
+[Build nine members](#ensemble)
+
+Three seeds × three checkpoints. Fit a [count head](#head) for each encoder.
+:::
+:::
+
+::: {.lane}
+**Generate E12.5**
+
+::: {.stage .addition}
+[Choose 5,118 sources](t1-sampling.qmd#composition)
+
+Weight types, then [select by depth](t1-sampling.qmd#depth) within each type.
+:::
+
+::: {.stage .addition}
+[Move in latent space](#distance)
+
+Use one member per cell for 1.5 model-days.
+:::
+
+::: {.stage .addition}
+[Rescale source counts](#decode)
+
+Use that member's head at both endpoints.
+:::
+
+::: {.stage .addition}
+[Adjust expression](t1-sampling.qmd#direction)
+
+Add two class-specific shifts and [restore 133 genes](t1-sampling.qmd#genes).
+:::
+
+::: {.stage .addition .wide}
+[Export the prediction](#export)
+
+Round, normalize and take log1p.
+:::
+:::
+:::
+:::
+
+Read each column from top to bottom. The trained members supply the motion and count changes. The remaining generation steps use the data directly. The [two algorithms](t1-sampling.qmd#algorithms) summarize the complete workflow.
+
+## Learning the representation {#representation}
+
+**Design.** The variational autoencoder has a $32{,}285\to1024\to1024$ encoder with SiLU activations. It outputs 50 posterior means $m$ and 50 log variances $\log\sigma^2$. At training time we sample $z=m+\sigma\odot\epsilon$ with $\epsilon\sim\mathcal N(0,I)$. The symmetric decoder ends in softplus to keep its outputs nonnegative.
+
+$$
+\mathcal L_{\mathrm{VAE}} =
+\operatorname{mean}_g (x_g-D_g(z))^2+
+0.001\operatorname{mean}_j\frac{m_j^2+\sigma_j^2-1-\log\sigma_j^2}{2}.
+$$
+
+The first term reconstructs log expression. The second regularizes the posterior against a standard normal distribution. We average both over cells. We reserve 10% for internal monitoring during pretraining.
+
+After 30,000 steps, we continue updating the VAE during field training. **The flow-matching gradient stops at the encoded positions.** Reconstruction and a small global alignment term can still update the encoder. At inference, $z_0=m$.
+
+**Analysis.** A negative-binomial (NB) reconstruction objective fitted counts well, but gave a weaker direction signal than mean squared error (DCS 0.08 vs. 0.13, total 54.1 vs. 56.1). Nearest-neighbor cell-type accuracy was 0.87–0.89 in the MSE representation and 0.52 in gene space. Letting flow matching update the encoder shrank displacements about fivefold and reduced the score from 60.4 to 57.3. Moving stages closer made the regression easier while suppressing the change we wanted to predict.
+
+## Matching cells and learning motion {#flow}
+
+**Design.** We train an autonomous field $v(z)$ with input and output width 50, two residual blocks of width 1,024 and an initially zero output layer. A second field $v_b$ supports backward matching. Only the forward field is needed for prediction.
+
+1. Choose E8.5 → E9.5 or E9.5 → E10.5 at random. Encode 64 cells from each side as $a_i$ and $b_j$.
+2. For the first 500 updates, use $C_{ij}=\lVert a_i-b_j\rVert^2/50$. Then measure the error after one forward or backward step over interval $\Delta t$ and average the two costs.
+
+$$
+C_{ij}=\frac{\lVert a_i+\Delta t\,v(a_i)-b_j\rVert^2+
+\lVert a_i-b_j+\Delta t\,v_b(b_j)\rVert^2}{100}.
+$$
+
+3. Recompute the transport plan on **every minibatch** using semi-relaxed Sinkhorn. Each target receives exactly $1/64$ of the mass. The source totals can vary, with a penalty for departing from uniformity.
+
+$$
+P^*=\arg\min_{P\ge0,\ P^\top\mathbf1=\nu}
+\langle P,C\rangle-0.05H(P)+0.3\,\mathrm{KL}(P\mathbf1\Vert\mu).
+$$
+
+Here $P_{ij}$ is the mass sent from $i$ to $j$, $H$ is entropy, and $\mu,\nu$ are uniform distributions. Entropy smooths the assignments. The KL penalty moderates variation in the row sums. An expanding population can contribute more mass per source.
+
+4. Keep the eight largest entries in each row. Divide by their total over **all** retained pairs to get weights $w_{ij}$. Draw $\alpha$ uniformly on $[0,1]$ for each pair and set $z_\alpha=(1-\alpha)a_i+\alpha b_j$.
+5. Regress the velocity against the slope of the straight segment. For each field $f$ we use
+
+$$
+\mathcal L(f)=\sum_{i,j\ {\mathrm{retained}}} w_{ij}
+\mathbb E_\alpha\frac{\lVert f(z_\alpha)-(b_j-a_i)/\Delta t\rVert^2}{50}.
+$$
+
+The two fields use the same slope because backward integration uses a negative time step. The sum of both losses is $\mathcal L_{\mathrm{FM}}$.
+
+6. Optimize $\mathcal L_{\mathrm{VAE}}+0.01\mathcal L_{\mathrm{FM}}$. Every tenth step, add $0.001\mathcal L_{\mathrm{align}}$. For alignment, sample 32 cells per stage, integrate from E8.5 to both later stages and compare the resulting latent populations with the observed ones by OT. Use AdamW, learning rate $10^{-4}$, weight decay $10^{-5}$ and a gradient norm cap of 1.
+
+**Analysis.** Across three seeds, some rows carried almost no mass while the largest carried 1.4–2.8 times their uniform share. The eight retained pairs per row preserved 91–98% of total mass. This limits the contribution from distant pairs. Source relaxation gained 1.3 points on average. We did not separately ablate the later cost, backward field or global alignment.
+
+## Nine members, one trajectory per cell {#ensemble}
+
+**Design.** For seeds 42, 43 and 44, save the models at steps 1,250, 1,750 and 2,500. Attach a separate NB count head to each checkpoint. Randomly assign each source cell to one of the nine members and use that member's encoder, field and head throughout its trajectory.
+
+**Analysis.** Single-seed scores ranged from 56.6 to 60.3. Averaging velocities can cancel opposing changes and narrow the distribution. Mixing complete cell predictions preserves variation and gained 0.8 points in the [full backtest](t1-experiments.qmd#validation).
+
+## Choosing the forecast distance {#distance}
+
+**Design.** We measure the mean straight-line distance between the start and end of each latent trajectory.
+
+$$
+d(T)=\frac1N\sum_i\lVert\Phi_v(z_{0,i},T)-z_{0,i}\rVert_2.
+$$
+
+The integration duration $T$ is an inference choice. First we trained on E8.5 and E9.5, held the decoder fixed and scored forecasts of E10.5 from two starting stages. Scores below show the target half and holdout half. We used three checkpoints, five redraws, a zero threshold of three counts, fixed technical genes and no external shift.
+
+| Source | Model-days | Distance | Target | Holdout |
+|:--|--:|--:|--:|--:|
+| E9.5 | 0.5 | 2.4 | 54.6 | 56.4 |
+| E9.5 | 1.0 | 6.2 | 59.3 | 61.2 |
+| E9.5 | **1.5** | **12.4** | **60.7** | **61.5** |
+| E9.5 | 2.0 | 23.0 | 45.1 | 44.8 |
+| E8.5 | 1.0 | 2.8 | 45.8 | 47.0 |
+| E8.5 | 1.5 | 5.0 | 53.3 | 55.1 |
+| E8.5 | 2.0 | 8.8 | 58.3 | 60.1 |
+| E8.5 | **2.5** | **15.2** | **59.8** | **60.7** |
+| E8.5 | 3.0 | 26.1 | 44.9 | 44.6 |
+
+**Analysis.** At two model-days, the E8.5 forecast scored 58.3 while the E9.5 forecast scored 45.1. Both peaked near a displacement of 12–15. At distances of 23–26, MMD and CSS fell sharply while the direction metrics barely moved. The predicted cells had drifted outside the target distribution. The grid has no measurements between 15.2 and 23.0.
+
+For the final ensemble we could measure displacement from E10.5, but we could not score the hidden target. Durations of 1, 1.5, 1.75 and 2 produced distances of 6.2, **12.3**, 16.5 and 21.7. We chose **1.5 model-days** and integrated by fourth-order Runge–Kutta (RK4) with step 0.1. Undershooting had cost roughly 1.5 points in the backtest, while overshooting cost about 15.
+
+This transfer assumes comparable latent scales. Mean distances to stage centers were 4.6–5.0 in development and 4.3–4.7 after refitting. In the final model, a one-day rollout from E9.5 best matched E10.5 in latent space, yet the decoded score peaked at 1.5–2 days. Extra displacement may compensate for changes lost during decoding. **Model-days do not measure biological age.**
+
+## Fitting the count head {#head}
+
+**Design.** Freeze each checkpoint and cache its posterior means and log variances. A separate network $h$ with two 1,024-unit SiLU layers predicts the fraction of each cell's molecules attributable to each gene.
+
+$$
+\rho(z)=\mathrm{softmax}(Wh(z)+b),\qquad
+\mu_g=L\rho_g(z),\qquad
+\operatorname{Var}(c_g)=\mu_g+\mu_g^2/\theta_g.
+$$
+
+The proportions sum to one within a cell. $L$ supplies the library size and the gene-specific dispersion $\theta_g$ accounts for excess variance. Minimize the negative of the following log likelihood, averaged over cells.
+
+$$
+\begin{aligned}
+\log p(c\mid z,L)=\sum_g \bigg[
+&\log\frac{\Gamma(c_g+\theta_g)}{\Gamma(\theta_g)\Gamma(c_g+1)}\\
+&+\theta_g\log\frac{\theta_g}{\theta_g+\mu_g}
++c_g\log\frac{\mu_g}{\theta_g+\mu_g}\bigg].
+\end{aligned}
+$$
+
+Initialize $b_g$ from the log mean gene fraction and $\log\theta_g=0$. Choose a stage uniformly, draw 64 cells without replacement and sample their posteriors. Train only the head and log dispersions for 30,000 AdamW steps with the same learning rate, weight decay and gradient cap as above. Development heads exclude E10.5 and 1,706 E9.5 reference cells. Final heads use all three stages.
+
+**Analysis.** Equal stage sampling keeps E10.5 from dominating. Posterior sampling constrains the head around measured positions, which matters when we query an extrapolated endpoint. Each encoder defines its own coordinate system, so each needs a matching head. The NB likelihood captures count variability during training. At generation time we use only the proportions.
+
+## Applying fold changes {#decode}
+
+**Design.** Evaluate the same head at the start and end. Write $\delta_g=L(\rho_g(z_T)-\rho_g(z_0))$. The expected count is
+
+$$
+e_g=\begin{cases}
+c_g\,\rho_g(z_T)/\rho_g(z_0) & c_g>0,\\
+\max(0,\delta_g)\,\mathbf1\{\delta_g\ge\kappa\} & c_g=0.
+\end{cases}
+$$
+
+A ratio preserves a detected gene's deviation from the fitted mean. For zeros, a positive increment can introduce a new count. The threshold $\kappa$ was 3 in the first submission and 0 in the second. The generator calls this threshold `tau`. It is separate from the training transport penalty of 0.3.
+
+### One cell with 10,000 UMIs {#example}
+
+These illustrative numbers use $\kappa=0$ and omit the later class adjustments.
+
+| Gene | Source | Start fraction | End fraction | Expected | Rounded result |
+|:--|--:|--:|--:|--:|:--|
+| A | 20 | 0.00120 | 0.00180 | 30 | 30 |
+| B | 5 | 0.00040 | 0.00030 | 3.75 | 4 with probability 0.75, else 3 |
+| C | 1 | 0.00010 | 0.00004 | 0.4 | 1 with probability 0.4, else 0 |
+| D | 0 | 0.00002 | 0.00008 | 0.6 | 1 with probability 0.6, else 0 |
+| E | 0 | 0.00005 | 0.00002 | 0 | 0 |
+
+For A, the head predicts 12 molecules initially and 18 later. The source actually contains 20, so we multiply 20 by 1.5 to get 30. Gene C can disappear. D can turn on, although the first submission's threshold would have kept it at zero.
+
+**Analysis.** In a matched-depth E8.5 to E9.5 check, direct NB sampling scored 71.7 against 88.0 for fold changes. Sampling had looked favorable with a shallower target, where it could benefit from losing counts. The final decoder instead keeps the measured pattern and uses stochastic rounding to return to the count grid.
+
+## Restoring integer counts and exporting {#export}
+
+First compute $y=\log(1+10^4e/L)$. Apply the [class shifts](t1-sampling.qmd#direction), then restore the [technical genes](t1-sampling.qmd#genes). Clip negative log values to zero and convert back to fractional counts $u_g=L(\exp(\max(0,y_g))-1)/10^4$.
+
+$$
+k_g=\lfloor u_g\rfloor+\mathrm{Bernoulli}(u_g-\lfloor u_g\rfloor),
+\qquad
+\hat x_g=\log\left(1+\frac{10^4k_g}{\sum_j k_j}\right).
+$$
+
+Rounding preserves the expectation. The denominator uses the **new** total, which can differ from $L$. The median output-to-source count ratio was 1.18 in the final submission. The generator verifies that every output is finite and nonnegative and every row has positive total count.

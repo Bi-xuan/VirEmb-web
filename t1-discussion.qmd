@@ -1,0 +1,30 @@
+# What the forecast establishes
+
+## What changed the score
+
+Starting with a measured cell and returning to integer counts addressed the largest failure in the [decoder comparison](t1-experiments.qmd#validation). The one-day score improved by about ten points over direct decoding. Improvements from individual changes to flow matching were closer to one point.
+
+On the hidden E12.5 test, removing the zero threshold and selecting deeper cells together raised the score by **2.5 points**. Both submissions used identical model weights. The result supports the combined change, but the test cannot tell us how much each decision contributed.
+
+## What remains uncertain
+
+- **Depth.** Similar total UMI budgets suggested an unusually shallow E10.5 sample. The true E12.5 sequencing depth remains unknown.
+- **Composition.** The 0.25 and 1.5 weights encode assumptions about sampling. Their support comes from simulated dissections and cross-atlas comparisons.
+- **Time.** The 0.6 external shift and 1.5 model-day rollout were chosen using E10.5 evidence. We could measure the distance traveled beyond E10.5 but could not verify the trajectory.
+- **Value of the velocity field.** We never submitted a control using the same selected E10.5 cells with composition and depth matching alone. The two official scores leave this comparison open.
+
+The most informative next experiment would hold the exact source rows and type counts fixed, then compare copying, broad class shifts and full per-cell extrapolation on an independent later stage. Reporting all four skills would show whether better population agreement comes at the expense of gene recovery.
+
+## Code and reproducibility {#code}
+
+This English edition follows the 30 December revision of the [technical report](references.qmd#t1-sources) and the [VirEmb archive](https://github.com/Bi-xuan/VirEmb/tree/t1-archive) at commit `0cc83ad`. The recorded experiments supply the scores. We did not retrain the models for this edition.
+
+| Component | Archived implementation |
+|:--|:--|
+| VAE, pairing, loss and integration | [T1_scFM](https://github.com/Bi-xuan/VirEmb/tree/0cc83ad77a112f655bb2b4af311a478782761e27/T1_scFM) |
+| NB fitting and count rescaling | [vae_count](https://github.com/Bi-xuan/VirEmb/tree/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/vae_count) |
+| Backtests and diagnostics | [Run index](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/README.md) |
+| E12.5 generator | [final_generate_v7.py](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/final_phase/final_generate_v7.py) |
+| Submitted configurations | [First submission](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/final_phase/e125_v5/method_summary_submission1.txt) and [final specification](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/final_phase/spec_e125_v13.json) |
+
+The final file was `e125_tau03_mix9_1.5day_most_cm1.5_tau0_deep70.h5ad`, a 5,118 × 32,285 matrix. The archive documents a byte-identical rerun on an AVX-512 CPU and RTX PRO 6000. The recorded MD5 is `9fd5715bc2ecf7b0ad842ad15645c457`. On other CPUs, ordering ties in `np.argsort` can change which cells pass the within-type depth cutoff.

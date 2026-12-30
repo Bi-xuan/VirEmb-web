@@ -1,0 +1,86 @@
+# T1 experiments
+
+## Experimental setup {#setup}
+
+Our most informative comparison came from the two official submissions. We kept model weights, integration time, label counts and gene corrections fixed. We changed how we selected cells within labels and how we handled genes with zero counts.
+
+Before submission, we ran three types of checks.
+
+- **One-day forecast.** Train on E8.5 and E9.5, predict E10.5 and score against two disjoint halves of the measured E10.5 data using the local scorer and validation anchors. Paired scores below give the target half first and the holdout half second.
+- **Shallow-source simulations.** Thin E8.5 counts by binomial sampling and predict real E9.5. Scenario A matches the E10.5 depth distribution, leaving the target 1.6 times as deep as the source. Scenario B retains 48% of counts, giving a 2.1-fold gap. Copying the thinned cells scores 50 in these simulations.
+- **Simulated dissection.** Vary how much surrounding tissue remains in the E10.5 target. The [composition experiment](t1-sampling.qmd#composition) tests the resulting sensitivity to type weights.
+
+## Validation results {#validation}
+
+### How much does decoding matter?
+
+A fixed model and 1,706 E9.5 reference cells isolate the effect of the decoder. A dash means the report gives only one score.
+
+| Decoder or reference | Target | Holdout |
+|:--|--:|--:|
+| Copy E9.5 | 48.4 | — |
+| Direct VAE decoding after extrapolation | 47.9 | — |
+| Add a log-space residual | 51.6 | 53.6 |
+| Residual with stochastic count rounding | 58.4 | 60.7 |
+| **NB fold change, $\kappa=3$** | **58.5** | **60.9** |
+| Reconstruct measured E10.5 with the VAE | 65.5 | — |
+| Independent half of measured E10.5 | 97.7 | — |
+
+Moving from direct decoding to NB fold changes gained 10.6 points on the target half. Most of this improvement was already present with rounded residuals. Across eight checkpoints, NB fold changes beat rounded residuals six times, by an average of 0.42 / 0.75 points. Longer rollouts exposed the larger instability of log residuals.
+
+### How much does each model change add?
+
+Here we redraw from the full E9.5 pool five times. This changes the copy score from 48.4 to 45.8. Seed-specific and averaged rows answer different questions.
+
+| Configuration | Target | Holdout | Comparison |
+|:--|--:|--:|:--|
+| Copy E9.5 | 45.8 | — | Full source pool |
+| Extrapolation and rounded residuals | 58.2 | — | Seed 42 |
+| NB fold changes, external shift × 0.6, gene restoration, 5,118 cells | 60.4 | 62.3 | Seed 42 |
+| Same settings across three seeds | 58.5 | 60.1 | Individual targets 60.3, 56.6, 58.4 |
+| Relax source mass, penalty 0.3 | ≈59.8 | — | +1.3 across seeds |
+| Mix nine members across cells | **60.6** | **62.0** | +0.8 |
+
+The full pipeline gained **14.8 points** over the corresponding copy baseline. Single changes to the dynamics were smaller than the variation across seeds. We therefore compared matched seeds when testing source relaxation.
+
+### What if the last observation is unusually shallow?
+
+| Zero threshold and source pool | Scenario A, 1.6× | Scenario B, 2.1× |
+|:--|--:|--:|
+| 3, random within type (first) | 67.1 / 68.3 | 63.9 / 64.0 |
+| 0, random within type | 77.3 / 79.2 | 70.2 / 71.1 |
+| **0, deepest 70% (final)** | **87.5 / 88.1** | **80.3 / 80.9** |
+| 0, deepest 50% | 87.8 / 86.9 | 85.1 / 84.8 |
+| 0, deepest 40% | 86.6 / 84.8 | 86.2 / 85.5 |
+
+The final settings gained 20.4 and 16.4 target points respectively. In scenario A, DES rose from 81 to about 87, DCS from 81 to 99, MMD from 59 to 81 and CSS from 45 to 84–88 across the stronger depth filters. The preferred fraction depends on the unknown depth gap.
+
+## Test results {#test}
+
+The final E12.5 submission scored **75.5**, up from **73.0**. The report records a leaderboard snapshot of 155th out of roughly 200 entries. The top ten scores ranged from 83.8 to 86.3.
+
+| Submission | DES | DCS | MMD | CSS | Total |
+|:--|--:|--:|--:|--:|--:|
+| Copy E10.5 | 50 | 50 | 50 | 50 | 50 |
+| First · threshold 3, random sources within type | 69.3 | 77.1 | 76.3 | 67.7 | 73.0 |
+| Final · threshold 0, deepest 70% within type | 66.4 | 79.0 | 82.7 | 71.8 | **75.5** |
+| Change | −2.9 | +1.9 | +6.4 | +4.1 | **+2.5** |
+| Other team · E10.5 cells with broad class shifts | 73.2 | 83.6 | 75.0 | 77.0 | 77.1 |
+
+Totals are the reported scores. The displayed skills are rounded. The other team's result provides context and comes from a separate submission.
+
+| Output property | First | Final |
+|:--|--:|--:|
+| Median UMIs per cell | 8.6k | 11.7k |
+| Median detected genes | 2.6k | 3.8k |
+| Zero fraction in selected sources | 90.4% | 89.0% |
+| Zero fraction after prediction | 92.1% | 89.0% |
+| Median ratio of output to source counts | 1.11 | 1.18 |
+
+The [final run record](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/final_phase/e125_v13/report.json) gives 11,716 UMIs, 3,763 detected genes and a mean latent step of 12.278 for the selected configuration.
+
+## Why validation overstated the gain {#analysis}
+
+**The simulation changed depth under favorable conditions.** The synthetic E8.5 to E9.5 interval was already represented in training. The hidden test required two days of extrapolation and a different dissection. We also did not know whether E12.5 was much deeper than E10.5. These differences could explain why the official gain was only 2.5 points. Both simulations even predicted the wrong sign for DES.
+
+**The strongest result was population-level agreement.** Compared with the entry using broad class shifts, our MMD was 7.7 points higher, while DES, DCS and CSS were lower by 6.8, 4.6 and 5.2 points. Our CSS of 71.8 also trailed the reported top-ten range of 82–88. The comparison raises a question about the added value of per-cell changes. It cannot isolate their effect because the teams used different pipelines.

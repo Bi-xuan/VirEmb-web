@@ -1,0 +1,160 @@
+# Source selection and corrections
+
+Two choices happen outside model training. We decide which E10.5 cells should represent the dissected heart, then decide which expression changes to add or constrain after decoding.
+
+## Comparing heart atlases {#atlases}
+
+**Design.** We used the Feng mouse heart atlas (CD1 and C57BL/6) at E9.5 and E14.5 or later, and the Feulner atlas at E14.5. We excluded external observations after E9.5 through E13.5. No external profiles entered the VAE, field or count-head training. The [data sources](references.qmd#t1-sources) list both accessions.
+
+For a cell class $C$ at a given stage, its pseudobulk profile pools the counts before normalization.
+
+$$
+\mathrm{PB}_g(C)=\log\left(1+10^4\frac{\sum_{i\in C}c_{ig}}{\sum_{i\in C}L_i}\right).
+$$
+
+**Analysis.** The challenge measured nuclei and the atlases measured whole cells. The table shows Euclidean distances between pseudobulk profiles over 7,589 expressed genes. In the first row the two numbers give split-half distances within the challenge and within Feng.
+
+| Comparison | Cardiomyocytes | Endocardium |
+|:--|--:|--:|
+| Split-half noise, challenge / Feng | 1.1 / 2.2 | 2.2 / 6.5 |
+| Challenge E9.5 → E10.5 | 10.4 | 11.3 |
+| Feng E9.5 → E14.5 | 15.9 | 18.4 |
+| **Challenge vs. Feng at E9.5** | **24.7** | **26.2** |
+| Feng CD1 vs. C57BL/6 at E14.5 | 8.6 | 12.1 |
+| Feng vs. Feulner at E14.5 | 22.9–23.5 | 25.9–26.2 |
+
+The same-stage gap exceeded five days of change within Feng. The gene-wise offsets in the two cell classes had cosine similarity 0.80. Subtracting two stages within the same atlas can cancel a shared offset.
+
+Sampling also differed. At E9.5 the cardiomyocyte-to-endocardial ratio was 10.1 in Feng (705 to 70) and 3.4 in the challenge (5,263 to 1,555). We therefore used **within-class changes** from the atlas and estimated composition separately.
+
+## Choosing the population {#composition}
+
+**Design · [D3](t1-problem.qmd#d3).** We estimated a gene-wise offset from E9.5 cardiomyocytes. After subtracting it, we matched E14.5 atlas cells to the challenge type centroids with the highest Pearson correlation across 2,000 informative genes. Eight E10.5 types, representing 25.1% of cells, had no matches. We treated them as likely surrounding tissue.
+
+| Weight per E10.5 cell | Annotations |
+|:--|:--|
+| 0.25 | pPHM, aPHM, surface ectoderm, ST, pericardium, neural crest, hepatocyte and gut endoderm |
+| 1.5 | OFT-CM, RV-CM, LV-CM, SV-CM, AVC-CM and IFT-CM |
+| 1 | All remaining types, including pSHF |
+
+We sampled 5,118 cells without replacement from 24,979 nuclei using these weights. This draw defined the number of cells required for each annotation. The final depth filter changes cell identities within each type while preserving those counts.
+
+### Composition of the selected cells
+
+The percentages below refer to **original E10.5 labels**. The forecast changes a cell's expression without relabeling, dividing or deleting the cell. Both submissions used the same label counts.
+
+| Source class | Random draw | Weighted draw |
+|:--|--:|--:|
+| Cardiomyocytes | 13.7% | 22.2% |
+| Blood | 15.7% | 17.0% |
+| Endocardium | 13.2% | 15.4% |
+| Surrounding tissue including pSHF | 31.0% | 15.2% |
+| Epicardium | 12.1% | 13.6% |
+| EndoMT endocardium | 5.1% | 5.8% |
+| Early VIC | 4.5% | 5.4% |
+| BEC | 3.4% | 4.0% |
+| Macrophages | 1.4% | 1.5% |
+
+**Analysis.** The centroid classifier reached 90% accuracy on held-out challenge cells, but median best-match correlations for atlas groups ranged from 0.52 to 0.81. We used the mapping only to flag broad differences. Mapped E14.5 atlas heart samples were 59–81% cardiomyocytes, whereas the challenge's heart subset went from 77% to 66% to 26%. We chose a moderate weight of 1.5 given the conflicting evidence.
+
+We simulated dissection by retaining different amounts of surrounding tissue in the E10.5 target. Removing all peripheral source types reduced the heart-only score from 59.5 to 55.7. Some earlier types may stand in for later states. Retaining pSHF at weight 1 and downweighting the eight types to 0.25 gave the following changes against unadjusted sampling.
+
+| Surrounding tissue in simulated target | Score change |
+|:--|--:|
+| None | +1.3 |
+| One quarter retained | +0.2 |
+| All retained | −3.6 |
+
+The choice depends on the stated E12.5 dissection protocol. It would hurt if the later sample included all surrounding tissue.
+
+## Adding a longer-term direction {#direction}
+
+**Design · [D1](t1-problem.qmd#d1).** Use Feng CD1 cardiomyocytes (705 at E9.5 and 1,777 at E14.5) and endocardial cells (70 and 107). For each class compute
+
+$$
+d_C=\mathrm{PB}_{\mathrm{E14.5},C}-\mathrm{PB}_{\mathrm{E9.5},C},
+\qquad y_i\leftarrow y_i+0.6d_C.
+$$
+
+Apply the shift in log expression after count rescaling and before restoring technical genes. Keep genes reaching $\log(1.5)$ in at least one of the four relevant profiles and exclude technical genes. This leaves 4,387 nonzero entries for cardiomyocytes and 4,876 for endocardium. Other cell classes receive no shift.
+
+**Analysis.** One-day cardiomyocyte changes had cosine similarity 0.51–0.66 between strains, reaching 0.82 over three days. Endocardial agreement was weaker (0.13–0.15 over one day and 0.30 over three). A longer interval gave a more reproducible direction, particularly for cardiomyocytes.
+
+We compared the challenge's E9.5 to E10.5 change $a_C$, excluding scored E10.5 cells, with the external five-day change. The projection $\beta=\langle a_C,d_C\rangle/\langle d_C,d_C\rangle$ measures the relative magnitude along that direction.
+
+| Agreement measure | Cardiomyocytes | Endocardium |
+|:--|--:|--:|
+| Cosine similarity | 0.62 | 0.63 |
+| Matching signs among the 200 largest changes | 90% | 89% |
+| Projection coefficient | 0.38 | 0.37 |
+
+### How much external change to add
+
+We varied the multiplier $\lambda$ on the E10.5 backtest using six checkpoints, MSE residuals with count rounding, 5,118 cells and five redraws.
+
+| Multiplier | 0 | 0.2 | 0.38 | **0.6** | 0.8 | 1.0 | 1.4 |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Target | 58.6 | 59.2 | 59.5 | **59.9** | 60.0 | 59.9 | 59.4 |
+| Holdout | 60.4 | 61.0 | 61.2 | **61.5** | 61.6 | 61.5 | 60.8 |
+
+We chose 0.6, the smallest multiplier within 0.1 point of the peak. With NB decoding, the nine-member depth-matched check scored 61.5, 62.6 and 62.3 at 0, 0.6 and 1.0. We transferred the one-day choice to E12.5 without recalibrating it. The small endocardial samples make that correction particularly uncertain.
+
+## Protecting 133 genes from extrapolation {#genes}
+
+**Design · [D4](t1-problem.qmd#d4).** After the external shift, restore each cell's original values for 10 hemoglobin genes, 13 mitochondrial genes, 101 ribosomal protein genes, six sex-associated genes (Xist, Tsix, Ddx3y, Eif2s3y, Kdm5d and Uty), plus Gm42418, AY036118 and Malat1. This restores the integer counts. Final normalized values can still change when the total count changes.
+
+**Analysis.** Sample preparation, ambient RNA, nuclear purity and the sex composition of the samples can shift these genes. In one unconstrained two-day extrapolation, all nine largest decreases were mitochondrial genes, falling by 1.9–2.5 log units. Such shifts can dominate the extremes used for DES.
+
+Restoring all five groups scored 60.4 / 62.3, close to 60.1 / 62.1 without restoration. Allowing ribosomal genes alone to vary even gained 0.6–1.0 points. We kept them fixed because the apparent decline occurred only in the last sample. This precaution cannot predict a new technical shift in the target.
+
+## Selecting cells by sequencing depth {#depth}
+
+**Design · [D4](t1-problem.qmd#d4).** Rank all E10.5 cells within each annotation by total UMIs. Redraw the required number from the deepest 70% without replacement. The implementation widens the pool if a quota exceeds that fraction. A type with 1,000 cells and a quota of 200 supplies 200 random cells from its top 700.
+
+**Analysis.** When the molecular fraction of a gene is $p_g$, its probability of a zero count is approximately $\exp(-Lp_g)$. A smaller library loses more genes. Each single count also produces a larger normalized value, rising from 0.65 at 11,000 UMIs to 0.91 at 6,700. Log normalization does not cancel these effects.
+
+| Stage | Median UMIs | Median detected genes | Total UMIs |
+|:--|--:|--:|--:|
+| E8.5 | 10,900 | 3,800 | 205 million |
+| E9.5 | 11,100 | 3,900 | 217 million |
+| E10.5 | 6,700 | 2,900 | 201 million |
+
+Thinning E9.5 cells to E10.5 depth reduced median detected genes from 3,874 to 2,889. The copy score rose from 48.4 to 52.3 with no developmental change. Matching depth in a full backtest added 2.0 / 1.4 points, mainly through CSS (59 to 69). Overly deep sources could instead cost 6.6 points.
+
+The similar total UMI budgets across stages suggested that E10.5 might be unusually shallow because more cells shared the sequencing budget. We had no direct E12.5 depth measurement. At zero opening threshold, depth selection increased the median output from 9.3k to 11.7k UMIs and from 3.2k to 3.8k detected genes. We stopped at 70% to stay near earlier depths.
+
+## Two algorithms {#algorithms}
+
+### Fit the nine members
+
+~~~text
+Recover counts and library sizes at each stage.
+Pretrain the VAE for 30,000 steps.
+For each seed in 42, 43, 44:
+    Initialize the fields from the common VAE representation.
+    For each of 2,500 updates:
+        Sample an adjacent stage pair and encode 64 cells per side.
+        Update the transport plan and retain eight pairs per row.
+        Fit both fields with detached flow-matching inputs.
+        Update the VAE and add global alignment every tenth step.
+        Save steps 1,250, 1,750 and 2,500.
+For each checkpoint:
+    Freeze its encoder and fit one NB head for 30,000 steps.
+~~~
+
+### Generate the E12.5 submission
+
+~~~text
+Draw 5,118 type-weighted source cells without replacement.
+Keep label counts and redraw within the deepest 70% per label.
+For each selected cell:
+    Use one randomly assigned member for the full trajectory.
+    Encode the posterior mean and integrate from 2.0 to 3.5.
+    Rescale detected counts and allow positive increments at zeros.
+    Add the class shift in log space and restore the 133 genes.
+    Clip at zero, recover counts and round stochastically.
+    Normalize by the new total to 10,000 and apply log1p.
+Check shape, gene order, finiteness and nonnegativity.
+~~~
+
+The [archived generator](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/final_phase/final_generate_v7.py) precomputes the member assignments and expected expression for all E10.5 rows so that multiple sampling choices can reuse them. The pseudocode follows the selected rows through the same operations. Time zero denotes E8.5.

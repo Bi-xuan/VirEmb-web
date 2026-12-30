@@ -1,0 +1,80 @@
+# Forecasting heart expression
+
+We have three snapshots of the developing mouse heart. Can we predict the distribution of gene expression **two days after the last measurement**? The samples come from different embryos, so we never observe a cell's trajectory. Several different trajectories could produce the same distribution.
+
+## What we observe {#inputs}
+
+The challenge provides single-nucleus RNA profiles. We use “cell” for one row in the matrix, which represents a measured nucleus. Each row has 32,285 genes in a fixed order. The final training pool contains **58,823 nuclei**.
+
+| Stage | Nuclei | Development | Final forecast |
+|:--|--:|:--|:--|
+| E8.5 | 16,787 | Training | Training |
+| E9.5 | 17,057 | Training | Training |
+| E10.5 | 24,979 | Validation | Training |
+| E12.5 | Hidden | Unavailable | Test |
+
+A unique molecular identifier (UMI) lets us count distinct captured RNA molecules. For a cell with count vector $c$ and total count $L=\sum_g c_g$, the released matrix stores
+
+$$
+x_g = \log(1+10^4 c_g/L).
+$$
+
+In these data each cell has at least one gene with a single count. The smallest positive entry therefore gives the scale $s$ of one molecule. We recover the integer counts up to floating-point rounding.
+
+$$
+s=\exp(\min_{g:x_g>0} x_g)-1,\qquad
+c_g=\frac{\exp(x_g)-1}{s},\qquad L=\frac{10^4}{s}.
+$$
+
+We submitted **5,118 rows**, the upper end of the permitted E12.5 range of 638–5,118. Each row contains the same log-normalized genes as the input. No spatial coordinates or cell identities are required.
+
+## What earns points {#scoring}
+
+Let $\Delta$ denote predicted mean expression minus the E10.5 mean. The first two metrics evaluate this vector. The other two examine how the genes vary across individual cells.
+
+| Skill | Weight | What the [challenge metrics](https://virtualembryo.ai/challenge/evaluation?section=scoring&task=1) measure |
+|:--|--:|:--|
+| DES | 25% | Recovery of significantly changing genes at the correct ends of the $\Delta$ ranking, with a 0.25 effect-size threshold. |
+| DCS | 25% | Rank agreement between predicted and observed changes after controlling for reference expression. |
+| MMD | 30% | Distributional agreement in the first 30 principal components fitted on the target. |
+| CSS | 20% | Agreement of within-cell differences across 20,000 sampled gene pairs, measured by a variogram. |
+
+$$
+S=0.25s_{\mathrm{DES}}+0.25s_{\mathrm{DCS}}+0.30s_{\mathrm{MMD}}+0.20s_{\mathrm{CSS}}.
+$$
+
+The two calibration anchors are the unchanged previous stage (50) and an independent half of the target (100). For local validation, sampling different cells can move a copy-last result away from 50.
+
+::: {.callout-note collapse="true"}
+## Scoring note on the report and the archived implementation
+
+The [archived scoring code](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/evaluation/T1/score_t1.py#L29-L49) uses the absolute gap $g$ between anchors and the nonnegative shortfall $d$ from the better anchor. It reverses the direction for distances, where smaller values are better.
+
+$$
+s=100\frac{g}{g+d}.
+$$
+
+Equation 1 in the December report gives a linear interpolation between the same anchors. These conversions agree at the anchors and differ in between. For reproducing local estimates, follow the implementation. The tables retain the recorded validation scores and the two official hidden-test results.
+:::
+
+## Five challenges {#challenges}
+
+### D1 · Two short intervals, no paired cells {#d1}
+
+The mean changes over the two observed intervals had a cosine similarity of **0.15**. At E9.5 the learned velocity aligned closely with the incoming direction (0.98) and poorly with the outgoing direction (0.19). Following a recently observed trend for two more days is risky.
+
+### D2 · Sparse counts in 32,285 dimensions {#d2}
+
+Between 88% and 91% of entries were zero. Positive values fell on a discrete grid set by each cell's depth. A continuous decoder filled many zeros with small positive values and narrowed the variation between cells. Even reconstructing the true E10.5 cells reduced the score from 97.7 to 65.5. CSS accounted for about 16 points of the loss.
+
+### D3 · Changing populations and dissection {#d3}
+
+Changes in cell-type proportions explained an estimated 51–69% of the E9.5 to E10.5 mean shift. Blood cells rose from 1.3% to 15.3%. About one third of E10.5 cells lacked a close E9.5 counterpart. The E12.5 protocol also removed most surrounding tissue, changing what counts as a representative sample.
+
+### D4 · Depth and development change together {#d4}
+
+Median counts fell from about 11,000 UMIs to 6,700 at E10.5. Thinning alone produced a mean shift with 26% of the squared magnitude of the observed change. The learned displacement had cosine similarity 0.66 with the depth-only direction. A forecast could easily amplify a sample preparation effect.
+
+### D5 · No direct validation at E12.5 {#d5}
+
+We could evaluate a one-day forecast on E10.5 before refitting on all three stages. The two-day target stayed hidden. We had two scored test submissions, and our external data excluded stages after E9.5 through E13.5 inclusive. The [experiments](t1-experiments.qmd) distinguish held-out prediction, simulations and official testing.

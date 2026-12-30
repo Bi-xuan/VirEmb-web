@@ -10,7 +10,7 @@ Panels A, B and C correspond to the [original figure](chronotile.qmd#fig-origina
 <div class="pipeline">
   <div class="key"><span class="keep">Retained</span><span class="adapt">Adapted</span><span class="new">Added</span></div>
   <div class="stage wide">
-    <a href="#scale">4.1 · Four observed stages</a>
+    <a href="#scale">10.1 · Four observed stages</a>
     <p><b class="adapt">Adapted</b> Scale 498 genes and separate 3D shape from size. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d3">D3</a></p>
   </div>
   <div class="pair">
@@ -20,26 +20,26 @@ Panels A, B and C correspond to the [original figure](chronotile.qmd#fig-origina
       <p><b class="adapt">Adapted</b> Cap connected 3D groups at 128 cells. <a href="challenges.html#d4">D4</a></p>
     </div>
     <div class="stage">
-      <a href="#fgw">B · 4.2 Matching</a> → <a href="#paths">4.3 Paths</a>
+      <a href="#fgw">B · 10.2 Matching</a> → <a href="#paths">10.3 Paths</a>
       <p><b class="keep">Retained</b> FGW and PCHIP provide the teacher.</p>
       <p><b class="adapt">Adapted</b> Align 3D positions and reconcile intermediate masses. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d2">D2</a></p>
     </div>
   </div>
   <div class="stage addition wide">
-    <a href="#clock">4.4 · Developmental clock</a><small>500 steps</small>
+    <a href="#clock">10.4 · Developmental clock</a><small>500 steps</small>
     <p><b class="new">Added</b> Matches from B and terminal types yield progress and soft branches for both models. <a href="challenges.html#d1">D1</a></p>
   </div>
   <div class="branches">Separate pretraining</div>
   <div class="pair">
     <div class="stage">
-      <a href="#velocity">C · 4.5 Velocity field</a>
+      <a href="#velocity">C · 10.5 Velocity field</a>
       <p><b class="keep">Retained</b> A and B supply groups and reference velocities.</p>
       <p><b class="adapt">Adapted</b> Learn 3D motion and reduce teacher weight. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d2">D2</a></p>
       <p><b class="new">Added</b> Particle weights and measured population targets. <a href="challenges.html#d4">D4</a></p>
       <small>4,500 steps</small>
     </div>
     <div class="stage addition">
-      <a href="#decoder">4.6 · Sparse decoder</a>
+      <a href="#decoder">10.6 · Sparse decoder</a>
       <p><b class="new">Added</b> Encode measured cells independently and pool 15 neighbors. <a href="challenges.html#d4">D4</a></p>
       <p>Predict detection separately from positive intensity. <a href="challenges.html#d3">D3</a></p>
       <small>3,000 steps</small>
@@ -47,24 +47,24 @@ Panels A, B and C correspond to the [original figure](chronotile.qmd#fig-origina
   </div>
   <div class="merge" aria-hidden="true"></div>
   <div class="stage addition wide">
-    <a href="#joint">4.7 · Joint training</a><small>4,500 steps</small>
+    <a href="#joint">10.7 · Joint training</a><small>4,500 steps</small>
     <p><b class="new">Added</b> Compare decoded predictions with real populations across six time pairs. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d3">D3</a> <a href="challenges.html#d4">D4</a></p>
     <p>Fix the budget before refitting and oversample the test interval. <a href="challenges.html#d5">D5</a></p>
   </div>
   <div class="down">↓</div>
   <div class="stage addition wide">
-    <a href="#shape">4.8 · Spatial correction</a><small>400 steps</small>
+    <a href="#shape">10.8 · Spatial correction</a><small>400 steps</small>
     <p><b class="new">Added</b> Improve occupancy at fixed radius and expression while limiting local distortion. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d4">D4</a></p>
   </div>
   <div class="down">↓</div>
   <div class="stage wide">
-    <a href="#export">4.9 · E7.75 export</a><small>Frozen models</small>
+    <a href="#export">10.9 · E7.75 export</a><small>Frozen models</small>
     <p><b class="adapt">Adapted</b> Integrate, decode, resample paired rows, restore radius and correct coordinates. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d3">D3</a> <a href="challenges.html#d4">D4</a></p>
   </div>
 </div>
 ```
 
-The diagram shows dependencies. The training script runs sections 4.5, 4.6 and 4.7 in sequence. Decoder pretraining uses measurements directly and needs no predictions from the field.
+The diagram shows dependencies. The training script runs sections 10.5, 10.6 and 10.7 in sequence. Decoder pretraining uses measurements directly and needs no predictions from the field.
 
 ## Expression and coordinate scaling {#scale}
 
@@ -338,14 +338,14 @@ The development study selected 400 updates. We initialized a fresh corrector on 
 
 | Section | ChronoTILE | Our design |
 |:--|:--|:--|
-| [4.1 Input](#scale) | Combines expression and 2D coordinates. | Scale genes across stages and separate 3D size from shape. |
-| [4.2 Matching](#fgw) | Uses proliferation scores as a source prior in FGW. | Use a uniform prior on 512 landmarks per stage and align 3D coordinates. |
-| [4.3 Paths](#paths) | Samples chains and fits noisy PCHIP paths. | Reconcile intermediate marginals and adjust spatial velocities for normalization. |
-| [4.4 Clock](#clock) | Conditions cells on common time and neighborhood context. | Add cell-specific maturity and soft fate probabilities. |
-| [4.5 Field](#velocity) | Learns expression and 2D spatial velocities with multiscale attention. | Predict 3D motion and relative mass changes while reducing teacher weight. |
-| [4.6 Decoder](#decoder) | Uses a reconstruction decoder only for neighborhood training. | Add independent endpoint detection and positive-intensity heads. |
-| [4.7 Joint fit](#joint) | Regresses directly on analytic velocities. | Also integrate to measured stages and supervise decoded populations. |
-| [4.8 Correction](#shape) | Evaluates integrated coordinates with point-to-shape and shape-to-point distances. | Optimize binary occupancy while preserving expression and radius. |
-| [4.9 Export](#export) | Integrates from the earliest observed slice. | Start at E7.5, resample paired rows, interpolate radius and correct the shape. |
+| [10.1 Input](#scale) | Combines expression and 2D coordinates. | Scale genes across stages and separate 3D size from shape. |
+| [10.2 Matching](#fgw) | Uses proliferation scores as a source prior in FGW. | Use a uniform prior on 512 landmarks per stage and align 3D coordinates. |
+| [10.3 Paths](#paths) | Samples chains and fits noisy PCHIP paths. | Reconcile intermediate marginals and adjust spatial velocities for normalization. |
+| [10.4 Clock](#clock) | Conditions cells on common time and neighborhood context. | Add cell-specific maturity and soft fate probabilities. |
+| [10.5 Field](#velocity) | Learns expression and 2D spatial velocities with multiscale attention. | Predict 3D motion and relative mass changes while reducing teacher weight. |
+| [10.6 Decoder](#decoder) | Uses a reconstruction decoder only for neighborhood training. | Add independent endpoint detection and positive-intensity heads. |
+| [10.7 Joint fit](#joint) | Regresses directly on analytic velocities. | Also integrate to measured stages and supervise decoded populations. |
+| [10.8 Correction](#shape) | Evaluates integrated coordinates with point-to-shape and shape-to-point distances. | Optimize binary occupancy while preserving expression and radius. |
+| [10.9 Export](#export) | Integrates from the earliest observed slice. | Start at E7.5, resample paired rows, interpolate radius and correct the shape. |
 
 The original design follows [Demetci et al., Figure 1, Section 3 and Appendices B–D](https://openreview.net/forum?id=enjO6tMfue). The next chapter distinguishes controlled comparisons from changes evaluated together.

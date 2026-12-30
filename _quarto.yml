@@ -6,25 +6,36 @@ project:
     - img/submissions.svg
     - img/chronotile-figure-1.png
     - cloud.js
+    - t1-scores.js
 
 book:
-  title: "T2 Embryo Interpolation"
-  subtitle: "Virtual Embryo Challenge 2026 · Algorithm report"
+  title: "Virtual Embryo Challenge 2026"
+  subtitle: "Predicting gene expression and spatial organization"
   favicon: img/mark.svg
   search: true
   page-navigation: true
   chapters:
     - index.qmd
-    - problem.qmd
-    - challenges.qmd
-    - chronotile.qmd
-    - method.qmd
-    - experiments.qmd
-    - discussion.qmd
+    - part: "T1 · Heart expression"
+      chapters:
+        - t1-problem.qmd
+        - t1-iterations.qmd
+        - t1-method.qmd
+        - t1-sampling.qmd
+        - t1-experiments.qmd
+        - t1-discussion.qmd
+    - part: "T2 · Embryo interpolation"
+      chapters:
+        - problem.qmd
+        - challenges.qmd
+        - chronotile.qmd
+        - method.qmd
+        - experiments.qmd
+        - discussion.qmd
     - references.qmd
   page-footer:
-    left: "Virtual Embryo Challenge 2026 · T2"
-    right: "[Methods](method.qmd) · [Results](experiments.qmd#test)"
+    left: "Virtual Embryo Challenge 2026 · T1 & T2"
+    right: "[T1 results](t1-experiments.qmd#test) · [T2 results](experiments.qmd#test)"
 
 lang: en
 format:

@@ -10,14 +10,20 @@ Cao N, Lu Y, Qiu X. [Towards predictive virtual embryos with genomics and AI](ht
 
 ## The data {#data}
 
-Dr. Qingquan Zhang, Dr. Neil Chi and their colleagues at UC San Diego generated the 3D MERFISH data used in this report. They describe the dataset in the following preprint.
+Dr. Qingquan Zhang, Dr. Neil Chi and their colleagues at UC San Diego generated the single-nucleus RNA data used for T1 and the 3D MERFISH data used for T2. They describe the dataset in the following preprint.
 
 Zhang Q, Lu Y, Zhou H, Yi D, Farah EN, Zhu F, Tran S, Ma Q, Wang M, Xiong J, Li CY, Ellison D, Evans S, Qiu X, Chi NC. [4D Spatiotemporal Multiomic Analyses Reveal Morphogenetic Mechanisms Forming the Early Mammalian Heart](https://doi.org/10.64898/2026.12.10.773117). *bioRxiv* (2026).
 
 The [official challenge data page](https://virtualembryo.ai/challenge/data#credit) provides BibTeX entries for all three works above.
 
+## T1 heart atlases and implementation {#t1-sources}
+
+We used two external mouse heart atlases to study differences in tissue sampling and expression. Feng et al. ([GSE193346](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193346)) provided the within-class changes. Feulner et al. ([GSE150817](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150817)) provided an independent comparison at E14.5. [Source selection and corrections](t1-sampling.qmd) explains how we used them.
+
+The [T1 technical report](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/report/t1_technical_report.pdf) (revised 30 December 2026, in Chinese) accompanies the [archived implementation](https://github.com/Bi-xuan/VirEmb/tree/t1-archive). The [experiment index](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/README.md) maps the report tables to the recorded runs.
+
 ## ChronoTILE {#chronotile}
 
 Demetci P, Guan T, Xia B, Atanackovic L. [Multi-Scale Flow Matching for Continuous-time Generative Modeling of Spatiotemporal Tissue Dynamics from Spatial Transcriptomics](https://openreview.net/forum?id=enjO6tMfue). *GenBio Workshop at ICML 2026* (2026).
 
-[Chapter 3](chronotile.qmd) reproduces Figure 1 from this paper and explains how we adapted the model for embryo interpolation.
+[The ChronoTILE chapter](chronotile.qmd) reproduces Figure 1 from this paper and explains how we adapted the model for embryo interpolation.
