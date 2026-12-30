@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Virtual Embryo Challenge 2026 - 3&nbsp; Training and forecasting</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./t1-sampling.html" rel="next">
+<link href="./t1-iterations.html" rel="prev">
+<link href="./img/mark.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t1-problem.html">T1 · Heart expression</a></li><li class="breadcrumb-item"><a href="./t1-method.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+      <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Virtual Embryo Challenge 2026</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text">T1 · Heart expression</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Forecasting heart expression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-iterations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Six modeling decisions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-method.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Source selection and corrections</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T1 experiments</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-discussion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">What the forecast establishes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text">T2 · Embryo interpolation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Problem definition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./challenges.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Five challenges</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chronotile.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Adapting ChronoTILE</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./method.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Training and inference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Experiments</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./discussion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Discussion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link active" data-scroll-target="#pipeline"><span class="header-section-number">3.1</span> From training to submission</a></li>
+  <li><a href="#representation" id="toc-representation" class="nav-link" data-scroll-target="#representation"><span class="header-section-number">3.2</span> Learning the representation</a></li>
+  <li><a href="#flow" id="toc-flow" class="nav-link" data-scroll-target="#flow"><span class="header-section-number">3.3</span> Matching cells and learning motion</a></li>
+  <li><a href="#ensemble" id="toc-ensemble" class="nav-link" data-scroll-target="#ensemble"><span class="header-section-number">3.4</span> Nine members, one trajectory per cell</a></li>
+  <li><a href="#distance" id="toc-distance" class="nav-link" data-scroll-target="#distance"><span class="header-section-number">3.5</span> Choosing the forecast distance</a></li>
+  <li><a href="#head" id="toc-head" class="nav-link" data-scroll-target="#head"><span class="header-section-number">3.6</span> Fitting the count head</a></li>
+  <li><a href="#decode" id="toc-decode" class="nav-link" data-scroll-target="#decode"><span class="header-section-number">3.7</span> Applying fold changes</a></li>
+  <li><a href="#export" id="toc-export" class="nav-link" data-scroll-target="#export"><span class="header-section-number">3.8</span> Restoring integer counts and exporting</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<p>A measured E10.5 cell supplies the sparse count pattern. A neural network estimates how the cell’s expression changes. Sampling determines how many cells of each type appear in the forecast.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>∼</mo><mi>π</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo>,</mo><msub><mi>Φ</mi><mi>v</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x_{\mathrm{src}}\sim\pi,\quad z_0=\mathrm{Enc}(x_{\mathrm{src}}),\quad
+\hat x=\mathrm{Fold}\big(x_{\mathrm{src}},z_0,\Phi_v(z_0,T)\big).
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> describes <a href="./t1-sampling.html#composition">source selection</a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Φ</mi><mi>v</mi></msub><annotation encoding="application/x-tex">\Phi_v</annotation></semantics></math> integrates a velocity field for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> model-days, and Fold transfers the resulting changes back to the source counts.</p>
+<section id="pipeline" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="pipeline"><span class="header-section-number">3.1</span> From training to submission</h2>
+<div class="pipeline heart-pipeline">
+<div class="pair">
+<div class="lane">
+<p><strong>Train once</strong></p>
+<div class="stage">
+<p><a href="./t1-problem.html#inputs">Recover counts</a></p>
+<p>58,823 nuclei from E8.5, E9.5 and E10.5. Recover each library size and 32,285 counts.</p>
+</div>
+<div class="stage">
+<p><a href="#representation">Learn a representation</a></p>
+<p>Pretrain a 50-dimensional VAE for 30,000 steps.</p>
+</div>
+<div class="stage">
+<p><a href="#flow">Fit the velocity fields</a></p>
+<p>Update soft pairs in each minibatch. Train for 2,500 steps per seed.</p>
+</div>
+<div class="stage wide">
+<p><a href="#ensemble">Build nine members</a></p>
+<p>Three seeds × three checkpoints. Fit a <a href="#head">count head</a> for each encoder.</p>
+</div>
+</div>
+<div class="lane">
+<p><strong>Generate E12.5</strong></p>
+<div class="stage addition">
+<p><a href="./t1-sampling.html#composition">Choose 5,118 sources</a></p>
+<p>Weight types, then <a href="./t1-sampling.html#depth">select by depth</a> within each type.</p>
+</div>
+<div class="stage addition">
+<p><a href="#distance">Move in latent space</a></p>
+<p>Use one member per cell for 1.5 model-days.</p>
+</div>
+<div class="stage addition">
+<p><a href="#decode">Rescale source counts</a></p>
+<p>Use that member’s head at both endpoints.</p>
+</div>
+<div class="stage addition">
+<p><a href="./t1-sampling.html#direction">Adjust expression</a></p>
+<p>Add two class-specific shifts and <a href="./t1-sampling.html#genes">restore 133 genes</a>.</p>
+</div>
+<div class="stage addition wide">
+<p><a href="#export">Export the prediction</a></p>
+<p>Round, normalize and take log1p.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Read each column from top to bottom. The trained members supply the motion and count changes. The remaining generation steps use the data directly. The <a href="./t1-sampling.html#algorithms">two algorithms</a> summarize the complete workflow.</p>
+</section>
+<section id="representation" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="representation"><span class="header-section-number">3.2</span> Learning the representation</h2>
+<p><strong>Design.</strong> The variational autoencoder has a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>,</mo><mn>285</mn><mo>→</mo><mn>1024</mn><mo>→</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">32{,}285\to1024\to1024</annotation></semantics></math> encoder with SiLU activations. It outputs 50 posterior means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> and 50 log variances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\log\sigma^2</annotation></semantics></math>. At training time we sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>m</mi><mo>+</mo><mi>σ</mi><mo>⊙</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">z=m+\sigma\odot\epsilon</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\epsilon\sim\mathcal N(0,I)</annotation></semantics></math>. The symmetric decoder ends in softplus to keep its outputs nonnegative.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow></msub><mo>=</mo><msub><mo>mean</mo><mi>g</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>g</mi></msub><mo>−</mo><msub><mi>D</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>0.001</mn><msub><mo>mean</mo><mi>j</mi></msub><mfrac><mrow><msubsup><mi>m</mi><mi>j</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>j</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn><mo>−</mo><mo>log</mo><msubsup><mi>σ</mi><mi>j</mi><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal L_{\mathrm{VAE}} =
+\operatorname{mean}_g (x_g-D_g(z))^2+
+0.001\operatorname{mean}_j\frac{m_j^2+\sigma_j^2-1-\log\sigma_j^2}{2}.
+</annotation></semantics></math></p>
+<p>The first term reconstructs log expression. The second regularizes the posterior against a standard normal distribution. We average both over cells. We reserve 10% for internal monitoring during pretraining.</p>
+<p>After 30,000 steps, we continue updating the VAE during field training. <strong>The flow-matching gradient stops at the encoded positions.</strong> Reconstruction and a small global alignment term can still update the encoder. At inference, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">z_0=m</annotation></semantics></math>.</p>
+<p><strong>Analysis.</strong> A negative-binomial (NB) reconstruction objective fitted counts well, but gave a weaker direction signal than mean squared error (DCS 0.08 vs.&nbsp;0.13, total 54.1 vs.&nbsp;56.1). Nearest-neighbor cell-type accuracy was 0.87–0.89 in the MSE representation and 0.52 in gene space. Letting flow matching update the encoder shrank displacements about fivefold and reduced the score from 60.4 to 57.3. Moving stages closer made the regression easier while suppressing the change we wanted to predict.</p>
+</section>
+<section id="flow" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="flow"><span class="header-section-number">3.3</span> Matching cells and learning motion</h2>
+<p><strong>Design.</strong> We train an autonomous field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(z)</annotation></semantics></math> with input and output width 50, two residual blocks of width 1,024 and an initially zero output layer. A second field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>b</mi></msub><annotation encoding="application/x-tex">v_b</annotation></semantics></math> supports backward matching. Only the forward field is needed for prediction.</p>
+<ol type="1">
+<li>Choose E8.5 → E9.5 or E9.5 → E10.5 at random. Encode 64 cells from each side as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>j</mi></msub><annotation encoding="application/x-tex">b_j</annotation></semantics></math>.</li>
+<li>For the first 500 updates, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">∥</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>b</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">C_{ij}=\lVert a_i-b_j\rVert^2/50</annotation></semantics></math>. Then measure the error after one forward or backward step over interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math> and average the two costs.</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">∥</mo><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mi>Δ</mi><mi>t</mi><mspace width="0.167em"></mspace><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>b</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">∥</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>b</mi><mi>j</mi></msub><mo>+</mo><mi>Δ</mi><mi>t</mi><mspace width="0.167em"></mspace><msub><mi>v</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><mn>100</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{ij}=\frac{\lVert a_i+\Delta t\,v(a_i)-b_j\rVert^2+
+\lVert a_i-b_j+\Delta t\,v_b(b_j)\rVert^2}{100}.
+</annotation></semantics></math></p>
+<ol start="3" type="1">
+<li>Recompute the transport plan on <strong>every minibatch</strong> using semi-relaxed Sinkhorn. Each target receives exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">1/64</annotation></semantics></math> of the mass. The source totals can vary, with a penalty for departing from uniformity.</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mo>*</mo></msup><mo>=</mo><mo>arg</mo><munder><mo>min</mo><mrow><mi>P</mi><mo>≥</mo><mn>0</mn><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>P</mi><mi>⊤</mi></msup><mn>𝟏</mn><mo>=</mo><mi>ν</mi></mrow></munder><mo stretchy="false" form="prefix">⟨</mo><mi>P</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">⟩</mo><mo>−</mo><mn>0.05</mn><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0.3</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mn>𝟏</mn><mo stretchy="false" form="postfix">‖</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P^*=\arg\min_{P\ge0,\ P^\top\mathbf1=\nu}
+\langle P,C\rangle-0.05H(P)+0.3\,\mathrm{KL}(P\mathbf1\Vert\mu).
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">P_{ij}</annotation></semantics></math> is the mass sent from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> is entropy, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>,</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">\mu,\nu</annotation></semantics></math> are uniform distributions. Entropy smooths the assignments. The KL penalty moderates variation in the row sums. An expanding population can contribute more mass per source.</p>
+<ol start="4" type="1">
+<li>Keep the eight largest entries in each row. Divide by their total over <strong>all</strong> retained pairs to get weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">w_{ij}</annotation></semantics></math>. Draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> uniformly on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math> for each pair and set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>α</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mi>α</mi><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">z_\alpha=(1-\alpha)a_i+\alpha b_j</annotation></semantics></math>.</li>
+<li>Regress the velocity against the slope of the straight segment. For each field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> we use</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℒ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>,</mo><mi>j</mi><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>𝔼</mi><mi>α</mi></msub><mfrac><mrow><mo stretchy="false" form="prefix">∥</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>α</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>b</mi><mi>j</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>Δ</mi><mi>t</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><mn>50</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal L(f)=\sum_{i,j\ {\mathrm{retained}}} w_{ij}
+\mathbb E_\alpha\frac{\lVert f(z_\alpha)-(b_j-a_i)/\Delta t\rVert^2}{50}.
+</annotation></semantics></math></p>
+<p>The two fields use the same slope because backward integration uses a negative time step. The sum of both losses is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">M</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal L_{\mathrm{FM}}</annotation></semantics></math>.</p>
+<ol start="6" type="1">
+<li>Optimize <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow></msub><mo>+</mo><mn>0.01</mn><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">M</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal L_{\mathrm{VAE}}+0.01\mathcal L_{\mathrm{FM}}</annotation></semantics></math>. Every tenth step, add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.001</mn><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0.001\mathcal L_{\mathrm{align}}</annotation></semantics></math>. For alignment, sample 32 cells per stage, integrate from E8.5 to both later stages and compare the resulting latent populations with the observed ones by OT. Use AdamW, learning rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>, weight decay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math> and a gradient norm cap of 1.</li>
+</ol>
+<p><strong>Analysis.</strong> Across three seeds, some rows carried almost no mass while the largest carried 1.4–2.8 times their uniform share. The eight retained pairs per row preserved 91–98% of total mass. This limits the contribution from distant pairs. Source relaxation gained 1.3 points on average. We did not separately ablate the later cost, backward field or global alignment.</p>
+</section>
+<section id="ensemble" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="ensemble"><span class="header-section-number">3.4</span> Nine members, one trajectory per cell</h2>
+<p><strong>Design.</strong> For seeds 42, 43 and 44, save the models at steps 1,250, 1,750 and 2,500. Attach a separate NB count head to each checkpoint. Randomly assign each source cell to one of the nine members and use that member’s encoder, field and head throughout its trajectory.</p>
+<p><strong>Analysis.</strong> Single-seed scores ranged from 56.6 to 60.3. Averaging velocities can cancel opposing changes and narrow the distribution. Mixing complete cell predictions preserves variation and gained 0.8 points in the <a href="./t1-experiments.html#validation">full backtest</a>.</p>
+</section>
+<section id="distance" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="distance"><span class="header-section-number">3.5</span> Choosing the forecast distance</h2>
+<p><strong>Design.</strong> We measure the mean straight-line distance between the start and end of each latent trajectory.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">∥</mo><msub><mi>Φ</mi><mi>v</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>z</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d(T)=\frac1N\sum_i\lVert\Phi_v(z_{0,i},T)-z_{0,i}\rVert_2.
+</annotation></semantics></math></p>
+<p>The integration duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is an inference choice. First we trained on E8.5 and E9.5, held the decoder fixed and scored forecasts of E10.5 from two starting stages. Scores below show the target half and holdout half. We used three checkpoints, five redraws, a zero threshold of three counts, fixed technical genes and no external shift.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: right;">Model-days</th>
+<th style="text-align: right;">Distance</th>
+<th style="text-align: right;">Target</th>
+<th style="text-align: right;">Holdout</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">E9.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">54.6</td>
+<td style="text-align: right;">56.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E9.5</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">6.2</td>
+<td style="text-align: right;">59.3</td>
+<td style="text-align: right;">61.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E9.5</td>
+<td style="text-align: right;"><strong>1.5</strong></td>
+<td style="text-align: right;"><strong>12.4</strong></td>
+<td style="text-align: right;"><strong>60.7</strong></td>
+<td style="text-align: right;"><strong>61.5</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E9.5</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">23.0</td>
+<td style="text-align: right;">45.1</td>
+<td style="text-align: right;">44.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E8.5</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">45.8</td>
+<td style="text-align: right;">47.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E8.5</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">5.0</td>
+<td style="text-align: right;">53.3</td>
+<td style="text-align: right;">55.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E8.5</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">58.3</td>
+<td style="text-align: right;">60.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E8.5</td>
+<td style="text-align: right;"><strong>2.5</strong></td>
+<td style="text-align: right;"><strong>15.2</strong></td>
+<td style="text-align: right;"><strong>59.8</strong></td>
+<td style="text-align: right;"><strong>60.7</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E8.5</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">26.1</td>
+<td style="text-align: right;">44.9</td>
+<td style="text-align: right;">44.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Analysis.</strong> At two model-days, the E8.5 forecast scored 58.3 while the E9.5 forecast scored 45.1. Both peaked near a displacement of 12–15. At distances of 23–26, MMD and CSS fell sharply while the direction metrics barely moved. The predicted cells had drifted outside the target distribution. The grid has no measurements between 15.2 and 23.0.</p>
+<p>For the final ensemble we could measure displacement from E10.5, but we could not score the hidden target. Durations of 1, 1.5, 1.75 and 2 produced distances of 6.2, <strong>12.3</strong>, 16.5 and 21.7. We chose <strong>1.5 model-days</strong> and integrated by fourth-order Runge–Kutta (RK4) with step 0.1. Undershooting had cost roughly 1.5 points in the backtest, while overshooting cost about 15.</p>
+<p>This transfer assumes comparable latent scales. Mean distances to stage centers were 4.6–5.0 in development and 4.3–4.7 after refitting. In the final model, a one-day rollout from E9.5 best matched E10.5 in latent space, yet the decoded score peaked at 1.5–2 days. Extra displacement may compensate for changes lost during decoding. <strong>Model-days do not measure biological age.</strong></p>
+</section>
+<section id="head" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="head"><span class="header-section-number">3.6</span> Fitting the count head</h2>
+<p><strong>Design.</strong> Freeze each checkpoint and cache its posterior means and log variances. A separate network <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> with two 1,024-unit SiLU layers predicts the fraction of each cell’s molecules attributable to each gene.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mi>g</mi></msub><mo>=</mo><mi>L</mi><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>μ</mi><mi>g</mi></msub><mo>+</mo><msubsup><mi>μ</mi><mi>g</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>θ</mi><mi>g</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\rho(z)=\mathrm{softmax}(Wh(z)+b),\qquad
+\mu_g=L\rho_g(z),\qquad
+\operatorname{Var}(c_g)=\mu_g+\mu_g^2/\theta_g.
+</annotation></semantics></math></p>
+<p>The proportions sum to one within a cell. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> supplies the library size and the gene-specific dispersion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>θ</mi><mi>g</mi></msub><annotation encoding="application/x-tex">\theta_g</annotation></semantics></math> accounts for excess variance. Minimize the negative of the following log likelihood, averaged over cells.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mo>log</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>∣</mo><mi>z</mi><mo>,</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>g</mi></munder><mo minsize="2.4" maxsize="2.4" stretchy="false" form="prefix">[</mo></mtd><mtd columnalign="left" style="text-align: left"><mo>log</mo><mfrac><mrow><mi>Γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>g</mi></msub><mo>+</mo><msub><mi>θ</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>Γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>θ</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>Γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>g</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>+</mo><msub><mi>θ</mi><mi>g</mi></msub><mo>log</mo><mfrac><msub><mi>θ</mi><mi>g</mi></msub><mrow><msub><mi>θ</mi><mi>g</mi></msub><mo>+</mo><msub><mi>μ</mi><mi>g</mi></msub></mrow></mfrac><mo>+</mo><msub><mi>c</mi><mi>g</mi></msub><mo>log</mo><mfrac><msub><mi>μ</mi><mi>g</mi></msub><mrow><msub><mi>θ</mi><mi>g</mi></msub><mo>+</mo><msub><mi>μ</mi><mi>g</mi></msub></mrow></mfrac><mo minsize="2.4" maxsize="2.4" stretchy="false" form="postfix">]</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\log p(c\mid z,L)=\sum_g \bigg[
+&amp;\log\frac{\Gamma(c_g+\theta_g)}{\Gamma(\theta_g)\Gamma(c_g+1)}\\
+&amp;+\theta_g\log\frac{\theta_g}{\theta_g+\mu_g}
++c_g\log\frac{\mu_g}{\theta_g+\mu_g}\bigg].
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Initialize <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>g</mi></msub><annotation encoding="application/x-tex">b_g</annotation></semantics></math> from the log mean gene fraction and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msub><mi>θ</mi><mi>g</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\log\theta_g=0</annotation></semantics></math>. Choose a stage uniformly, draw 64 cells without replacement and sample their posteriors. Train only the head and log dispersions for 30,000 AdamW steps with the same learning rate, weight decay and gradient cap as above. Development heads exclude E10.5 and 1,706 E9.5 reference cells. Final heads use all three stages.</p>
+<p><strong>Analysis.</strong> Equal stage sampling keeps E10.5 from dominating. Posterior sampling constrains the head around measured positions, which matters when we query an extrapolated endpoint. Each encoder defines its own coordinate system, so each needs a matching head. The NB likelihood captures count variability during training. At generation time we use only the proportions.</p>
+</section>
+<section id="decode" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="decode"><span class="header-section-number">3.7</span> Applying fold changes</h2>
+<p><strong>Design.</strong> Evaluate the same head at the start and end. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>g</mi></msub><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_g=L(\rho_g(z_T)-\rho_g(z_0))</annotation></semantics></math>. The expected count is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>g</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>c</mi><mi>g</mi></msub><mspace width="0.167em"></mspace><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>c</mi><mi>g</mi></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>δ</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>δ</mi><mi>g</mi></msub><mo>≥</mo><mi>κ</mi><mo stretchy="false" form="postfix">}</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>c</mi><mi>g</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+e_g=\begin{cases}
+c_g\,\rho_g(z_T)/\rho_g(z_0) &amp; c_g&gt;0,\\
+\max(0,\delta_g)\,\mathbf1\{\delta_g\ge\kappa\} &amp; c_g=0.
+\end{cases}
+</annotation></semantics></math></p>
+<p>A ratio preserves a detected gene’s deviation from the fitted mean. For zeros, a positive increment can introduce a new count. The threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math> was 3 in the first submission and 0 in the second. The generator calls this threshold <code>tau</code>. It is separate from the training transport penalty of 0.3.</p>
+<section id="example" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="example"><span class="header-section-number">3.7.1</span> One cell with 10,000 UMIs</h3>
+<p>These illustrative numbers use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math> and omit the later class adjustments.</p>
+<table class="table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Gene</th>
+<th style="text-align: right;">Source</th>
+<th style="text-align: right;">Start fraction</th>
+<th style="text-align: right;">End fraction</th>
+<th style="text-align: right;">Expected</th>
+<th style="text-align: left;">Rounded result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.00120</td>
+<td style="text-align: right;">0.00180</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.00040</td>
+<td style="text-align: right;">0.00030</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: left;">4 with probability 0.75, else 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.00010</td>
+<td style="text-align: right;">0.00004</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: left;">1 with probability 0.4, else 0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00002</td>
+<td style="text-align: right;">0.00008</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: left;">1 with probability 0.6, else 0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.00005</td>
+<td style="text-align: right;">0.00002</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">0</td>
+</tr>
+</tbody>
+</table>
+<p>For A, the head predicts 12 molecules initially and 18 later. The source actually contains 20, so we multiply 20 by 1.5 to get 30. Gene C can disappear. D can turn on, although the first submission’s threshold would have kept it at zero.</p>
+<p><strong>Analysis.</strong> In a matched-depth E8.5 to E9.5 check, direct NB sampling scored 71.7 against 88.0 for fold changes. Sampling had looked favorable with a shallower target, where it could benefit from losing counts. The final decoder instead keeps the measured pattern and uses stochastic rounding to return to the count grid.</p>
+</section>
+</section>
+<section id="export" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="export"><span class="header-section-number">3.8</span> Restoring integer counts and exporting</h2>
+<p>First compute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>4</mn></msup><mi>e</mi><mi>/</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=\log(1+10^4e/L)</annotation></semantics></math>. Apply the <a href="./t1-sampling.html#direction">class shifts</a>, then restore the <a href="./t1-sampling.html#genes">technical genes</a>. Clip negative log values to zero and convert back to fractional counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>g</mi></msub><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>y</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">u_g=L(\exp(\max(0,y_g))-1)/10^4</annotation></semantics></math>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>g</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><msub><mi>u</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>g</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">⌊</mo><msub><mi>u</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">⌋</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>g</mi></msub><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mn>10</mn><mn>4</mn></msup><msub><mi>k</mi><mi>g</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>k</mi><mi>j</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+k_g=\lfloor u_g\rfloor+\mathrm{Bernoulli}(u_g-\lfloor u_g\rfloor),
+\qquad
+\hat x_g=\log\left(1+\frac{10^4k_g}{\sum_j k_j}\right).
+</annotation></semantics></math></p>
+<p>Rounding preserves the expectation. The denominator uses the <strong>new</strong> total, which can differ from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. The median output-to-source count ratio was 1.18 in the final submission. The generator verifies that every output is finite and nonnegative and every row has positive total count.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+
+<script>
+// Keep wide equations and tables independently scrollable on narrow screens.
+document.querySelectorAll('main table, main math[display="block"]').forEach(item => {
+  const isTable = item.matches('table');
+  const region = document.createElement(isTable ? 'div' : 'span');
+  region.className = isTable ? 'scroll-table' : 'scroll-equation';
+  item.before(region);
+  region.appendChild(item);
+  if (region.scrollWidth > region.clientWidth) region.tabIndex = 0;
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  let localAlternateSentinel = 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./t1-iterations.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Six modeling decisions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./t1-sampling.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Source selection and corrections</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Virtual Embryo Challenge 2026 · T1 &amp; T2</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right"><a href="./t1-experiments.html#test">T1 results</a> · <a href="./experiments.html#test">T2 results</a></div>
+  </div>
+</footer>
+
+
+
+</body></html>
