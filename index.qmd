@@ -8,6 +8,8 @@ How much of a developing embryo can we reconstruct between two observations? How
 
 For each task, we had [two chances](https://virtualembryo.ai/challenge/rules) to score our predictions against the hidden test dataset.
 
+The code to reproduce our T1 and T2 algorithms is available in [VirEmb-pub](https://github.com/Bi-xuan/VirEmb-pub).
+
 ## T1 - Heart expression extrapolation {#t1}
 
 Can we forecast mouse heart gene expressions two days later? We had single-nucleus RNA measurements for 32,285 genes in 16,787 nuclei at E8.5, 17,057 at E9.5 and 24,979 at E10.5. We first trained on E8.5 and E9.5 and used E10.5 for validation. We then added E10.5 to the training data and predicted gene expression at **E12.5**.
