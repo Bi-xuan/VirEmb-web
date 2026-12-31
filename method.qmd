@@ -1,65 +1,66 @@
 # Training and inference
 
-We train on four measured stages. The velocity field learns how a population changes over time. The decoder learns which genes appear in an observed cell and at what intensity. The two branches share a frozen clock and first update together in [joint training](#joint).
+We train on four measured stages. The velocity field learns how a population changes over time. Its initial *teacher* is a set of reference velocities calculated from paths through matched cells. The decoder learns which genes appear in an observed cell and at what intensity. The two branches share a frozen clock and first update together in [joint training](#joint).
 
 ## Training diagram {.unnumbered #pipeline}
 
-Panels A, B and C correspond to the [original figure](chronotile.qmd#fig-original). Select a module for its details or a challenge number for the reason behind it.
+The labels show which parts of ChronoTILE we kept ([**Retained**]{.keep}), which we modified for whole embryos ([**Adapted**]{.adapt}) and which we introduced for T2 ([**Added**]{.new}).
+
+Panels A, B and C follow [ChronoTILE’s original diagram](references.qmd#fig-original). Select a module to see how it works or a section number (8.1–8.5) to read about the challenge it addresses.
 
 ```{=html}
 <div class="pipeline">
-  <div class="key"><span class="keep">Retained</span><span class="adapt">Adapted</span><span class="new">Added</span></div>
   <div class="stage wide">
     <a href="#scale">10.1 · Four observed stages</a>
-    <p><b class="adapt">Adapted</b> Scale 498 genes and separate 3D shape from size. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d3">D3</a></p>
+    <p><b class="adapt">Adapted</b> Scale 498 genes and separate 3D shape from size. <a href="challenges.html#d2">8.2</a> <a href="challenges.html#d3">8.3</a></p>
   </div>
   <div class="pair">
     <div class="stage">
       <a href="#velocity">A · Neighborhoods</a><small>500 steps</small>
       <p><b class="keep">Retained</b> Mask and reconstruct central cells.</p>
-      <p><b class="adapt">Adapted</b> Cap connected 3D groups at 128 cells. <a href="challenges.html#d4">D4</a></p>
+      <p><b class="adapt">Adapted</b> Cap connected 3D groups at 128 cells. <a href="challenges.html#d4">8.4</a></p>
     </div>
     <div class="stage">
       <a href="#fgw">B · 10.2 Matching</a> → <a href="#paths">10.3 Paths</a>
-      <p><b class="keep">Retained</b> FGW and PCHIP provide the teacher.</p>
-      <p><b class="adapt">Adapted</b> Align 3D positions and reconcile intermediate masses. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d2">D2</a></p>
+      <p><b class="keep">Retained</b> Match cells across stages and fit smooth reference paths.</p>
+      <p><b class="adapt">Adapted</b> Align 3D positions and reconcile intermediate masses. <a href="challenges.html#d1">8.1</a> <a href="challenges.html#d2">8.2</a></p>
     </div>
   </div>
   <div class="stage addition wide">
     <a href="#clock">10.4 · Developmental clock</a><small>500 steps</small>
-    <p><b class="new">Added</b> Matches from B and terminal types yield progress and soft branches for both models. <a href="challenges.html#d1">D1</a></p>
+    <p><b class="new">Added</b> Matches from B and terminal types yield progress and soft branches for both models. <a href="challenges.html#d1">8.1</a></p>
   </div>
   <div class="branches">Separate pretraining</div>
   <div class="pair">
     <div class="stage">
       <a href="#velocity">C · 10.5 Velocity field</a>
       <p><b class="keep">Retained</b> A and B supply groups and reference velocities.</p>
-      <p><b class="adapt">Adapted</b> Learn 3D motion and reduce teacher weight. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d2">D2</a></p>
-      <p><b class="new">Added</b> Particle weights and measured population targets. <a href="challenges.html#d4">D4</a></p>
+      <p><b class="adapt">Adapted</b> Learn 3D motion and reduce teacher weight. <a href="challenges.html#d1">8.1</a> <a href="challenges.html#d2">8.2</a></p>
+      <p><b class="new">Added</b> Particle weights and measured population targets. <a href="challenges.html#d4">8.4</a></p>
       <small>4,500 steps</small>
     </div>
     <div class="stage addition">
       <a href="#decoder">10.6 · Sparse decoder</a>
-      <p><b class="new">Added</b> Encode measured cells independently and pool 15 neighbors. <a href="challenges.html#d4">D4</a></p>
-      <p>Predict detection separately from positive intensity. <a href="challenges.html#d3">D3</a></p>
+      <p><b class="new">Added</b> Encode measured cells independently and pool 15 neighbors. <a href="challenges.html#d4">8.4</a></p>
+      <p>Predict detection separately from positive intensity. <a href="challenges.html#d3">8.3</a></p>
       <small>3,000 steps</small>
     </div>
   </div>
   <div class="merge" aria-hidden="true"></div>
   <div class="stage addition wide">
     <a href="#joint">10.7 · Joint training</a><small>4,500 steps</small>
-    <p><b class="new">Added</b> Compare decoded predictions with real populations across six time pairs. <a href="challenges.html#d1">D1</a> <a href="challenges.html#d3">D3</a> <a href="challenges.html#d4">D4</a></p>
-    <p>Fix the budget before refitting and oversample the test interval. <a href="challenges.html#d5">D5</a></p>
+    <p><b class="new">Added</b> Compare decoded predictions with real populations across six time pairs. <a href="challenges.html#d1">8.1</a> <a href="challenges.html#d3">8.3</a> <a href="challenges.html#d4">8.4</a></p>
+    <p>Fix the budget before refitting and oversample the test interval. <a href="challenges.html#d5">8.5</a></p>
   </div>
   <div class="down">↓</div>
   <div class="stage addition wide">
     <a href="#shape">10.8 · Spatial correction</a><small>400 steps</small>
-    <p><b class="new">Added</b> Improve occupancy at fixed radius and expression while limiting local distortion. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d4">D4</a></p>
+    <p><b class="new">Added</b> Improve occupancy at fixed radius and expression while limiting local distortion. <a href="challenges.html#d2">8.2</a> <a href="challenges.html#d4">8.4</a></p>
   </div>
   <div class="down">↓</div>
   <div class="stage wide">
     <a href="#export">10.9 · E7.75 export</a><small>Frozen models</small>
-    <p><b class="adapt">Adapted</b> Integrate, decode, resample paired rows, restore radius and correct coordinates. <a href="challenges.html#d2">D2</a> <a href="challenges.html#d3">D3</a> <a href="challenges.html#d4">D4</a></p>
+    <p><b class="adapt">Adapted</b> Integrate, decode, resample paired rows, restore radius and correct coordinates. <a href="challenges.html#d2">8.2</a> <a href="challenges.html#d3">8.3</a> <a href="challenges.html#d4">8.4</a></p>
   </div>
 </div>
 ```
@@ -100,6 +101,8 @@ The stored radius describes global size. Unit-radius coordinates capture shape. 
 
 ## FGW matching and alignment {#fgw}
 
+Fused Gromov–Wasserstein (FGW) transport matches cells across stages using both gene expression and the spatial relationships among cells within each stage.
+
 For each stage, we draw 512 landmarks without replacement. A joint principal component analysis (PCA) of the scaled expression of all 2,048 landmarks provides a common 32-dimensional embedding. For an adjacent pair with $n$ source and $m$ target points, $u_i$ and $u'_j$ denote the expression embeddings. Primes denote the later stage.
 
 | Matrix | Shape | Meaning |
@@ -132,7 +135,7 @@ We initialize with Sinkhorn iterations on expression cost, then add structural c
 
 For stages shared by two plans, we adjust the outgoing marginal to match incoming mass. We then **freeze all three plans**. At each training step we draw 2,000 fresh chains, sampling the first point from the row sums of the first plan and each successor from the current row's conditional probabilities. The plans never change during velocity training or joint training. Updating them from predictions was an exploratory alternative.
 
-Normalize time as $t=(E-6.75)/1.25$ to preserve the unequal intervals. Fit a PCHIP curve $\mu(t)$ through the four knots for each component. Within interval $[u,v]$, one Gaussian draw $\epsilon$ defines the state and its derivative.
+Normalize time as $t=(E-6.75)/1.25$ to preserve the unequal intervals. For each component, fit a shape-preserving piecewise cubic Hermite interpolating polynomial (PCHIP) $\mu(t)$ through the four knots. Within interval $[u,v]$, one Gaussian draw $\epsilon$ defines the state and its derivative.
 
 $$
 Y_t=\mu(t)+\tau(t)\epsilon,\qquad

@@ -7,6 +7,7 @@ project:
     - img/chronotile-figure-1.png
     - cloud.js
     - t1-scores.js
+    - t1-sampling.html
 
 book:
   title: "Virtual Embryo Challenge 2026"
@@ -16,15 +17,15 @@ book:
   page-navigation: true
   chapters:
     - index.qmd
-    - part: "T1 · Heart expression"
+    - part: "T1 - Heart expression extrapolation"
       chapters:
         - t1-problem.qmd
+        - t1-challenges.qmd
         - t1-iterations.qmd
         - t1-method.qmd
-        - t1-sampling.qmd
         - t1-experiments.qmd
         - t1-discussion.qmd
-    - part: "T2 · Embryo interpolation"
+    - part: "T2- Embryo interpolation"
       chapters:
         - problem.qmd
         - challenges.qmd

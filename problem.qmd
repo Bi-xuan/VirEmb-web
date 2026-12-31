@@ -1,14 +1,14 @@
 # Problem definition
 
-## The missing time point
+::: {.report-byline}
+**Written by** [Bixuan Liu](https://bi-xuan.github.io/){rel="author"}
+:::
 
-The [Virtual Embryo Challenge](https://virtualembryo.ai/challenge/tasks/spatial) asks for a whole mouse embryo at embryonic day **E7.75**. The measurements come from MERFISH, a spatial assay that records gene expression and location together. Each time point is a different sample. We observe a population of cells at each stage, without a record of which earlier cell gave rise to which later cell.
+We have four snapshots of a developing mouse embryo. Can we reconstruct the joint distribution of gene expression and 3D cell positions at the missing stage, E7.75?
 
-The target is a joint distribution. Each predicted cell must have an expression profile and a location that make sense together.
+## Inputs and outputs {#inputs}
 
-## Inputs and outputs
-
-Each available snapshot contains log-normalized expression, three spatial coordinates and cell-type annotations. The development split reserves an entire measured stage for validation. The final split uses that stage for training.
+**Inputs.** The [challenge](https://virtualembryo.ai/challenge/tasks/spatial) provides MERFISH measurements from different embryos. Each snapshot contains log-normalized gene expression, three spatial coordinates per cell and cell-type annotations. We held out E7.5 for validation, then included it in training for the E7.75 prediction.
 
 | Stage | Cells | Genes measured | Development | Final fit |
 |:--|--:|--:|:--|:--|
@@ -18,7 +18,7 @@ Each available snapshot contains log-normalized expression, three spatial coordi
 | **E7.75** | Hidden | Hidden | Hidden | **Test** |
 | E8.0 | 31,671 | 500 | Input | Input |
 
-A submission consists of one H5AD file with $1{,}000\leq N\leq5{,}000$ cells. Its two arrays use the same row order.
+**Output.** The submission is a single H5AD file with $1{,}000\leq N\leq5{,}000$ cells. Its two arrays use the same row order.
 
 - `.X` is an $N\times497$ matrix of finite, nonnegative expression values in the [test panel's gene order](https://virtualembryo.ai/challenge/panels/index.json).
 - `.obsm['spatial_3D']` is an $N\times3$ matrix of spatial coordinates. Row $i$ gives the location of the cell in expression row $i$.

@@ -1,37 +1,33 @@
-# Adapting ChronoTILE
+# Where ChronoTILE can fall short
 
-![ChronoTILE overview. Panels A and B provide the neighborhood assignments and reference trajectories used in panel C. Reproduced from Demetci et al. (2026), Figure 1, p. 4.](img/chronotile-figure-1.png){#fig-original fig-alt="Two preprocessing branches, neighborhood discovery and chain sampling, feed a multiscale velocity Transformer."}
+[ChronoTILE](references.qmd#chronotile) was developed for 2D sections of regenerating axolotl forebrain. What could go wrong if we applied the same design to a growing 3D mouse embryo? The evidence below comes from [our E7.5 validation experiments](experiments.qmd#analysis). We did not benchmark the original implementation under the same conditions.
 
-## How the original model works
+## Interpolation can hide cell-to-cell variation {#diversity}
 
-[Demetci et al. (2026)](https://openreview.net/forum?id=enjO6tMfue) model tissue changes from snapshots of axolotl forebrain regeneration. Three components connect the observations.
+**Problem ([Section 8.1](challenges.qmd#d1)).** ChronoTILE matches cells across stages and trains a velocity field to follow smooth paths through the matches. Cells can mature at different rates between observations. Even a path that passes through the right endpoints can miss this variation.
 
-**A · Discover local neighborhoods.** The authors mask the expression of a central cell. A Transformer reads its 30 nearest neighbors and a decoder uses the resulting representation and the central cell's type to reconstruct its expression. Clustering these representations and separating disconnected regions produces spatial groups, or niches.
+**Evidence.** Our reference paths preserved 98.6% of the measured expression variance at E7.25 and 98.8% at E8.0, but only **55.7% at E7.5**. This comparison cannot separate errors in cell matching from errors in interpolation.
 
-**B · Sample cross-stage trajectories.** Semi-balanced fused Gromov–Wasserstein transport (FGW) compares both expression and the internal geometry of successive snapshots. Sampling from these soft matches gives chains across time. A shape-preserving piecewise cubic Hermite interpolant (PCHIP) passes through the chain. Adding time-varying noise and differentiating the path gives a reference state and velocity. We call this supervision the *teacher*.
+## A third coordinate alone cannot account for growth {#growth}
 
-**C · Learn a continuous velocity field.** Attention operates first among cells in a niche and then among niches. The model passes time and tissue context back to cells and predicts expression and two-dimensional spatial velocities. Multi-marginal flow matching scales each velocity error by the corresponding reference energy. Training uses the analytic velocities. At inference, an ordinary differential equation solver advances the observed tissue to the requested time.
+**Problem ([Section 8.2](challenges.qmd#d2)).** ChronoTILE predicts motion in a tissue section. Extending the velocity field to three dimensions still leaves the model to distinguish growth of the whole embryo from local changes in shape. An error in overall size affects the score even when the relative positions of cells are accurate.
 
-## Why adapt it for a whole embryo?
+**Evidence.** Changing only the radius estimate from 177.52 to 192.45 brought it closer to the measured 200.14. The validation score rose from **63.95 to 65.41** while the other seven raw metrics stayed fixed.
 
-The paper studies 2D tissue sections and assumes a roughly stable population size. The T2 snapshots span an expanding 3D embryo, with 13,295 measured cells at E7.25 and 31,671 at E8.0. The following evidence comes from **our T2 experiments**. We did not run a matched benchmark of the authors' implementation.
+## Continuous expression predictions fill in zeros {#zeros}
 
-### [D1](challenges.qmd#d1) · Endpoint agreement can conceal lost diversity
+**Problem ([Section 8.3](challenges.qmd#d3)).** ChronoTILE uses a decoder to learn neighborhood representations. At prediction time, it updates expression continuously without estimating whether each gene will be detected. A small positive prediction counts as detection even when the measured value is zero.
 
-Our teacher retained 98.6% and 98.8% of measured expression variance at the two endpoints but only **55.7%** at the held-out stage. Following that reference more accurately could still underestimate diversity. We introduced a [developmental clock](method.qmd#clock), soft branches and supervision from measured populations. The diagnostic cannot separate matching error from interpolation error.
+**Evidence.** In our continuous model, **45.67%** of expression entries were positive at E7.5. The measured fraction was **6.89%**.
 
-### [D2](challenges.qmd#d2) · A third coordinate does not account for growth
+## Local cell groups can change after prediction {#neighbors}
 
-Changing only the radius rule on the same prediction moved the radius from 177.52 to 192.45, closer to the measured 200.14. The validation total rose from 63.95 to 65.41. We therefore learn shape at unit radius and [restore scale separately](method.qmd#export).
+**Problem ([Section 8.4](challenges.qmd#d4)).** ChronoTILE groups nearby cells so they can share information during training. The T2 scorer finds neighbors again using the submitted coordinates. Moving cells can change which expression profiles fall into each neighborhood, even when the tissue outline becomes more accurate.
 
-### [D3](challenges.qmd#d3) · Continuous predictions produce too many weak positives
+**Evidence.** With the same cells and expression profiles, moving cells raised voxel occupancy Dice from 0.7830 to 0.8032. Neighborhood MMD, where lower is better, edged up from 0.13052 to 0.13089. Three inference seeds provide too little evidence to conclude that neighborhood quality consistently declined.
 
-Panel A's decoder trains the neighborhood representation. It does not model detection at the prediction endpoint. Our continuous field produced 45.67% nonzero entries at E7.5, compared with 6.89% in the measurements. An [independent observation decoder](method.qmd#decoder) reduced this to 7.73% after pretraining and 6.26% after joint training.
+## One validation stage gives little guidance for a new interval {#transfer}
 
-### [D4](challenges.qmd#d4) · Better coverage can change local neighborhoods
+**Problem ([Section 8.5](challenges.qmd#d5)).** The ChronoTILE study tested interpolation by holding out day 10 and day 30 after injury in separate evaluations. In T2 we had only one validation stage. E7.5 lies one third of the way through its interval, while E7.75 lies halfway through a different interval.
 
-The scorer constructs new neighborhoods on the exported point cloud. With expression and sample indices fixed, [spatial correction](method.qmd#shape) increased occupancy Dice from 0.7830 to 0.8032 while neighborhood error rose slightly from 0.13052 to 0.13089. We supervise local expression and constrain changes in edge length. Three inference seeds provide little evidence of a systematic decline.
-
-### [D5](challenges.qmd#d5) · One held-out time offers limited guidance
-
-The paper withholds day 10 and day 30 after injury in separate evaluations. We had only one full validation stage. With 512 landmarks, two expression weights were separated by just 0.03 points at E7.5. We first screened parameters on held-out cells within the training stages and fixed the training budget before the [four-stage fit](experiments.qmd#setup).
+**Evidence.** With 512 landmarks, expression weights of 0.45 and 0.75 yielded validation scores just **0.03 points** apart. That gap gives little basis for predicting which weight would perform better at E7.75.

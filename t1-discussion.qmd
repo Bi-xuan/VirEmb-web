@@ -1,23 +1,21 @@
-# What the forecast establishes
+# Conclusions and drawbacks
 
-## What changed the score
+## Conclusions
 
-Starting with a measured cell and returning to integer counts addressed the largest failure in the [decoder comparison](t1-experiments.qmd#validation). The one-day score improved by about ten points over direct decoding. Improvements from individual changes to flow matching were closer to one point.
+The largest gains came from how we represented cells and handled technical variation. Starting with real cells and applying fold changes to their counts gained about ten points over direct decoding in the [validation comparison](t1-experiments.qmd#validation). The only change we tested on the hidden E12.5 data combined a lower threshold for zero counts with selection of more deeply sequenced source cells. Together these changes added **2.5 points**.
 
-On the hidden E12.5 test, removing the zero threshold and selecting deeper cells together raised the score by **2.5 points**. Both submissions used identical model weights. The result supports the combined change, but the test cannot tell us how much each decision contributed.
+Individual changes to the learned dynamics contributed about one point each in validation. On the hidden test, their contribution may even have been negative.
 
-## What remains uncertain
+## Drawbacks
 
-- **Depth.** Similar total UMI budgets suggested an unusually shallow E10.5 sample. The true E12.5 sequencing depth remains unknown.
-- **Composition.** The 0.25 and 1.5 weights encode assumptions about sampling. Their support comes from simulated dissections and cross-atlas comparisons.
-- **Time.** The 0.6 external shift and 1.5 model-day rollout were chosen using E10.5 evidence. We could measure the distance traveled beyond E10.5 but could not verify the trajectory.
-- **Value of the velocity field.** We never submitted a control using the same selected E10.5 cells with composition and depth matching alone. The two official scores leave this comparison open.
-
-The most informative next experiment would hold the exact source rows and type counts fixed, then compare copying, broad class shifts and full per-cell extrapolation on an independent later stage. Reporting all four skills would show whether better population agreement comes at the expense of gene recovery.
+- **Unknown sequencing depth.** Our assumption that E12.5 was sequenced more deeply than E10.5 rested on the similar total UMI counts at the three observed stages. We had no direct measurement at E12.5.
+- **Hand-set weights.** We tested the weights for surrounding tissue (0.25) and cardiomyocytes (1.5) only in simulated dissections. We chose 0.6 for the external shift from a plateau in the one-day backtest and used it for two days without recalibration.
+- **Uncertain forecast distance.** We calibrated 1.5 model-days within the observed range. The field accelerates beyond that range, where we cannot check whether its trajectory is accurate.
+- **Missing control.** We never submitted a forecast that matched composition and depth using real E10.5 cells without extrapolation. Without that comparison, we cannot tell whether the learned dynamics helped or hurt at E12.5.
 
 ## Code and reproducibility {#code}
 
-This English edition follows the 30 December revision of the [technical report](references.qmd#t1-sources) and the [VirEmb archive](https://github.com/Bi-xuan/VirEmb/tree/t1-archive) at commit `0cc83ad`. The recorded experiments supply the scores. We did not retrain the models for this edition.
+The [VirEmb archive](https://github.com/Bi-xuan/VirEmb/tree/t1-archive) contains the model code, generation script and submission settings used for the [technical report](references.qmd#t1-sources).
 
 | Component | Archived implementation |
 |:--|:--|

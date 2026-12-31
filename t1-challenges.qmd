@@ -1,0 +1,29 @@
+# Why it’s hard
+
+## Extrapolation without paired cells {#unpaired}
+
+Each stage captures a different embryo. We can learn from only two adjacent intervals, E8.5 to E9.5 and E9.5 to E10.5, yet we need to predict two days beyond the last observation.
+
+The two mean expression changes had a cosine similarity of only **0.15**. At E9.5, the learned velocity aligned closely with the incoming direction (0.98) and poorly with the outgoing direction (0.19). The model captured how cells reached E9.5 much better than where they went next.
+
+## Sparse counts in 32,285 dimensions {#sparsity}
+
+Between 88% and 91% of expression values were zero. Positive values fell on the discrete grid $\log(1+ks)$, where $k$ is an integer count and $s$ is the [scale of one molecule](t1-problem.qmd#inputs). A continuous decoder filled zeros with small positive values and reduced the variance across cells.
+
+Even with measured E10.5 cells as input, encoding and decoding reduced the score from 97.7 for an independent half of the data to **65.5**. The gene covariation score (CSS) accounted for about 16 of the 32 points lost.
+
+## Cell composition and dissection both change {#composition}
+
+Changes in cell-type proportions accounted for 51–69% of the mean expression shift from E9.5 to E10.5. Blood cells rose from 1.3% to 15.3% of the population. About one third of E10.5 cells lacked a close E9.5 counterpart, including blood cells, macrophages and epicardial cells.
+
+The dissection protocol also changed. The E8.5 through E10.5 samples included tissue surrounding the heart. At E12.5 the researchers isolated the heart and removed most of that tissue.
+
+## Technical variation resembles development {#technical}
+
+At E10.5, median sequencing depth fell to 6,700 UMIs per cell from about 11,000 at E8.5 and E9.5. Thinning alone produced a mean shift with 26% of the squared magnitude of the measured E9.5 to E10.5 change. The learned displacement had a cosine similarity of **0.66** with the depth-only direction.
+
+Hemoglobin, mitochondrial and ribosomal gene expression also varied across samples. Extrapolation can amplify these technical differences as if they were developmental trends. The sequencing depth at E12.5 remains unknown.
+
+## No direct validation at E12.5 {#validation}
+
+The only available validation forecast covered one day, from E9.5 to E10.5. The final model then used E10.5 for training. The E12.5 measurements stayed hidden, and we could score only two official test submissions.

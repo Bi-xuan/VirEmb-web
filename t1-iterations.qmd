@@ -1,55 +1,49 @@
-# Six modeling decisions
+# Six natural modeling decisions and why they fail
 
-The first question was whether a network could produce realistic cells from a predicted latent state. The backtests led us to split the problem into three decisions. Which measured cells should we start from? How far should they move? How should that movement change their counts?
+We tried all six approaches. Each ran into one of the [challenges in Section 2](t1-challenges.qmd). Unless otherwise specified, scores come from the [E9.5 to E10.5 validation backtest](t1-experiments.qmd#setup).
 
-The six comparisons below use the [E9.5 to E10.5 backtest](t1-experiments.qmd#setup) unless stated otherwise. Several comparisons use different pools of source cells, so their scores cannot be added into a single improvement curve.
+## Extrapolate in latent space and decode the cells {#direct}
 
-## Decode the predicted state directly {#direct}
+**Idea.** Encode all three stages with a variational autoencoder (VAE), learn the dynamics in latent space, extrapolate from E10.5 to E12.5 and use the decoder to generate expression profiles.
 
-**Design.** Encode the snapshots with a variational autoencoder (VAE), learn motion in its latent space, then decode the extrapolated positions into expression profiles.
+**Problem ([Section 2.2](t1-challenges.qmd#sparsity)).** The decoder limited performance even with perfect dynamics. Its continuous outputs replaced zeros with small positive values and compressed variation across cells. CSS is particularly sensitive to this sparse structure.
 
-**Evidence · [D2](t1-problem.qmd#d2).** The forecast scored **47.9**, below copying the same source cells (48.4). We isolated the decoder by giving it encodings of real target cells. Reconstruction alone scored 65.5 against 97.7 for the untouched other half. Even a perfect trajectory would leave substantial reconstruction error.
+**Evidence.** Encoding and decoding real E10.5 cells scored 65.5, compared with 97.7 for real data. Direct decoding after flow matching scored 47.9, below the 48.4 obtained by copying the source cells unchanged.
 
-**Decision.** Keep each real source cell as the starting profile. Ask the decoder to estimate how expression changes.
+## Use balanced optimal transport for conditional flow matching {#balanced}
 
-## Balance both sides of the transport plan {#balanced}
+**Idea.** Standard OT conditional flow matching pairs cells from adjacent stages using minibatch optimal transport (OT), then fits the velocity between each pair.
 
-**Design.** Pair neighboring stages with minibatch optimal transport (OT). Assign equal mass to every source and every target, then fit a velocity to the paired displacements.
+**Problem ([Section 2.3](t1-challenges.qmd#composition)).** Balanced OT requires each source cell to send equal mass and each target cell to receive equal mass. The share of blood cells grew about twelvefold in a day. To meet the target, the plan had to pair many non-blood cells with blood cells, pushing the learned velocities in the wrong direction.
 
-**Evidence · [D3](t1-problem.qmd#d3).** Blood cells became about twelve times as common in a day. A balanced plan had to supply many later blood cells from unrelated earlier cells. Relaxing only the source constraint improved all three training seeds by **1.3 points on average**.
+**Evidence.** [Relaxing only the source marginal](t1-method.qmd#flow) improved the score for all three training seeds, by 1.3 points on average.
 
-**Decision.** Keep full coverage of the target. Allow an earlier cell to contribute more or less than the uniform share through [semi-relaxed transport](t1-method.qmd#flow).
+## Condition velocity on time and integrate for the calendar interval {#calendar}
 
-## Integrate for the calendar interval {#calendar}
+**Idea.** Give the velocity field the time $t$ as an input and integrate from $t=10.5$ to $12.5$.
 
-**Design.** Give the field the observation time and integrate from E10.5 to E12.5.
+**Problem ([Section 2.1](t1-challenges.qmd#unpaired)).** Two training intervals provided too little information to learn how direction changes with time. The field continued along the previous direction and accelerated beyond the training range. Starting at E10.5, the same model traveled 7.1, 14.3 and 25.5 latent units in 1, 1.5 and 2 days. The two-day displacement was 3.6 times the one-day displacement. Constant velocity would give a factor of two.
 
-**Evidence · [D1](t1-problem.qmd#d1).** Adding time produced no measurable gain over the autonomous field. In an early run, 1, 1.5 and 2 model-days from E10.5 gave mean latent displacements of 7.1, 14.3 and 25.5. Doubling time more than tripled distance. Backtests lost about 15 points once displacements reached 23–26.
+**Evidence.** Switching the time input on or off made no difference to the score. At [displacements of 23–26](t1-method.qmd#distance), the score fell by about 15 points.
 
-**Decision.** Remove the time input. [Calibrate travel distance](t1-method.qmd#distance) on measured endpoints and choose the integration duration separately for the final model.
+## Add the MSE decoder’s residual to the source cell {#residual}
 
-## Add a residual in log expression {#residual}
+**Idea.** Use the mean squared error (MSE) decoder $D$ to estimate only the change in expression. Adding the difference to a measured cell gives $x+D(z_t)-D(z_0)$, so a shared decoder bias should cancel.
 
-**Design.** For decoder $D$, predict $x+D(z_T)-D(z_0)$. A shared decoder bias should cancel between the two endpoints.
+**Problem ([Section 2.2](t1-challenges.qmd#sparsity)).** The residual grows with extrapolation distance in log space. Exponentiation magnifies it when converting back to counts. After two days, some gene counts increased 230-fold. Small residuals also turned 5.2% of source zeros into values around 0.03, costing points on CSS.
 
-**Evidence · [D2](t1-problem.qmd#d2).** This raised the score to 51.6, but small residuals filled 5.2% of the original zeros. Converting large log changes back into counts produced increases as high as 230-fold on some genes after two model-days. Stochastically rounding back to the count grid raised the score to **58.4**.
+**Evidence.** Residual decoding improved on direct decoding by about three points, reaching 51.6. Stochastic rounding to the count grid raised the score to 58.4, indicating that most of the loss came from disrupting sparsity.
 
-**Decision.** Work in molecule counts. Apply ratios to detected genes and a separate positive increment to zeros. [The worked example](t1-method.qmd#example) shows the difference.
+## Extrapolate cell-type proportions or learn growth rates {#growth}
 
-## Predict cell-type proportions {#growth}
+**Idea.** Since composition accounts for most of the mean change, extrapolate the trend in each cell type’s proportion or add a growth head as in VGFM.
 
-**Design.** Extrapolate the proportions of each cell type, or learn a separate growth rate for each cell.
+**Problem ([Section 2.3](t1-challenges.qmd#composition)).** Proportions changed abruptly. Cardiomyocytes accounted for 77%, then 66%, then 26% of cells in the heart tissue. The modest decline over the first interval gave little indication of the steep drop in the second.
 
-**Evidence · [D3](t1-problem.qmd#d3).** Among heart cells, the cardiomyocyte fraction went from 77% to 66% to 26%. The extrapolated and measured composition changes had cosine similarity 0.1. A growth head did not improve the score, and using its weights could lower it.
-
-**Decision.** Choose source cells using the expected dissection protocol. Test the weights against [three simulated dissections](t1-sampling.qmd#composition). The model keeps one output row per selected source cell.
+**Evidence.** The cosine similarity between extrapolated and observed changes in proportions was about 0.1. The growth head gave no improvement, and applying the learned growth weights lowered the score.
 
 ## Extrapolate every gene {#all-genes}
 
-**Design.** Apply the same learned change rule to every column.
+**Problem ([Section 2.4](t1-challenges.qmd#technical)).** Hemoglobin, mitochondrial, ribosomal and rRNA artifact genes dominated the largest predicted changes. Extrapolating these sample-specific differences amplified batch effects over two days.
 
-**Evidence · [D4](t1-problem.qmd#d4).** Hemoglobin, mitochondrial transcripts, ribosomal proteins and rRNA-associated genes dominated the extremes. Mean ribosomal expression was nearly constant at the first two stages (2.64 and 2.63) and fell only at E10.5 (2.39). Continuing that drop assumed a trend from one sample.
-
-**Decision.** Restore [133 potentially confounded genes](t1-sampling.qmd#genes) to their source counts. The validation result was nearly unchanged, so this choice limits extrapolation risk and carries no demonstrated score gain.
-
-The remaining challenge, [D5](t1-problem.qmd#d5), affects all six decisions. Only the **combined** change to source depth and zero handling was tested directly between the two E12.5 submissions.
+**Evidence.** Holding all these genes at their source values preserved the backtest score ([details and exceptions](t1-method.qmd#genes)). Mean ribosomal gene expression barely changed from E8.5 to E9.5 (2.64 to 2.63) and fell only at E10.5 (2.39). The decline appears specific to the E10.5 sample.

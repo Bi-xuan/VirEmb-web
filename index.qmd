@@ -1,24 +1,16 @@
 ::: {.report-byline}
-**Written by** [Bixuan Liu](https://bi-xuan.github.io/){rel="author"}
-
 **Team** [Bixuan Liu](https://bi-xuan.github.io/) · [Yuheng Li](https://yuhengli01.github.io/)
 :::
 
 # Overview {.unnumbered}
 
-How much of a developing embryo can we reconstruct between two observations? How far beyond the last observation can we predict what comes next? We tackled both questions in the [Virtual Embryo Challenge 2026](https://virtualembryo.ai/challenge).
+How much of a developing embryo can we reconstruct between two observations? How far beyond the last gene expression observation can we predict what comes next? We tackled both questions in the [T1 - Heart expression extrapolation](https://virtualembryo.ai/challenge/tasks/temporal) and [T2- Embryo interpolation](https://virtualembryo.ai/challenge/tasks/spatial) of [Virtual Embryo Challenge 2026](https://virtualembryo.ai/challenge).
 
-::: {.task-links}
-[T1 · Heart expression **75.5**](#t1)
+For each task, we had [two chances](https://virtualembryo.ai/challenge/rules) to score our predictions against the hidden test dataset.
 
-[T2 · Embryo interpolation **69.57**](#t2)
-:::
+## T1 - Heart expression extrapolation {#t1}
 
-The [challenge rules](https://virtualembryo.ai/challenge/rules) allowed two scored submissions per team on each hidden test board. The [copy-last baseline](https://virtualembryo.ai/challenge/baselines) scores **50** for carrying the last observation forward unchanged.
-
-## T1 · Forecasting heart gene expression {#t1}
-
-What will mouse heart cells express two days later? We started with real nuclei from E10.5 and predicted **5,118 expression profiles across 32,285 genes at E12.5**. For each nucleus, we applied predicted gene changes to its measured counts.
+Can we forecast mouse heart gene expressions two days later? We had single-nucleus RNA measurements for 32,285 genes in 16,787 nuclei at E8.5, 17,057 at E9.5 and 24,979 at E10.5. We first trained on E8.5 and E9.5 and used E10.5 for validation. We then added E10.5 to the training data and predicted gene expression at **E12.5**.
 
 ```{=html}
 <figure class="embryo-timeline heart-timeline" aria-label="Heart expression forecast timeline">
@@ -28,7 +20,6 @@ What will mouse heart cells express two days later? We started with real nuclei 
     <li class="validation"><strong>E10.5</strong>Validation</li>
     <li class="test"><strong>E12.5</strong>Hidden test</li>
   </ol>
-  <figcaption>We used E10.5 to test a one-day forecast, then added it to training for the two-day forecast.</figcaption>
 </figure>
 <figure class="heart-figure" aria-label="T1 hidden test scores by submission">
   <div class="scene heart-scene">
@@ -36,6 +27,7 @@ What will mouse heart cells express two days later? We started with real nuclei 
       <div class="eyebrow">Heart RNA · E12.5</div>
       <strong id="heart-score" aria-live="polite">75.5</strong>
       <div class="score-caption">Final submission · out of 100</div>
+      <div class="winner-score" title="Heart expression extrapolation score of the overall Human Team winner">Winner’s score · <strong>79.44</strong></div>
       <div class="switch" role="group" aria-label="Choose a T1 submission">
         <button type="button" data-heart="first" aria-pressed="false">First</button>
         <button type="button" data-heart="final" aria-pressed="true">Final</button>
@@ -54,13 +46,13 @@ What will mouse heart cells express two days later? We started with real nuclei 
 <script src="t1-scores.js" defer></script>
 ```
 
-Our score rose from **73.0 to 75.5** with the same trained models. We selected more deeply sequenced source cells and allowed genes with zero counts to turn on even when the predicted increase was small.
+Our score rose from **73.0 to 75.5** after we selected more deeply sequenced cells and removed the threshold for genes with zero counts. The [overall winner of the Human Team track](https://virtualembryo.ai/challenge/leaderboard) scored **79.44** on heart expression extrapolation.
 
-[Read the T1 report](t1-problem.qmd){.reading-link} [Follow the six iterations](t1-iterations.qmd){.reading-link} [Compare test scores](t1-experiments.qmd#test){.reading-link}
+[Read the T1 report](t1-problem.qmd){.reading-link} [Explore the six modeling decisions](t1-iterations.qmd){.reading-link} [Compare test scores](t1-experiments.qmd#test){.reading-link}
 
-## T2 · Interpolating a whole embryo {#t2}
+## T2- Embryo interpolation {#t2}
 
-We designed our spatial model primarily for **Task 2**. For whole-embryo interpolation, we used four snapshots of mouse development to predict gene expression and 3D positions for **2,000 cells at embryonic day 7.75 (E7.75)**, halfway between E7.5 and E8.0.
+Can we predict where cells are and which genes they express between two observed stages of mouse development? We used four snapshots to predict gene expression and 3D positions for **2,000 cells at embryonic day 7.75 (E7.75)**, halfway between E7.5 and E8.0.
 
 ```{=html}
 <figure class="embryo-timeline" aria-label="Training, validation and hidden test stages in embryonic days">

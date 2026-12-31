@@ -21,12 +21,12 @@ The `main` branch contains the Quarto sources. GitHub Pages serves the rendered 
 
 ## T1 sources
 
-The six `t1-*.qmd` chapters adapt the [December 30 technical report](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/report/t1_technical_report.pdf) and the [t1-archive branch](https://github.com/Bi-xuan/VirEmb/tree/t1-archive) at `0cc83ad`. The T1 scoring note documents the difference between the PDF and the archived scorer. No training or submission matrices are required to build either report.
+The six `t1-*.qmd` chapters and the `_t1-priors.qmd` section included in Proposed method adapt the [December 30 technical report](https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/report/t1_technical_report.pdf) and the [t1-archive branch](https://github.com/Bi-xuan/VirEmb/tree/t1-archive) at `0cc83ad`. The T1 scoring note documents the difference between the PDF and the archived scorer. No training or submission matrices are required to build either report.
 
 ## Editing
 
-The chapter order lives in `_quarto.yml`. Edit the corresponding `.qmd` files and render again. The shared overview uses `t1-scores.js` to compare the four T1 skills and has a rotatable comparison of two E7.75 predictions. It loads the centered, rotated coordinates in `img/cloud-data.js`. The static comparison in Chapter 5 uses the same projection.
+The chapter order lives in `_quarto.yml`. Edit the corresponding `.qmd` files and render again. The shared overview uses `t1-scores.js` to compare the four T1 skills and has a rotatable comparison of two E7.75 predictions. It loads the centered, rotated coordinates in `img/cloud-data.js`. The static comparison in Chapter 11 uses the same projection.
 
 Figure inputs are included, so rendering requires no training data. To refresh the point clouds from the original pair of H5AD submissions, install NumPy and h5py in your Python environment and run `python scripts/figures.py /path/to/Submission/T2/embryo`. The script checks matching rows, gene panels and expression values and exports coordinates and highlighting only. The source H5AD files remain outside this repository.
 
-The ChronoTILE figure is reproduced from [Demetci et al. (2026), Figure 1](https://openreview.net/forum?id=enjO6tMfue) and credited in Chapter 3.
+The ChronoTILE figure is reproduced from [Demetci et al. (2026), Figure 1](https://openreview.net/forum?id=enjO6tMfue) and credited in the References chapter.
