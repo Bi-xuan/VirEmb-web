@@ -14,9 +14,9 @@ main a:hover {text-decoration-thickness:2px}
 .sidebar-item .chapter-number {display:inline-block;min-width:1.3em}
 .subtitle {color:var(--sea);font-weight:500;font-size:1rem;letter-spacing:.012em}
 #title-block-header {margin-bottom:1.3rem}
-.report-byline {font-size:.93rem;line-height:1.65}
+.report-byline {font-size:.93rem;line-height:1.65;margin-bottom:1.15rem}
 .report-byline p {margin:0}
-.report-byline strong {display:inline-block;min-width:5.8em}
+.report-byline strong {margin-right:.45rem}
 .report-byline a {white-space:nowrap}
 #overview > h1 {font-size:1.22rem;letter-spacing:0}
 #overview>p:first-of-type {font-size:1.09rem}
@@ -90,7 +90,7 @@ figure.cover {margin:1.4rem 0 1.6rem}
 .plot-key span:before {display:inline-block;content:"";border-radius:50%;width:.55rem;height:.55rem;background:#75dbcf;margin-right:.36rem}
 .plot-key span+span:before {background:#ffad66}
 .pipeline {margin:1.3rem 0;font-size:.93rem;line-height:1.45}
-.pipeline .key {display:flex;gap:1.2rem;margin-bottom:.8rem;font-weight:700}
+#pipeline :is(.keep,.adapt,.new) strong {color:inherit}
 .keep {color:var(--sea)} .adapt {color:var(--blue)} .new {color:var(--new)}
 .pipeline .stage {border:1px solid var(--line);border-left:4px solid var(--sea);padding:.92rem 1.08rem;border-radius:6px;min-width:0}
 .pipeline .stage.addition {border-left-color:var(--new)}
@@ -126,11 +126,6 @@ figure.cover {margin:1.4rem 0 1.6rem}
 @media print {.scene,.switch,.plot {print-color-adjust:exact}.scene button{display:none}}
 
 /* The two tasks share the overview, but their scores and controls are independent. */
-.task-links {display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.2rem 0}
-.task-links p {margin:0}
-.task-links a {display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-block:1px solid var(--line);padding:.65rem 0;text-decoration:none;font-weight:650;font-size:.96rem}
-.task-links a:hover {border-color:var(--sea)}
-.task-links strong {font-size:1.27rem;font-variant-numeric:tabular-nums}
 .heart-timeline ol {grid-template-columns:repeat(5,1fr)}
 .heart-timeline ol::before {left:10%;right:10%}
 .heart-timeline li:nth-child(2) {grid-column:2}
@@ -160,10 +155,6 @@ main p>code {overflow-wrap:anywhere;white-space:normal}
 #quarto-sidebar .menu-text .chapter-number {min-width:1.65rem}
 #overview > section[id] {scroll-margin-top:3.25rem}
 #quarto-sidebar .sidebar-item-section>.sidebar-item-container {font-weight:650}
-@media(max-width:800px) {
-  .task-links {grid-template-columns:1fr;gap:0}
-  .task-links p+p a {border-top:none}
-}
 @media(max-width:680px) {
   .heart-timeline ol {grid-template-columns:repeat(4,1fr)}
   .heart-timeline li.test {grid-column:4}

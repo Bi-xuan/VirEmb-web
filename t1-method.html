@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Virtual Embryo Challenge 2026 - 3&nbsp; Training and forecasting</title>
+<title>Virtual Embryo Challenge 2026 - 4&nbsp; Proposed method</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,7 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./t1-sampling.html" rel="next">
+<link href="./t1-experiments.html" rel="next">
 <link href="./t1-iterations.html" rel="prev">
 <link href="./img/mark.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js"></script>
@@ -78,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t1-problem.html">T1 · Heart expression</a></li><li class="breadcrumb-item"><a href="./t1-method.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></a></li></ol></nav>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t1-problem.html">T1 - Heart expression extrapolation</a></li><li class="breadcrumb-item"><a href="./t1-method.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Proposed method</span></a></li></ol></nav>
       <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
       </a>
       <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
@@ -115,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text">T1 · Heart expression</span></a>
+ <span class="menu-text">T1 - Heart expression extrapolation</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -124,37 +124,37 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-problem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Forecasting heart expression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Problem definition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-challenges.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why it’s hard</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-iterations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Six modeling decisions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Six natural modeling decisions and why they fail</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-method.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./t1-sampling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Source selection and corrections</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Proposed method</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-experiments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T1 experiments</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Experiments</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-discussion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">What the forecast establishes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conclusions and drawbacks</span></span></a>
   </div>
 </li>
       </ul>
@@ -162,7 +162,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text">T2 · Embryo interpolation</span></a>
+ <span class="menu-text">T2- Embryo interpolation</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -177,13 +177,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./challenges.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Five challenges</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Why it’s hard</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chronotile.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Adapting ChronoTILE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Where ChronoTILE can fall short</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -222,14 +222,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#pipeline" id="toc-pipeline" class="nav-link active" data-scroll-target="#pipeline"><span class="header-section-number">3.1</span> From training to submission</a></li>
-  <li><a href="#representation" id="toc-representation" class="nav-link" data-scroll-target="#representation"><span class="header-section-number">3.2</span> Learning the representation</a></li>
-  <li><a href="#flow" id="toc-flow" class="nav-link" data-scroll-target="#flow"><span class="header-section-number">3.3</span> Matching cells and learning motion</a></li>
-  <li><a href="#ensemble" id="toc-ensemble" class="nav-link" data-scroll-target="#ensemble"><span class="header-section-number">3.4</span> Nine members, one trajectory per cell</a></li>
-  <li><a href="#distance" id="toc-distance" class="nav-link" data-scroll-target="#distance"><span class="header-section-number">3.5</span> Choosing the forecast distance</a></li>
-  <li><a href="#head" id="toc-head" class="nav-link" data-scroll-target="#head"><span class="header-section-number">3.6</span> Fitting the count head</a></li>
-  <li><a href="#decode" id="toc-decode" class="nav-link" data-scroll-target="#decode"><span class="header-section-number">3.7</span> Applying fold changes</a></li>
-  <li><a href="#export" id="toc-export" class="nav-link" data-scroll-target="#export"><span class="header-section-number">3.8</span> Restoring integer counts and exporting</a></li>
+  <li><a href="#pipeline" id="toc-pipeline" class="nav-link active" data-scroll-target="#pipeline">From training to submission</a></li>
+  <li><a href="#representation" id="toc-representation" class="nav-link" data-scroll-target="#representation"><span class="header-section-number">4.1</span> Representation in the VAE latent space</a></li>
+  <li><a href="#flow" id="toc-flow" class="nav-link" data-scroll-target="#flow"><span class="header-section-number">4.2</span> Semi-relaxed OT conditional flow matching</a></li>
+  <li><a href="#distance" id="toc-distance" class="nav-link" data-scroll-target="#distance"><span class="header-section-number">4.3</span> Calibrating the forecast by latent displacement</a></li>
+  <li><a href="#fold" id="toc-fold" class="nav-link" data-scroll-target="#fold"><span class="header-section-number">4.4</span> Decoding fold changes on source counts</a></li>
+  <li><a href="#priors" id="toc-priors" class="nav-link" data-scroll-target="#priors"><span class="header-section-number">4.5</span> Priors for source selection and expression correction</a></li>
+  <li><a href="#algorithms" id="toc-algorithms" class="nav-link" data-scroll-target="#algorithms"><span class="header-section-number">4.6</span> Training and generation algorithms</a></li>
   </ul>
 </nav>
     </div>
@@ -238,7 +237,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></h1>
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Proposed method</span></h1>
 </div>
 
 
@@ -253,18 +252,19 @@ ul.task-list li input[type="checkbox"] {
 
 </header>
 
+<p>The approaches in Section 3 struggled to reproduce <a href="./t1-iterations.html#direct">sparse counts</a>, <a href="./t1-iterations.html#growth">abrupt changes in composition</a> and <a href="./t1-iterations.html#all-genes">sample-specific technical differences</a>. We separated these responsibilities.</p>
 <p>A measured E10.5 cell supplies the sparse count pattern. A neural network estimates how the cell’s expression changes. Sampling determines how many cells of each type appear in the forecast.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>∼</mo><mi>π</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mover><mi>x</mi><mo accent="true">̂</mo></mover><mo>=</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>,</mo><msub><mi>z</mi><mn>0</mn></msub><mo>,</mo><msub><mi>Φ</mi><mi>v</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 x_{\mathrm{src}}\sim\pi,\quad z_0=\mathrm{Enc}(x_{\mathrm{src}}),\quad
 \hat x=\mathrm{Fold}\big(x_{\mathrm{src}},z_0,\Phi_v(z_0,T)\big).
 </annotation></semantics></math></p>
-<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> describes <a href="./t1-sampling.html#composition">source selection</a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Φ</mi><mi>v</mi></msub><annotation encoding="application/x-tex">\Phi_v</annotation></semantics></math> integrates a velocity field for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> model-days, and Fold transfers the resulting changes back to the source counts.</p>
-<section id="pipeline" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="pipeline"><span class="header-section-number">3.1</span> From training to submission</h2>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> describes <a href="#composition">source selection</a>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Φ</mi><mi>v</mi></msub><annotation encoding="application/x-tex">\Phi_v</annotation></semantics></math> integrates a velocity field for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> model-days, and Fold transfers the resulting changes back to the source counts.</p>
+<section id="pipeline" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="pipeline">From training to submission</h2>
 <div class="pipeline heart-pipeline">
 <div class="pair">
 <div class="lane">
-<p><strong>Train once</strong></p>
+<p><strong>Training</strong></p>
 <div class="stage">
 <p><a href="./t1-problem.html#inputs">Recover counts</a></p>
 <p>58,823 nuclei from E8.5, E9.5 and E10.5. Recover each library size and 32,285 counts.</p>
@@ -283,10 +283,10 @@ x_{\mathrm{src}}\sim\pi,\quad z_0=\mathrm{Enc}(x_{\mathrm{src}}),\quad
 </div>
 </div>
 <div class="lane">
-<p><strong>Generate E12.5</strong></p>
+<p><strong>E12.5 generation</strong></p>
 <div class="stage addition">
-<p><a href="./t1-sampling.html#composition">Choose 5,118 sources</a></p>
-<p>Weight types, then <a href="./t1-sampling.html#depth">select by depth</a> within each type.</p>
+<p><a href="#composition">Choose 5,118 sources</a></p>
+<p>Weight types, then <a href="#depth">select by depth</a> within each type.</p>
 </div>
 <div class="stage addition">
 <p><a href="#distance">Move in latent space</a></p>
@@ -297,8 +297,8 @@ x_{\mathrm{src}}\sim\pi,\quad z_0=\mathrm{Enc}(x_{\mathrm{src}}),\quad
 <p>Use that member’s head at both endpoints.</p>
 </div>
 <div class="stage addition">
-<p><a href="./t1-sampling.html#direction">Adjust expression</a></p>
-<p>Add two class-specific shifts and <a href="./t1-sampling.html#genes">restore 133 genes</a>.</p>
+<p><a href="#direction">Adjust expression</a></p>
+<p>Apply the relevant class shift and <a href="#genes">restore 133 genes</a>.</p>
 </div>
 <div class="stage addition wide">
 <p><a href="#export">Export the prediction</a></p>
@@ -307,11 +307,11 @@ x_{\mathrm{src}}\sim\pi,\quad z_0=\mathrm{Enc}(x_{\mathrm{src}}),\quad
 </div>
 </div>
 </div>
-<p>Read each column from top to bottom. The trained members supply the motion and count changes. The remaining generation steps use the data directly. The <a href="./t1-sampling.html#algorithms">two algorithms</a> summarize the complete workflow.</p>
+<p>Read each column from top to bottom. Select any step to open its explanation. Generation steps 2 and 3 use the same trained member for a given cell. Steps 1, 4 and 5 use the measured data and the sampling and correction rules. The <a href="#algorithms">two algorithms</a> summarize the complete workflow.</p>
 </section>
-<section id="representation" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="representation"><span class="header-section-number">3.2</span> Learning the representation</h2>
-<p><strong>Design.</strong> The variational autoencoder has a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>,</mo><mn>285</mn><mo>→</mo><mn>1024</mn><mo>→</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">32{,}285\to1024\to1024</annotation></semantics></math> encoder with SiLU activations. It outputs 50 posterior means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> and 50 log variances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\log\sigma^2</annotation></semantics></math>. At training time we sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>m</mi><mo>+</mo><mi>σ</mi><mo>⊙</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">z=m+\sigma\odot\epsilon</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\epsilon\sim\mathcal N(0,I)</annotation></semantics></math>. The symmetric decoder ends in softplus to keep its outputs nonnegative.</p>
+<section id="representation" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="representation"><span class="header-section-number">4.1</span> Representation in the VAE latent space</h2>
+<p><strong>Design.</strong> A variational autoencoder (VAE) compresses a cell’s 32,285 expression values into a 50-dimensional latent position. We match cells, learn velocities and extrapolate in that space. The VAE has a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>,</mo><mn>285</mn><mo>→</mo><mn>1024</mn><mo>→</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">32{,}285\to1024\to1024</annotation></semantics></math> encoder with SiLU activations. It outputs 50 posterior means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> and 50 log variances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\log\sigma^2</annotation></semantics></math>. At training time we sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>m</mi><mo>+</mo><mi>σ</mi><mo>⊙</mo><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">z=m+\sigma\odot\epsilon</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\epsilon\sim\mathcal N(0,I)</annotation></semantics></math>. The symmetric decoder ends in softplus to keep its outputs nonnegative.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow></msub><mo>=</mo><msub><mo>mean</mo><mi>g</mi></msub><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>g</mi></msub><mo>−</mo><msub><mi>D</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>0.001</mn><msub><mo>mean</mo><mi>j</mi></msub><mfrac><mrow><msubsup><mi>m</mi><mi>j</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>j</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn><mo>−</mo><mo>log</mo><msubsup><mi>σ</mi><mi>j</mi><mn>2</mn></msubsup></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \mathcal L_{\mathrm{VAE}} =
 \operatorname{mean}_g (x_g-D_g(z))^2+
@@ -321,9 +321,9 @@ x_{\mathrm{src}}\sim\pi,\quad z_0=\mathrm{Enc}(x_{\mathrm{src}}),\quad
 <p>After 30,000 steps, we continue updating the VAE during field training. <strong>The flow-matching gradient stops at the encoded positions.</strong> Reconstruction and a small global alignment term can still update the encoder. At inference, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">z_0=m</annotation></semantics></math>.</p>
 <p><strong>Analysis.</strong> A negative-binomial (NB) reconstruction objective fitted counts well, but gave a weaker direction signal than mean squared error (DCS 0.08 vs.&nbsp;0.13, total 54.1 vs.&nbsp;56.1). Nearest-neighbor cell-type accuracy was 0.87–0.89 in the MSE representation and 0.52 in gene space. Letting flow matching update the encoder shrank displacements about fivefold and reduced the score from 60.4 to 57.3. Moving stages closer made the regression easier while suppressing the change we wanted to predict.</p>
 </section>
-<section id="flow" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="flow"><span class="header-section-number">3.3</span> Matching cells and learning motion</h2>
-<p><strong>Design.</strong> We train an autonomous field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(z)</annotation></semantics></math> with input and output width 50, two residual blocks of width 1,024 and an initially zero output layer. A second field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>b</mi></msub><annotation encoding="application/x-tex">v_b</annotation></semantics></math> supports backward matching. Only the forward field is needed for prediction.</p>
+<section id="flow" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="flow"><span class="header-section-number">4.2</span> Semi-relaxed OT conditional flow matching</h2>
+<p><strong>Design.</strong> At each latent position, the velocity field predicts the direction and speed of motion. An autonomous field uses position alone, without a time input. We train an autonomous field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v(z)</annotation></semantics></math> with input and output width 50, two residual blocks of width 1,024 and an initially zero output layer. A second field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>b</mi></msub><annotation encoding="application/x-tex">v_b</annotation></semantics></math> supports backward matching. Only the forward field is needed for prediction.</p>
 <ol type="1">
 <li>Choose E8.5 → E9.5 or E9.5 → E10.5 at random. Encode 64 cells from each side as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>j</mi></msub><annotation encoding="application/x-tex">b_j</annotation></semantics></math>.</li>
 <li>For the first 500 updates, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">∥</mo><msub><mi>a</mi><mi>i</mi></msub><mo>−</mo><msub><mi>b</mi><mi>j</mi></msub><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>/</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">C_{ij}=\lVert a_i-b_j\rVert^2/50</annotation></semantics></math>. Then measure the error after one forward or backward step over interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math> and average the two costs.</li>
@@ -339,7 +339,7 @@ C_{ij}=\frac{\lVert a_i+\Delta t\,v(a_i)-b_j\rVert^2+
 P^*=\arg\min_{P\ge0,\ P^\top\mathbf1=\nu}
 \langle P,C\rangle-0.05H(P)+0.3\,\mathrm{KL}(P\mathbf1\Vert\mu).
 </annotation></semantics></math></p>
-<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">P_{ij}</annotation></semantics></math> is the mass sent from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> is entropy, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>,</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">\mu,\nu</annotation></semantics></math> are uniform distributions. Entropy smooths the assignments. The KL penalty moderates variation in the row sums. An expanding population can contribute more mass per source.</p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">P_{ij}</annotation></semantics></math> is the mass sent from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> is entropy, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>,</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">\mu,\nu</annotation></semantics></math> are uniform distributions. Entropy smooths the assignments. The row sum measures how much mass each source sends. A row sum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>64</mn></mrow><annotation encoding="application/x-tex">1/64</annotation></semantics></math> gives that cell its uniform share. A shrinking population can send less, and an expanding one can send more. The KL penalty controls the cost of deviating from uniformity. As its weight increases toward infinity the plan approaches balanced OT.</p>
 <ol start="4" type="1">
 <li>Keep the eight largest entries in each row. Divide by their total over <strong>all</strong> retained pairs to get weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">w_{ij}</annotation></semantics></math>. Draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> uniformly on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math> for each pair and set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>α</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mi>α</mi><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">z_\alpha=(1-\alpha)a_i+\alpha b_j</annotation></semantics></math>.</li>
 <li>Regress the velocity against the slope of the straight segment. For each field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> we use</li>
@@ -352,20 +352,21 @@ P^*=\arg\min_{P\ge0,\ P^\top\mathbf1=\nu}
 <ol start="6" type="1">
 <li>Optimize <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow></msub><mo>+</mo><mn>0.01</mn><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">M</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal L_{\mathrm{VAE}}+0.01\mathcal L_{\mathrm{FM}}</annotation></semantics></math>. Every tenth step, add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.001</mn><msub><mi>ℒ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">0.001\mathcal L_{\mathrm{align}}</annotation></semantics></math>. For alignment, sample 32 cells per stage, integrate from E8.5 to both later stages and compare the resulting latent populations with the observed ones by OT. Use AdamW, learning rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">10^{-4}</annotation></semantics></math>, weight decay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math> and a gradient norm cap of 1.</li>
 </ol>
-<p><strong>Analysis.</strong> Across three seeds, some rows carried almost no mass while the largest carried 1.4–2.8 times their uniform share. The eight retained pairs per row preserved 91–98% of total mass. This limits the contribution from distant pairs. Source relaxation gained 1.3 points on average. We did not separately ablate the later cost, backward field or global alignment.</p>
-</section>
-<section id="ensemble" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="ensemble"><span class="header-section-number">3.4</span> Nine members, one trajectory per cell</h2>
+<p><strong>Analysis.</strong> Across three seeds, some rows carried almost no mass while the largest carried 1.4–2.8 times their uniform share. The eight retained pairs per row preserved 91–98% of total mass. Discarding the lighter pairs limits how far distant matches can pull the velocity toward an average. The exact target marginal ensures that every target, including a newly abundant blood cell, receives mass. Relaxing the source lets a changing population contribute more or less without an explicit growth model. This improved all three seeds by 1.3 points on average.</p>
+<p>We left time out of the field because <a href="./t1-iterations.html#calendar">conditioning on time</a> gave no measurable gain. The same function of position can continue beyond E10.5 without receiving an unseen time input. We did not separately ablate the later cost, backward field or global alignment.</p>
+<section id="ensemble" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="ensemble">Nine members, one trajectory per cell</h3>
 <p><strong>Design.</strong> For seeds 42, 43 and 44, save the models at steps 1,250, 1,750 and 2,500. Attach a separate NB count head to each checkpoint. Randomly assign each source cell to one of the nine members and use that member’s encoder, field and head throughout its trajectory.</p>
 <p><strong>Analysis.</strong> Single-seed scores ranged from 56.6 to 60.3. Averaging velocities can cancel opposing changes and narrow the distribution. Mixing complete cell predictions preserves variation and gained 0.8 points in the <a href="./t1-experiments.html#validation">full backtest</a>.</p>
 </section>
-<section id="distance" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="distance"><span class="header-section-number">3.5</span> Choosing the forecast distance</h2>
+</section>
+<section id="distance" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="distance"><span class="header-section-number">4.3</span> Calibrating the forecast by latent displacement</h2>
 <p><strong>Design.</strong> We measure the mean straight-line distance between the start and end of each latent trajectory.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false" form="prefix">∥</mo><msub><mi>Φ</mi><mi>v</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>z</mi><mrow><mn>0</mn><mo>,</mo><mi>i</mi></mrow></msub><msub><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 d(T)=\frac1N\sum_i\lVert\Phi_v(z_{0,i},T)-z_{0,i}\rVert_2.
 </annotation></semantics></math></p>
-<p>The integration duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is an inference choice. First we trained on E8.5 and E9.5, held the decoder fixed and scored forecasts of E10.5 from two starting stages. Scores below show the target half and holdout half. We used three checkpoints, five redraws, a zero threshold of three counts, fixed technical genes and no external shift.</p>
+<p>The integration duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is an inference choice. The flow loss fits local velocities and does not specify how long to follow them. For scale, cells in the final model lie 4.3–4.7 units from their stage center on average, and consecutive centers are 2.2–2.6 units apart. We find the optimal displacement in a backtest by changing only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> and recording the distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>T</mi><mo>*</mo></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(T^*)</annotation></semantics></math> at the highest-scoring duration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>T</mi><mo>*</mo></msup><annotation encoding="application/x-tex">T^*</annotation></semantics></math>. First we trained on E8.5 and E9.5, held the decoder fixed and scored forecasts of E10.5 from two starting stages. Scores below show the target half and holdout half. We used three checkpoints, five redraws, a zero threshold of three counts, fixed technical genes and no external shift.</p>
 <table class="table">
 <thead>
 <tr class="header">
@@ -442,12 +443,15 @@ d(T)=\frac1N\sum_i\lVert\Phi_v(z_{0,i},T)-z_{0,i}\rVert_2.
 </tr>
 </tbody>
 </table>
-<p><strong>Analysis.</strong> At two model-days, the E8.5 forecast scored 58.3 while the E9.5 forecast scored 45.1. Both peaked near a displacement of 12–15. At distances of 23–26, MMD and CSS fell sharply while the direction metrics barely moved. The predicted cells had drifted outside the target distribution. The grid has no measurements between 15.2 and 23.0.</p>
+<p><strong>Analysis.</strong> At two model-days, the E8.5 forecast scored 58.3 while the E9.5 forecast scored 45.1. Both peaked near a displacement of 12–15. At distances of 23–26, MMD and CSS fell sharply while the direction metrics barely moved. The predicted cells had drifted outside the target distribution. For the E9.5 start, MMD fell from 69 to 36 and CSS from 60 to 35. For the E8.5 start, MMD fell from 66 to 35 and CSS from 59 to 33. We treated distances of roughly 9–15 as a working range. The grid has no measurements between 15.2 and 23.0.</p>
 <p>For the final ensemble we could measure displacement from E10.5, but we could not score the hidden target. Durations of 1, 1.5, 1.75 and 2 produced distances of 6.2, <strong>12.3</strong>, 16.5 and 21.7. We chose <strong>1.5 model-days</strong> and integrated by fourth-order Runge–Kutta (RK4) with step 0.1. Undershooting had cost roughly 1.5 points in the backtest, while overshooting cost about 15.</p>
-<p>This transfer assumes comparable latent scales. Mean distances to stage centers were 4.6–5.0 in development and 4.3–4.7 after refitting. In the final model, a one-day rollout from E9.5 best matched E10.5 in latent space, yet the decoded score peaked at 1.5–2 days. Extra displacement may compensate for changes lost during decoding. <strong>Model-days do not measure biological age.</strong></p>
+<p><strong>Can the calibration transfer?</strong> We assume that the relationship between displacement and score carries over from the development model to the final model and from E10.5 to E12.5. Only the first assumption has supporting measurements. This transfer assumes comparable latent scales. Mean distances to stage centers were 4.6–5.0 in development and 4.3–4.7 after refitting. The final model also offers two in-sample checks. Starting at E9.5, durations of 1, 1.5 and 2 gave displacements of 2.7, 5.0 and 8.8 and scores of 70.5, 77.7 and 78.0. Starting at E8.5, durations of 1, 2 and 3 gave displacements of 2.6, 4.6 and 10.5 and scores of 47.3, 70.7 and 74.4. Performance was still rising at distances of 9–10, although the model had seen E10.5 during training.</p>
+<p>In the final model, a one-day rollout from E9.5 best matched E10.5 in latent space (energy distance fell from 0.76 to 0.08), yet the decoded score peaked at 1.5–2 days. Extra displacement may compensate for changes lost during decoding. <strong>Model-days do not measure biological age.</strong></p>
 </section>
-<section id="head" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="head"><span class="header-section-number">3.6</span> Fitting the count head</h2>
+<section id="fold" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="fold"><span class="header-section-number">4.4</span> Decoding fold changes on source counts</h2>
+<section id="head" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="head">Fitting the count head</h3>
 <p><strong>Design.</strong> Freeze each checkpoint and cache its posterior means and log variances. A separate network <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> with two 1,024-unit SiLU layers predicts the fraction of each cell’s molecules attributable to each gene.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>W</mi><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>μ</mi><mi>g</mi></msub><mo>=</mo><mi>L</mi><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>μ</mi><mi>g</mi></msub><mo>+</mo><msubsup><mi>μ</mi><mi>g</mi><mn>2</mn></msubsup><mi>/</mi><msub><mi>θ</mi><mi>g</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \rho(z)=\mathrm{softmax}(Wh(z)+b),\qquad
@@ -463,11 +467,12 @@ d(T)=\frac1N\sum_i\lVert\Phi_v(z_{0,i},T)-z_{0,i}\rVert_2.
 +c_g\log\frac{\mu_g}{\theta_g+\mu_g}\bigg].
 \end{aligned}
 </annotation></semantics></math></p>
-<p>Initialize <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>g</mi></msub><annotation encoding="application/x-tex">b_g</annotation></semantics></math> from the log mean gene fraction and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msub><mi>θ</mi><mi>g</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\log\theta_g=0</annotation></semantics></math>. Choose a stage uniformly, draw 64 cells without replacement and sample their posteriors. Train only the head and log dispersions for 30,000 AdamW steps with the same learning rate, weight decay and gradient cap as above. Development heads exclude E10.5 and 1,706 E9.5 reference cells. Final heads use all three stages.</p>
-<p><strong>Analysis.</strong> Equal stage sampling keeps E10.5 from dominating. Posterior sampling constrains the head around measured positions, which matters when we query an extrapolated endpoint. Each encoder defines its own coordinate system, so each needs a matching head. The NB likelihood captures count variability during training. At generation time we use only the proportions.</p>
+<p>Initialize <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>g</mi></msub><annotation encoding="application/x-tex">b_g</annotation></semantics></math> from the log mean gene fraction and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><msub><mi>θ</mi><mi>g</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\log\theta_g=0</annotation></semantics></math>. Choose a stage uniformly, draw 64 cells without replacement and sample their posteriors. Train only the head and log dispersions for 30,000 AdamW steps with the same learning rate, weight decay and gradient cap as above. Development heads exclude E10.5 and 1,706 E9.5 reference cells. Final heads use all three stages. Each head took about ten minutes to train on a single GPU and used roughly 15 GB of GPU memory.</p>
+<p><strong>Analysis.</strong> Equal stage sampling keeps E10.5 from dominating. Posterior sampling constrains the head around measured positions, which matters when we query an extrapolated endpoint. Each encoder defines its own coordinate system, so each needs a matching head. The NB likelihood captures count variability during training. The gene-specific dispersion controls the weight of each gene in the likelihood. At generation time we use only the proportions. Randomness comes from the measured source profiles and stochastic rounding.</p>
+<p>With the development head, direct NB sampling scored 56.7. Using the same head to rescale measured counts with a two-count opening threshold scored 58.4 / 61.1.</p>
 </section>
-<section id="decode" class="level2" data-number="3.7">
-<h2 data-number="3.7" class="anchored" data-anchor-id="decode"><span class="header-section-number">3.7</span> Applying fold changes</h2>
+<section id="decode" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="decode">Applying fold changes</h3>
 <p><strong>Design.</strong> Evaluate the same head at the start and end. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>g</mi></msub><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta_g=L(\rho_g(z_T)-\rho_g(z_0))</annotation></semantics></math>. The expected count is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>g</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><msub><mi>c</mi><mi>g</mi></msub><mspace width="0.167em"></mspace><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msub><mi>ρ</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>c</mi><mi>g</mi></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>δ</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>δ</mi><mi>g</mi></msub><mo>≥</mo><mi>κ</mi><mo stretchy="false" form="postfix">}</mo></mtd><mtd columnalign="left" style="text-align: left"><msub><mi>c</mi><mi>g</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
 e_g=\begin{cases}
@@ -476,8 +481,9 @@ c_g\,\rho_g(z_T)/\rho_g(z_0) &amp; c_g&gt;0,\\
 \end{cases}
 </annotation></semantics></math></p>
 <p>A ratio preserves a detected gene’s deviation from the fitted mean. For zeros, a positive increment can introduce a new count. The threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>κ</mi><annotation encoding="application/x-tex">\kappa</annotation></semantics></math> was 3 in the first submission and 0 in the second. The generator calls this threshold <code>tau</code>. It is separate from the training transport penalty of 0.3.</p>
-<section id="example" class="level3" data-number="3.7.1">
-<h3 data-number="3.7.1" class="anchored" data-anchor-id="example"><span class="header-section-number">3.7.1</span> One cell with 10,000 UMIs</h3>
+</section>
+<section id="example" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="example">One cell with 10,000 UMIs</h3>
 <p>These illustrative numbers use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math> and omit the later class adjustments.</p>
 <table class="table">
 <colgroup>
@@ -542,20 +548,348 @@ c_g\,\rho_g(z_T)/\rho_g(z_0) &amp; c_g&gt;0,\\
 </tbody>
 </table>
 <p>For A, the head predicts 12 molecules initially and 18 later. The source actually contains 20, so we multiply 20 by 1.5 to get 30. Gene C can disappear. D can turn on, although the first submission’s threshold would have kept it at zero.</p>
-<p><strong>Analysis.</strong> In a matched-depth E8.5 to E9.5 check, direct NB sampling scored 71.7 against 88.0 for fold changes. Sampling had looked favorable with a shallower target, where it could benefit from losing counts. The final decoder instead keeps the measured pattern and uses stochastic rounding to return to the count grid.</p>
+<p><strong>Analysis.</strong> NB sampling gained 2.4 points in one E9.5 to E10.5 backtest. In a matched-depth E8.5 to E9.5 check, direct NB sampling scored 71.7 against 88.0 for fold changes. Sampling had looked favorable with a shallower target, where it could benefit from losing counts. The final decoder instead keeps the measured pattern and uses stochastic rounding to return to the count grid.</p>
 </section>
-</section>
-<section id="export" class="level2" data-number="3.8">
-<h2 data-number="3.8" class="anchored" data-anchor-id="export"><span class="header-section-number">3.8</span> Restoring integer counts and exporting</h2>
-<p>First compute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>4</mn></msup><mi>e</mi><mi>/</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=\log(1+10^4e/L)</annotation></semantics></math>. Apply the <a href="./t1-sampling.html#direction">class shifts</a>, then restore the <a href="./t1-sampling.html#genes">technical genes</a>. Clip negative log values to zero and convert back to fractional counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>g</mi></msub><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>y</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">u_g=L(\exp(\max(0,y_g))-1)/10^4</annotation></semantics></math>.</p>
+<section id="export" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="export">Restoring integer counts and exporting</h3>
+<p>First compute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>4</mn></msup><mi>e</mi><mi>/</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=\log(1+10^4e/L)</annotation></semantics></math>. Apply the <a href="#direction">class shifts</a>, then restore the <a href="#genes">technical genes</a>. Clip negative log values to zero and convert back to fractional counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>g</mi></msub><mo>=</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>y</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mn>10</mn><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">u_g=L(\exp(\max(0,y_g))-1)/10^4</annotation></semantics></math>.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>g</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><msub><mi>u</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>u</mi><mi>g</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">⌊</mo><msub><mi>u</mi><mi>g</mi></msub><mo stretchy="false" form="postfix">⌋</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>g</mi></msub><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mn>10</mn><mn>4</mn></msup><msub><mi>k</mi><mi>g</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>k</mi><mi>j</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 k_g=\lfloor u_g\rfloor+\mathrm{Bernoulli}(u_g-\lfloor u_g\rfloor),
 \qquad
 \hat x_g=\log\left(1+\frac{10^4k_g}{\sum_j k_j}\right).
 </annotation></semantics></math></p>
-<p>Rounding preserves the expectation. The denominator uses the <strong>new</strong> total, which can differ from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. The median output-to-source count ratio was 1.18 in the final submission. The generator verifies that every output is finite and nonnegative and every row has positive total count.</p>
+<p>Rounding preserves the expectation. The denominator uses the <strong>new</strong> total, which can differ from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. The median output-to-source count ratio was 1.18 in the final submission.</p>
+<p><strong>Effect of the opening threshold.</strong> The first submission used <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\kappa=3</annotation></semantics></math>, tuned on a validation target that was about 37% shallower than the source. That gate increased the zero fraction from 90.4% to 92.1%. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\kappa=0</annotation></semantics></math>, newly detected genes roughly balanced genes lost to rounding. The zero fraction was 89.0% in both the selected source cells and the final output.</p>
+</section>
+</section>
+<section id="priors" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="priors"><span class="header-section-number">4.5</span> Priors for source selection and expression correction</h2>
+<p>Two choices happen outside model training. We decide which E10.5 cells should represent the dissected heart, then decide which expression changes to add or constrain after decoding.</p>
+<section id="atlases" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="atlases"><span class="header-section-number">4.5.1</span> Comparing heart atlases</h3>
+<p><strong>Design.</strong> We used the Feng mouse heart atlas (CD1 and C57BL/6) at E9.5 and E14.5 or later, and the Feulner atlas at E14.5. We excluded external observations after E9.5 through E13.5. No external profiles entered the VAE, field or count-head training. The <a href="./references.html#t1-sources">data sources</a> list both accessions.</p>
+<p>For a cell class <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> at a given stage, its pseudobulk profile pools the counts before normalization.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">B</mi></mrow><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>10</mn><mn>4</mn></msup><mfrac><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>C</mi></mrow></munder><msub><mi>c</mi><mrow><mi>i</mi><mi>g</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>C</mi></mrow></munder><msub><mi>L</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{PB}_g(C)=\log\left(1+10^4\frac{\sum_{i\in C}c_{ig}}{\sum_{i\in C}L_i}\right).
+</annotation></semantics></math></p>
+<p><strong>Analysis.</strong> The challenge measured nuclei and the atlases measured whole cells. The table shows Euclidean distances between pseudobulk profiles over 7,589 expressed genes. In the first row the two numbers give split-half distances within the challenge and within Feng.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Cardiomyocytes</th>
+<th style="text-align: right;">Endocardium</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Split-half noise, challenge / Feng</td>
+<td style="text-align: right;">1.1 / 2.2</td>
+<td style="text-align: right;">2.2 / 6.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Challenge E9.5 → E10.5</td>
+<td style="text-align: right;">10.4</td>
+<td style="text-align: right;">11.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Feng E9.5 → E14.5</td>
+<td style="text-align: right;">15.9</td>
+<td style="text-align: right;">18.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Challenge vs.&nbsp;Feng at E9.5</strong></td>
+<td style="text-align: right;"><strong>24.7</strong></td>
+<td style="text-align: right;"><strong>26.2</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Feng CD1 vs.&nbsp;C57BL/6 at E14.5</td>
+<td style="text-align: right;">8.6</td>
+<td style="text-align: right;">12.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Feng vs.&nbsp;Feulner at E14.5</td>
+<td style="text-align: right;">22.9–23.5</td>
+<td style="text-align: right;">25.9–26.2</td>
+</tr>
+</tbody>
+</table>
+<p>The same-stage gap exceeded five days of change within Feng. The gene-wise offsets in the two cell classes had cosine similarity 0.80. Subtracting two stages within the same atlas can cancel a shared offset.</p>
+<p>Sampling also differed. At E9.5 the cardiomyocyte-to-endocardial ratio was 10.1 in Feng (705 to 70) and 3.4 in the challenge (5,263 to 1,555). Dissection and differences in how efficiently whole cells and nuclei are captured can both influence this ratio. We therefore used <strong>within-class changes</strong> from the atlas and estimated composition separately.</p>
+</section>
+<section id="composition" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="composition"><span class="header-section-number">4.5.2</span> Choosing the population</h3>
+<p><strong>Design (<a href="./t1-challenges.html#composition">Section 2.3</a>).</strong> We estimated a gene-wise offset from E9.5 cardiomyocytes. After subtracting it, we matched E14.5 atlas cells to the challenge type centroids with the highest Pearson correlation across 2,000 informative genes. Eight E10.5 types, representing 25.1% of cells, had no matches. We treated them as likely surrounding tissue.</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Weight per E10.5 cell</th>
+<th style="text-align: left;">Annotations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0.25</td>
+<td style="text-align: left;">pPHM, aPHM, surface ectoderm, ST, pericardium, neural crest, hepatocyte and gut endoderm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.5</td>
+<td style="text-align: left;">OFT-CM, RV-CM, LV-CM, SV-CM, AVC-CM and IFT-CM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">All remaining types, including pSHF</td>
+</tr>
+</tbody>
+</table>
+<p>We sampled 5,118 cells without replacement from 24,979 nuclei using these weights. This draw defined the number of cells required for each annotation. The final depth filter changes cell identities within each type while preserving those counts.</p>
+<p><strong>Composition of the selected cells.</strong></p>
+<p>The percentages below refer to <strong>original E10.5 labels</strong>. The forecast changes a cell’s expression without relabeling, dividing or deleting the cell. Both submissions used the same label counts.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source class</th>
+<th style="text-align: right;">Random draw</th>
+<th style="text-align: right;">Weighted draw</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cardiomyocytes</td>
+<td style="text-align: right;">13.7%</td>
+<td style="text-align: right;">22.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Blood</td>
+<td style="text-align: right;">15.7%</td>
+<td style="text-align: right;">17.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Endocardium</td>
+<td style="text-align: right;">13.2%</td>
+<td style="text-align: right;">15.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Surrounding tissue including pSHF</td>
+<td style="text-align: right;">31.0%</td>
+<td style="text-align: right;">15.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Epicardium</td>
+<td style="text-align: right;">12.1%</td>
+<td style="text-align: right;">13.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EndoMT endocardium</td>
+<td style="text-align: right;">5.1%</td>
+<td style="text-align: right;">5.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Early VIC</td>
+<td style="text-align: right;">4.5%</td>
+<td style="text-align: right;">5.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BEC</td>
+<td style="text-align: right;">3.4%</td>
+<td style="text-align: right;">4.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Macrophages</td>
+<td style="text-align: right;">1.4%</td>
+<td style="text-align: right;">1.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Analysis.</strong> The centroid classifier reached 90% accuracy on held-out challenge cells, but median best-match correlations for atlas groups ranged from 0.52 to 0.81. We used the mapping only to flag broad differences. Mapped E14.5 atlas heart samples were 59–81% cardiomyocytes, whereas the challenge’s heart subset went from 77% to 66% to 26%. We chose a moderate weight of 1.5 given the conflicting evidence.</p>
+<p>We simulated dissection by retaining different amounts of surrounding tissue in the E10.5 target. Removing all peripheral source types reduced the heart-only score from 59.5 to 55.7. Some earlier types may stand in for later states. Retaining pSHF at weight 1 and downweighting the eight types to 0.25 gave the following changes against unadjusted sampling.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Surrounding tissue in simulated target</th>
+<th style="text-align: right;">Score change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">None</td>
+<td style="text-align: right;">+1.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">One quarter retained</td>
+<td style="text-align: right;">+0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">All retained</td>
+<td style="text-align: right;">−3.6</td>
+</tr>
+</tbody>
+</table>
+<p>The choice depends on the stated E12.5 dissection protocol. It would hurt if the later sample included all surrounding tissue.</p>
+</section>
+<section id="direction" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="direction"><span class="header-section-number">4.5.3</span> Adding a longer-term direction</h3>
+<p><strong>Design (<a href="./t1-challenges.html#unpaired">Section 2.1</a>).</strong> Use Feng CD1 cardiomyocytes (705 at E9.5 and 1,777 at E14.5) and endocardial cells (70 and 107). For each class compute</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>C</mi></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">B</mi></mrow><mrow><mrow><mi mathvariant="normal">E</mi><mn mathvariant="normal">14.5</mn></mrow><mo>,</mo><mi>C</mi></mrow></msub><mo>−</mo><msub><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">B</mi></mrow><mrow><mrow><mi mathvariant="normal">E</mi><mn mathvariant="normal">9.5</mn></mrow><mo>,</mo><mi>C</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>y</mi><mi>i</mi></msub><mo>←</mo><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><mn>0.6</mn><msub><mi>d</mi><mi>C</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+d_C=\mathrm{PB}_{\mathrm{E14.5},C}-\mathrm{PB}_{\mathrm{E9.5},C},
+\qquad y_i\leftarrow y_i+0.6d_C.
+</annotation></semantics></math></p>
+<p>Apply the shift in log expression after count rescaling and before restoring technical genes. Keep genes reaching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1.5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\log(1.5)</annotation></semantics></math> in at least one of the four relevant profiles and exclude technical genes. This leaves 4,387 nonzero entries for cardiomyocytes and 4,876 for endocardium. Other cell classes receive no shift. For example, an external change of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.6</mn><annotation encoding="application/x-tex">0.6</annotation></semantics></math> to the log expression of the corresponding gene, multiplying one plus the count per 10,000 by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>0.6</mn></msup><mo>≈</mo><mn>1.8</mn></mrow><annotation encoding="application/x-tex">e^{0.6}\approx1.8</annotation></semantics></math>.</p>
+<p><strong>Analysis.</strong> One-day cardiomyocyte changes had cosine similarity 0.51–0.66 between strains, reaching 0.82 over three days. Endocardial agreement was weaker (0.13–0.15 over one day and 0.30 over three). Across the Feng and Feulner atlases, agreement for cardiomyocytes rose from 0.37–0.64 at two days to 0.68–0.70 at four days or longer. Endocardial agreement stayed at 0.24–0.48. A longer interval gave a more reproducible direction, particularly for cardiomyocytes.</p>
+<p>We compared the challenge’s E9.5 to E10.5 change <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>C</mi></msub><annotation encoding="application/x-tex">a_C</annotation></semantics></math>, excluding scored E10.5 cells, with the external five-day change. The projection <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mo stretchy="false" form="prefix">⟨</mo><msub><mi>a</mi><mi>C</mi></msub><mo>,</mo><msub><mi>d</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mi>/</mi><mo stretchy="false" form="prefix">⟨</mo><msub><mi>d</mi><mi>C</mi></msub><mo>,</mo><msub><mi>d</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">\beta=\langle a_C,d_C\rangle/\langle d_C,d_C\rangle</annotation></semantics></math> measures the relative magnitude along that direction.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Agreement measure</th>
+<th style="text-align: right;">Cardiomyocytes</th>
+<th style="text-align: right;">Endocardium</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cosine similarity</td>
+<td style="text-align: right;">0.62</td>
+<td style="text-align: right;">0.63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matching signs among the 200 largest changes</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">89%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Projection coefficient</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How much external change to add.</strong></p>
+<p>We varied the multiplier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> on the E10.5 backtest using six checkpoints, MSE residuals with count rounding, 5,118 cells and five redraws.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Multiplier</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">0.2</th>
+<th style="text-align: right;">0.38</th>
+<th style="text-align: right;"><strong>0.6</strong></th>
+<th style="text-align: right;">0.8</th>
+<th style="text-align: right;">1.0</th>
+<th style="text-align: right;">1.4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Target</td>
+<td style="text-align: right;">58.6</td>
+<td style="text-align: right;">59.2</td>
+<td style="text-align: right;">59.5</td>
+<td style="text-align: right;"><strong>59.9</strong></td>
+<td style="text-align: right;">60.0</td>
+<td style="text-align: right;">59.9</td>
+<td style="text-align: right;">59.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Holdout</td>
+<td style="text-align: right;">60.4</td>
+<td style="text-align: right;">61.0</td>
+<td style="text-align: right;">61.2</td>
+<td style="text-align: right;"><strong>61.5</strong></td>
+<td style="text-align: right;">61.6</td>
+<td style="text-align: right;">61.5</td>
+<td style="text-align: right;">60.8</td>
+</tr>
+</tbody>
+</table>
+<p>We chose 0.6, the smallest multiplier within 0.1 point of the peak. It added 1.3 / 1.1 points relative to no shift. With NB decoding, a single checkpoint gained 1.0 / 0.9 points at 0.6, and the nine-member depth-matched check scored 61.5, 62.6 and 62.3 at 0, 0.6 and 1.0. We transferred the one-day choice to E12.5 without recalibrating it. Two retrospective checks put that choice in context. At constant speed, two days would cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">2/5=0.4</annotation></semantics></math> of the five-day change. Doubling the observed one-day projection gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0.38</mn><mo>=</mo><mn>0.76</mn></mrow><annotation encoding="application/x-tex">2\times0.38=0.76</annotation></semantics></math>. The selected multiplier lies between these values. The small endocardial samples make that correction particularly uncertain.</p>
+</section>
+<section id="genes" class="level3" data-number="4.5.4">
+<h3 data-number="4.5.4" class="anchored" data-anchor-id="genes"><span class="header-section-number">4.5.4</span> Protecting 133 genes from extrapolation</h3>
+<p><strong>Design (<a href="./t1-challenges.html#technical">Section 2.4</a>).</strong> After the external shift, restore each cell’s original values for 10 hemoglobin genes, 13 mitochondrial genes, 101 ribosomal protein genes, six sex-associated genes (Xist, Tsix, Ddx3y, Eif2s3y, Kdm5d and Uty), plus Gm42418, AY036118 and Malat1. For example, a mitochondrial gene with 40 source counts retains those 40 counts after correction. Final normalized values can still change when the total count changes.</p>
+<p><strong>Analysis.</strong> Hemoglobin transcripts from ruptured red blood cells can appear as ambient RNA across cell types. Cytoplasmic carryover can affect mitochondrial and ribosomal protein counts in nuclei. Gm42418 and AY036118 track rRNA contamination, while Malat1 is retained in the nucleus. Sex-associated gene levels depend partly on the mix of embryos in the sample.</p>
+<p>Each stage comes from an independently prepared sample. The field can learn a technical shift alongside developmental change, even though the next sample has no reason to continue that technical trend. In one unconstrained two-day extrapolation, all nine largest decreases were mitochondrial genes, falling by 1.9–2.5 log units. Ribosomal protein genes fell by about 1.5 log units. Among the twelve largest increases were AY036118 (+1.2), Tsix (+1.1) and Gm42418 (+1.0). With MSE residuals, Hbb-y rose by 4.3 log units. Such shifts can dominate the extremes used for DES.</p>
+<p>Restoring all five groups scored 60.4 / 62.3, close to 60.1 / 62.1 without restoration. Allowing ribosomal genes alone to vary even gained 0.6–1.0 points. We kept them fixed because the apparent decline occurred only in the last sample. This precaution cannot predict a new technical shift in the target.</p>
+</section>
+<section id="depth" class="level3" data-number="4.5.5">
+<h3 data-number="4.5.5" class="anchored" data-anchor-id="depth"><span class="header-section-number">4.5.5</span> Selecting cells by sequencing depth</h3>
+<p><strong>Design (<a href="./t1-challenges.html#technical">Section 2.4</a>).</strong> Rank all E10.5 cells within each annotation by total UMIs. Redraw the required number from the deepest 70% without replacement. The implementation widens the pool if a quota exceeds that fraction. A type with 1,000 cells and a quota of 200 supplies 200 random cells from its top 700.</p>
+<p><strong>Analysis.</strong> When the molecular fraction of a gene is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>g</mi></msub><annotation encoding="application/x-tex">p_g</annotation></semantics></math>, its probability of a zero count is approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mi>L</mi><msub><mi>p</mi><mi>g</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\exp(-Lp_g)</annotation></semantics></math>. A smaller library loses more genes. Each single count also produces a larger normalized value, rising from 0.65 at 11,000 UMIs to 0.91 at 6,700. Log normalization does not cancel these effects.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stage</th>
+<th style="text-align: right;">Median UMIs</th>
+<th style="text-align: right;">Median detected genes</th>
+<th style="text-align: right;">Total UMIs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">E8.5</td>
+<td style="text-align: right;">10,900</td>
+<td style="text-align: right;">3,800</td>
+<td style="text-align: right;">205 million</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">E9.5</td>
+<td style="text-align: right;">11,100</td>
+<td style="text-align: right;">3,900</td>
+<td style="text-align: right;">217 million</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">E10.5</td>
+<td style="text-align: right;">6,700</td>
+<td style="text-align: right;">2,900</td>
+<td style="text-align: right;">201 million</td>
+</tr>
+</tbody>
+</table>
+<p>Thinning E9.5 cells to E10.5 depth reduced median detected genes from 3,874 to 2,889. The copy score rose from 48.4 to 52.3 with no developmental change. Matching depth in a full backtest added 2.0 / 1.4 points, mainly through CSS (59 to 69). Overly deep sources could instead cost 6.6 points.</p>
+<p>The decrease in depth alone produced a mean shift with cosine similarity 0.51 to the observed E9.5 to E10.5 shift. The model displacement had cosine similarity 0.66 with the depth-only direction. Predicting gene fractions separately from library size limits how much of this technical signal carries forward.</p>
+<p>The similar total UMI budgets across stages suggested that E10.5 might be unusually shallow because more cells shared the sequencing budget. We had no direct E12.5 depth measurement. At zero opening threshold, depth selection increased the median output from 9.3k to 11.7k UMIs and from 3.2k to 3.8k detected genes. We stopped at 70% to stay near earlier depths.</p>
+</section>
+</section>
+<section id="algorithms" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="algorithms"><span class="header-section-number">4.6</span> Training and generation algorithms</h2>
+<section id="algorithm-1-fit-the-nine-members" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="algorithm-1-fit-the-nine-members">Algorithm 1 · Fit the nine members</h3>
+<pre class="text"><code>Recover counts and library sizes at each stage.
+Pretrain the VAE for 30,000 steps with 10% held out for monitoring.
+For each seed in 42, 43, 44:
+    Load the pretrained VAE and initialize the velocity fields.
+    For each of 2,500 updates:
+        Sample an adjacent stage pair and encode 64 cells per side.
+        Solve semi-relaxed OT (entropy 0.05, source penalty 0.3).
+        Retain the eight heaviest pairs per row.
+        Fit both fields with detached flow-matching inputs.
+        Use VAE loss + 0.01 × flow loss.
+        Add 0.001 × global alignment every tenth step.
+        Save steps 1,250, 1,750 and 2,500.
+For each checkpoint:
+    Freeze its encoder and fit one NB head for 30,000 steps.</code></pre>
+</section>
+<section id="algorithm-2-generate-the-e12.5-submission" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="algorithm-2-generate-the-e12.5-submission">Algorithm 2 · Generate the E12.5 submission</h3>
+<pre class="text"><code>Draw 5,118 type-weighted source cells without replacement.
+Keep label counts and redraw within the deepest 70% per label.
+For each selected cell:
+    Use one randomly assigned member for the full trajectory.
+    Encode the posterior mean and integrate by RK4 from 2.0 to 3.5 in steps of 0.1.
+    Predict gene fractions at both endpoints with the same NB head.
+    Rescale detected counts and allow positive increments at zeros.
+    Add 0.6 × the class direction for cardiomyocytes and endocardium in log space.
+    Restore the 133 genes to their source values.
+    Clip at zero, recover counts and round stochastically.
+    Normalize by the new total to 10,000 and apply log1p.
+Check shape, gene order, finiteness and nonnegativity.</code></pre>
+<p>The <a href="https://github.com/Bi-xuan/VirEmb/blob/0cc83ad77a112f655bb2b4af311a478782761e27/studies/T1/runs/final_phase/final_generate_v7.py">archived generator</a> precomputes the member assignments and expected expression for all E10.5 rows so that multiple sampling choices can reuse them. The pseudocode follows the selected rows through the same operations. Time zero denotes E8.5.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -936,12 +1270,12 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./t1-iterations.html" class="pagination-link">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Six modeling decisions</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Six natural modeling decisions and why they fail</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./t1-sampling.html" class="pagination-link">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Source selection and corrections</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./t1-experiments.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Experiments</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

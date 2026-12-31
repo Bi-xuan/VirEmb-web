@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Virtual Embryo Challenge 2026 - 2&nbsp; Six modeling decisions</title>
+<title>Virtual Embryo Challenge 2026 - 3&nbsp; Six natural modeling decisions and why they fail</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -31,7 +31,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./t1-method.html" rel="next">
-<link href="./t1-problem.html" rel="prev">
+<link href="./t1-challenges.html" rel="prev">
 <link href="./img/mark.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -78,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t1-problem.html">T1 · Heart expression</a></li><li class="breadcrumb-item"><a href="./t1-iterations.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Six modeling decisions</span></a></li></ol></nav>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./t1-problem.html">T1 - Heart expression extrapolation</a></li><li class="breadcrumb-item"><a href="./t1-iterations.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Six natural modeling decisions and why they fail</span></a></li></ol></nav>
       <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
       </a>
       <button type="button" class="btn quarto-search-button" aria-label="" onclick="window.quartoOpenSearch();">
@@ -115,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text">T1 · Heart expression</span></a>
+ <span class="menu-text">T1 - Heart expression extrapolation</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -124,37 +124,37 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-problem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Forecasting heart expression</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Problem definition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./t1-challenges.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why it’s hard</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-iterations.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Six modeling decisions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Six natural modeling decisions and why they fail</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-method.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./t1-sampling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Source selection and corrections</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Proposed method</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-experiments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">T1 experiments</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Experiments</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./t1-discussion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">What the forecast establishes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conclusions and drawbacks</span></span></a>
   </div>
 </li>
       </ul>
@@ -162,7 +162,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text">T2 · Embryo interpolation</span></a>
+ <span class="menu-text">T2- Embryo interpolation</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -177,13 +177,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./challenges.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Five challenges</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Why it’s hard</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chronotile.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Adapting ChronoTILE</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Where ChronoTILE can fall short</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -222,12 +222,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#direct" id="toc-direct" class="nav-link active" data-scroll-target="#direct"><span class="header-section-number">2.1</span> Decode the predicted state directly</a></li>
-  <li><a href="#balanced" id="toc-balanced" class="nav-link" data-scroll-target="#balanced"><span class="header-section-number">2.2</span> Balance both sides of the transport plan</a></li>
-  <li><a href="#calendar" id="toc-calendar" class="nav-link" data-scroll-target="#calendar"><span class="header-section-number">2.3</span> Integrate for the calendar interval</a></li>
-  <li><a href="#residual" id="toc-residual" class="nav-link" data-scroll-target="#residual"><span class="header-section-number">2.4</span> Add a residual in log expression</a></li>
-  <li><a href="#growth" id="toc-growth" class="nav-link" data-scroll-target="#growth"><span class="header-section-number">2.5</span> Predict cell-type proportions</a></li>
-  <li><a href="#all-genes" id="toc-all-genes" class="nav-link" data-scroll-target="#all-genes"><span class="header-section-number">2.6</span> Extrapolate every gene</a></li>
+  <li><a href="#direct" id="toc-direct" class="nav-link active" data-scroll-target="#direct"><span class="header-section-number">3.1</span> Extrapolate in latent space and decode the cells</a></li>
+  <li><a href="#balanced" id="toc-balanced" class="nav-link" data-scroll-target="#balanced"><span class="header-section-number">3.2</span> Use balanced optimal transport for conditional flow matching</a></li>
+  <li><a href="#calendar" id="toc-calendar" class="nav-link" data-scroll-target="#calendar"><span class="header-section-number">3.3</span> Condition velocity on time and integrate for the calendar interval</a></li>
+  <li><a href="#residual" id="toc-residual" class="nav-link" data-scroll-target="#residual"><span class="header-section-number">3.4</span> Add the MSE decoder’s residual to the source cell</a></li>
+  <li><a href="#growth" id="toc-growth" class="nav-link" data-scroll-target="#growth"><span class="header-section-number">3.5</span> Extrapolate cell-type proportions or learn growth rates</a></li>
+  <li><a href="#all-genes" id="toc-all-genes" class="nav-link" data-scroll-target="#all-genes"><span class="header-section-number">3.6</span> Extrapolate every gene</a></li>
   </ul>
 </nav>
     </div>
@@ -236,7 +236,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Six modeling decisions</span></h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Six natural modeling decisions and why they fail</span></h1>
 </div>
 
 
@@ -251,44 +251,41 @@ ul.task-list li input[type="checkbox"] {
 
 </header>
 
-<p>The first question was whether a network could produce realistic cells from a predicted latent state. The backtests led us to split the problem into three decisions. Which measured cells should we start from? How far should they move? How should that movement change their counts?</p>
-<p>The six comparisons below use the <a href="./t1-experiments.html#setup">E9.5 to E10.5 backtest</a> unless stated otherwise. Several comparisons use different pools of source cells, so their scores cannot be added into a single improvement curve.</p>
-<section id="direct" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="direct"><span class="header-section-number">2.1</span> Decode the predicted state directly</h2>
-<p><strong>Design.</strong> Encode the snapshots with a variational autoencoder (VAE), learn motion in its latent space, then decode the extrapolated positions into expression profiles.</p>
-<p><strong>Evidence · <a href="./t1-problem.html#d2">D2</a>.</strong> The forecast scored <strong>47.9</strong>, below copying the same source cells (48.4). We isolated the decoder by giving it encodings of real target cells. Reconstruction alone scored 65.5 against 97.7 for the untouched other half. Even a perfect trajectory would leave substantial reconstruction error.</p>
-<p><strong>Decision.</strong> Keep each real source cell as the starting profile. Ask the decoder to estimate how expression changes.</p>
+<p>We tried all six approaches. Each ran into one of the <a href="./t1-challenges.html">challenges in Section 2</a>. Unless otherwise specified, scores come from the <a href="./t1-experiments.html#setup">E9.5 to E10.5 validation backtest</a>.</p>
+<section id="direct" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="direct"><span class="header-section-number">3.1</span> Extrapolate in latent space and decode the cells</h2>
+<p><strong>Idea.</strong> Encode all three stages with a variational autoencoder (VAE), learn the dynamics in latent space, extrapolate from E10.5 to E12.5 and use the decoder to generate expression profiles.</p>
+<p><strong>Problem (<a href="./t1-challenges.html#sparsity">Section 2.2</a>).</strong> The decoder limited performance even with perfect dynamics. Its continuous outputs replaced zeros with small positive values and compressed variation across cells. CSS is particularly sensitive to this sparse structure.</p>
+<p><strong>Evidence.</strong> Encoding and decoding real E10.5 cells scored 65.5, compared with 97.7 for real data. Direct decoding after flow matching scored 47.9, below the 48.4 obtained by copying the source cells unchanged.</p>
 </section>
-<section id="balanced" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="balanced"><span class="header-section-number">2.2</span> Balance both sides of the transport plan</h2>
-<p><strong>Design.</strong> Pair neighboring stages with minibatch optimal transport (OT). Assign equal mass to every source and every target, then fit a velocity to the paired displacements.</p>
-<p><strong>Evidence · <a href="./t1-problem.html#d3">D3</a>.</strong> Blood cells became about twelve times as common in a day. A balanced plan had to supply many later blood cells from unrelated earlier cells. Relaxing only the source constraint improved all three training seeds by <strong>1.3 points on average</strong>.</p>
-<p><strong>Decision.</strong> Keep full coverage of the target. Allow an earlier cell to contribute more or less than the uniform share through <a href="./t1-method.html#flow">semi-relaxed transport</a>.</p>
+<section id="balanced" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="balanced"><span class="header-section-number">3.2</span> Use balanced optimal transport for conditional flow matching</h2>
+<p><strong>Idea.</strong> Standard OT conditional flow matching pairs cells from adjacent stages using minibatch optimal transport (OT), then fits the velocity between each pair.</p>
+<p><strong>Problem (<a href="./t1-challenges.html#composition">Section 2.3</a>).</strong> Balanced OT requires each source cell to send equal mass and each target cell to receive equal mass. The share of blood cells grew about twelvefold in a day. To meet the target, the plan had to pair many non-blood cells with blood cells, pushing the learned velocities in the wrong direction.</p>
+<p><strong>Evidence.</strong> <a href="./t1-method.html#flow">Relaxing only the source marginal</a> improved the score for all three training seeds, by 1.3 points on average.</p>
 </section>
-<section id="calendar" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="calendar"><span class="header-section-number">2.3</span> Integrate for the calendar interval</h2>
-<p><strong>Design.</strong> Give the field the observation time and integrate from E10.5 to E12.5.</p>
-<p><strong>Evidence · <a href="./t1-problem.html#d1">D1</a>.</strong> Adding time produced no measurable gain over the autonomous field. In an early run, 1, 1.5 and 2 model-days from E10.5 gave mean latent displacements of 7.1, 14.3 and 25.5. Doubling time more than tripled distance. Backtests lost about 15 points once displacements reached 23–26.</p>
-<p><strong>Decision.</strong> Remove the time input. <a href="./t1-method.html#distance">Calibrate travel distance</a> on measured endpoints and choose the integration duration separately for the final model.</p>
+<section id="calendar" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="calendar"><span class="header-section-number">3.3</span> Condition velocity on time and integrate for the calendar interval</h2>
+<p><strong>Idea.</strong> Give the velocity field the time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> as an input and integrate from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>10.5</mn></mrow><annotation encoding="application/x-tex">t=10.5</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12.5</mn><annotation encoding="application/x-tex">12.5</annotation></semantics></math>.</p>
+<p><strong>Problem (<a href="./t1-challenges.html#unpaired">Section 2.1</a>).</strong> Two training intervals provided too little information to learn how direction changes with time. The field continued along the previous direction and accelerated beyond the training range. Starting at E10.5, the same model traveled 7.1, 14.3 and 25.5 latent units in 1, 1.5 and 2 days. The two-day displacement was 3.6 times the one-day displacement. Constant velocity would give a factor of two.</p>
+<p><strong>Evidence.</strong> Switching the time input on or off made no difference to the score. At <a href="./t1-method.html#distance">displacements of 23–26</a>, the score fell by about 15 points.</p>
 </section>
-<section id="residual" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="residual"><span class="header-section-number">2.4</span> Add a residual in log expression</h2>
-<p><strong>Design.</strong> For decoder <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>, predict <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>T</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x+D(z_T)-D(z_0)</annotation></semantics></math>. A shared decoder bias should cancel between the two endpoints.</p>
-<p><strong>Evidence · <a href="./t1-problem.html#d2">D2</a>.</strong> This raised the score to 51.6, but small residuals filled 5.2% of the original zeros. Converting large log changes back into counts produced increases as high as 230-fold on some genes after two model-days. Stochastically rounding back to the count grid raised the score to <strong>58.4</strong>.</p>
-<p><strong>Decision.</strong> Work in molecule counts. Apply ratios to detected genes and a separate positive increment to zeros. <a href="./t1-method.html#example">The worked example</a> shows the difference.</p>
+<section id="residual" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="residual"><span class="header-section-number">3.4</span> Add the MSE decoder’s residual to the source cell</h2>
+<p><strong>Idea.</strong> Use the mean squared error (MSE) decoder <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> to estimate only the change in expression. Adding the difference to a measured cell gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>z</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x+D(z_t)-D(z_0)</annotation></semantics></math>, so a shared decoder bias should cancel.</p>
+<p><strong>Problem (<a href="./t1-challenges.html#sparsity">Section 2.2</a>).</strong> The residual grows with extrapolation distance in log space. Exponentiation magnifies it when converting back to counts. After two days, some gene counts increased 230-fold. Small residuals also turned 5.2% of source zeros into values around 0.03, costing points on CSS.</p>
+<p><strong>Evidence.</strong> Residual decoding improved on direct decoding by about three points, reaching 51.6. Stochastic rounding to the count grid raised the score to 58.4, indicating that most of the loss came from disrupting sparsity.</p>
 </section>
-<section id="growth" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="growth"><span class="header-section-number">2.5</span> Predict cell-type proportions</h2>
-<p><strong>Design.</strong> Extrapolate the proportions of each cell type, or learn a separate growth rate for each cell.</p>
-<p><strong>Evidence · <a href="./t1-problem.html#d3">D3</a>.</strong> Among heart cells, the cardiomyocyte fraction went from 77% to 66% to 26%. The extrapolated and measured composition changes had cosine similarity 0.1. A growth head did not improve the score, and using its weights could lower it.</p>
-<p><strong>Decision.</strong> Choose source cells using the expected dissection protocol. Test the weights against <a href="./t1-sampling.html#composition">three simulated dissections</a>. The model keeps one output row per selected source cell.</p>
+<section id="growth" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="growth"><span class="header-section-number">3.5</span> Extrapolate cell-type proportions or learn growth rates</h2>
+<p><strong>Idea.</strong> Since composition accounts for most of the mean change, extrapolate the trend in each cell type’s proportion or add a growth head as in VGFM.</p>
+<p><strong>Problem (<a href="./t1-challenges.html#composition">Section 2.3</a>).</strong> Proportions changed abruptly. Cardiomyocytes accounted for 77%, then 66%, then 26% of cells in the heart tissue. The modest decline over the first interval gave little indication of the steep drop in the second.</p>
+<p><strong>Evidence.</strong> The cosine similarity between extrapolated and observed changes in proportions was about 0.1. The growth head gave no improvement, and applying the learned growth weights lowered the score.</p>
 </section>
-<section id="all-genes" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="all-genes"><span class="header-section-number">2.6</span> Extrapolate every gene</h2>
-<p><strong>Design.</strong> Apply the same learned change rule to every column.</p>
-<p><strong>Evidence · <a href="./t1-problem.html#d4">D4</a>.</strong> Hemoglobin, mitochondrial transcripts, ribosomal proteins and rRNA-associated genes dominated the extremes. Mean ribosomal expression was nearly constant at the first two stages (2.64 and 2.63) and fell only at E10.5 (2.39). Continuing that drop assumed a trend from one sample.</p>
-<p><strong>Decision.</strong> Restore <a href="./t1-sampling.html#genes">133 potentially confounded genes</a> to their source counts. The validation result was nearly unchanged, so this choice limits extrapolation risk and carries no demonstrated score gain.</p>
-<p>The remaining challenge, <a href="./t1-problem.html#d5">D5</a>, affects all six decisions. Only the <strong>combined</strong> change to source depth and zero handling was tested directly between the two E12.5 submissions.</p>
+<section id="all-genes" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="all-genes"><span class="header-section-number">3.6</span> Extrapolate every gene</h2>
+<p><strong>Problem (<a href="./t1-challenges.html#technical">Section 2.4</a>).</strong> Hemoglobin, mitochondrial, ribosomal and rRNA artifact genes dominated the largest predicted changes. Extrapolating these sample-specific differences amplified batch effects over two days.</p>
+<p><strong>Evidence.</strong> Holding all these genes at their source values preserved the backtest score (<a href="./t1-method.html#genes">details and exceptions</a>). Mean ribosomal gene expression barely changed from E8.5 to E9.5 (2.64 to 2.63) and fell only at E10.5 (2.39). The decline appears specific to the E10.5 sample.</p>
 
 
 </section>
@@ -670,13 +667,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./t1-problem.html" class="pagination-link">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Forecasting heart expression</span></span>
+      <a href="./t1-challenges.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Why it’s hard</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./t1-method.html" class="pagination-link">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Training and forecasting</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Proposed method</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
