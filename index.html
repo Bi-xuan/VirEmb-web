@@ -257,6 +257,7 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="unnumbered">Overview</h1>
 <p>How much of a developing embryo can we reconstruct between two observations? How far beyond the last gene expression observation can we predict what comes next? We tackled both questions in the <a href="https://virtualembryo.ai/challenge/tasks/temporal">T1 - Heart expression extrapolation</a> and <a href="https://virtualembryo.ai/challenge/tasks/spatial">T2- Embryo interpolation</a> of <a href="https://virtualembryo.ai/challenge">Virtual Embryo Challenge 2026</a>.</p>
 <p>For each task, we had <a href="https://virtualembryo.ai/challenge/rules">two chances</a> to score our predictions against the hidden test dataset.</p>
+<p>The code to reproduce our T1 and T2 algorithms is available in <a href="https://github.com/Bi-xuan/VirEmb-pub">VirEmb-pub</a>.</p>
 <section id="t1" class="level2">
 <h2 class="anchored" data-anchor-id="t1">T1 - Heart expression extrapolation</h2>
 <p>Can we forecast mouse heart gene expressions two days later? We had single-nucleus RNA measurements for 32,285 genes in 16,787 nuclei at E8.5, 17,057 at E9.5 and 24,979 at E10.5. We first trained on E8.5 and E9.5 and used E10.5 for validation. We then added E10.5 to the training data and predicted gene expression at <strong>E12.5</strong>.</p>

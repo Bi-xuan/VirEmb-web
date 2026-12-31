@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Virtual Embryo Challenge 2026",
     "section": "",
-    "text": "Overview\nHow much of a developing embryo can we reconstruct between two observations? How far beyond the last gene expression observation can we predict what comes next? We tackled both questions in the T1 - Heart expression extrapolation and T2- Embryo interpolation of Virtual Embryo Challenge 2026.\nFor each task, we had two chances to score our predictions against the hidden test dataset."
+    "text": "Overview\nHow much of a developing embryo can we reconstruct between two observations? How far beyond the last gene expression observation can we predict what comes next? We tackled both questions in the T1 - Heart expression extrapolation and T2- Embryo interpolation of Virtual Embryo Challenge 2026.\nFor each task, we had two chances to score our predictions against the hidden test dataset.\nThe code to reproduce our T1 and T2 algorithms is available in VirEmb-pub."
   },
   {
     "objectID": "index.html#t1",
